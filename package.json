@@ -1,0 +1,23 @@
+{
+  "name": "alahillah-ios",
+  "version": "3.22.2",
+  "description": "الأهلة — أوقات الصلاة والاستهلال والتقويم (نسخة الآيفون)",
+  "private": true,
+  "scripts": {
+    "ios:init": "npx cap add ios && npx cap sync ios",
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "assets": "npx @capacitor/assets generate --ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/haptics": "^6.0.1",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/local-notifications": "^6.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

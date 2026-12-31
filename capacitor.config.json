@@ -1,0 +1,18 @@
+{
+  "appId": "com.miqat.alahillah",
+  "appName": "الأهلة",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#112b26",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#b89146",
+      "sound": "adhan.caf"
+    }
+  }
+}
