@@ -1,0 +1,99 @@
+name: Build Alahillah iOS (.ipa)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Add iOS platform
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+
+      - name: Generate iOS App Icons & Splash
+        run: |
+          if [ -f "resources/icon.png" ]; then
+            npx @capacitor/assets generate --ios --iconBackgroundColor '#112b26' --splashBackgroundColor '#112b26' || true
+          fi
+
+      - name: Configure Arabic Info.plist permissions
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'يُستخدم موقعك الجغرافي لحساب أوقات الصلاة واتجاه القبلة وإمكانية رؤية الهلال لمدينتك بدقة.'" "$PLIST" 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :NSLocationWhenInUseUsageDescription 'يُستخدم موقعك الجغرافي لحساب أوقات الصلاة واتجاه القبلة وإمكانية رؤية الهلال لمدينتك بدقة.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :NSMotionUsageDescription string 'يُستخدم مستشعر الحركة والبوصلة لتحديد اتجاه القبلة بدقة.'" "$PLIST" 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :NSMotionUsageDescription 'يُستخدم مستشعر الحركة والبوصلة لتحديد اتجاه القبلة بدقة.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDevelopmentRegion string 'ar'" "$PLIST" 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion 'ar'" "$PLIST"
+
+      - name: Convert and bundle Adhan audio (if provided)
+        run: |
+          if [ -f "adhan.mp3" ] || [ -f "adhan.m4a" ] || [ -f "adhan.caf" ]; then
+            if [ -f "adhan.caf" ]; then
+              cp "adhan.caf" "ios/App/App/adhan.caf"
+            else
+              SRC="adhan.mp3"
+              [ -f "adhan.m4a" ] && SRC="adhan.m4a"
+              afconvert -f caff -d LEI16@44100 -c 1 "$SRC" "ios/App/App/adhan.caf"
+            fi
+            ruby -e '
+              require "xcodeproj"
+              proj = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+              target = proj.targets.first
+              app_group = proj.main_group.find_subpath("App", true)
+              unless app_group.files.any? { |f| f.path == "adhan.caf" }
+                file_ref = app_group.new_reference("adhan.caf")
+                target.resources_build_phase.add_file_reference(file_ref)
+                proj.save
+                puts "Added adhan.caf to Xcode Copy Bundle Resources."
+              end
+            ' || true
+          fi
+
+      - name: Sync Capacitor & install CocoaPods
+        run: npx cap sync ios
+
+      - name: Build unsigned iOS app (.app)
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/App.app
+          zip -qry Alahillah-v3.22.2-unsigned.ipa Payload
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alahillah-iOS-IPA
+          path: Alahillah-v3.22.2-unsigned.ipa
+          retention-days: 30
