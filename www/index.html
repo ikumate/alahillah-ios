@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.23.1" />
+  <link rel="manifest" href="./manifest.json?v=3.24.1" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -127,6 +127,17 @@
     .p-card.now  .p-time { color: var(--ok); }
     .hero-cd.now { background: rgba(90,193,142,0.18); border-color: rgba(90,193,142,0.42); }
     .hero-nx-sub { margin-top: 6px; font-size: 0.72rem; color: rgba(243,239,230,0.78); font-weight: 600; }
+    .hero-fad { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: rgba(216,183,112,0.16); border: 1px solid rgba(216,183,112,0.34); font-size: 0.7rem; font-weight: 700; color: #f3e1b4; }
+    .cres-live { padding: 10px 12px; border-radius: 13px; background: var(--soft); border: 1.5px solid var(--gold); display: flex; flex-direction: column; gap: 6px; text-align: center; }
+    .cres-live.hit { background: var(--ok-soft); border-color: var(--ok); }
+    .cres-bar { position: relative; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .cres-bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--gold); transform: translateX(-50%); }
+    .cres-bar-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); transform: translate(-50%, -50%); transition: left 0.1s linear; }
+    .cres-live.hit .cres-bar-dot { background: var(--ok); }
+    .q-shrines { display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .q-shrines::-webkit-scrollbar { display: none; }
+    .q-shrines .chip { flex-shrink: 0; white-space: nowrap; padding: 5px 11px; font-size: 0.73rem; }
+    .conv-res { padding: 12px; border-radius: 14px; background: var(--soft); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
     .p-sub { margin-top: 5px; font-size: 0.74rem; color: var(--muted); }
     .spk-btn { width: 30px; height: 30px; border-radius: 50%; background: var(--soft); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex-shrink: 0; }
 
@@ -437,6 +448,7 @@
               <div id="nx-time" class="hero-time tab" style="margin-top:3px;">--:--</div>
               <div id="nx-cd-wrap" class="hero-cd"><span class="cd-dot" aria-hidden="true"></span><span id="nx-cd-lbl" style="opacity:0.82;">المتبقي</span><strong id="nx-cd" class="tab" dir="ltr">00:00:00</strong></div>
               <div id="nx-sub" class="hero-nx-sub tab hidden"></div>
+              <div id="nx-fadila" class="hero-fad tab hidden"></div>
             </div>
             <svg viewBox="0 0 180 86" width="136" aria-label="مسار الشمس" style="flex-shrink:0;">
               <line x1="12" y1="68" x2="168" y2="68" stroke="rgba(243,239,230,0.2)" stroke-dasharray="3 3"/>
@@ -546,6 +558,14 @@
               <svg id="ist-sky-svg" viewBox="0 0 320 154" aria-label="مخطط أفق الغروب وموقع الهلال"></svg>
             </div>
             <p id="ist-sky-cap" class="sub" style="text-align:center;font-weight:700;color:var(--gold-dark);">--</p>
+            <div class="stack-sm">
+              <button id="btn-ist-comp" type="button" class="btn b-pri b-sm b-full">توجيه حي نحو الهلال بالبوصلة</button>
+              <div id="ist-comp-box" class="cres-live tab hidden">
+                <strong id="ist-comp-dir" style="font-size:0.86rem;color:var(--primary);">وجّه الهاتف نحو الأفق الغربي...</strong>
+                <div class="cres-bar"><span class="cres-bar-mid"></span><span id="ist-comp-dot" class="cres-bar-dot" style="left:50%;"></span></div>
+                <div id="ist-comp-meta" class="sub" style="margin:0;">--</div>
+              </div>
+            </div>
             <div id="ist-odeh-box" class="ist-odeh"></div>
             <details id="ist-metrics-acc" class="abox adv-only" style="padding:10px 11px;">
               <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:0.79rem;font-weight:800;color:var(--gold-dark);">
@@ -562,6 +582,7 @@
                 <div class="mbox" data-tip="أفضل وقت للرصد (معيار عودة/يالوب): الغروب + (4/9 × المكث)، وهو الوقت المثالي لتباين الهلال مع وهج الشفق." style="cursor:pointer;border-color:var(--gold);background:var(--gold-soft);"><span>أفضل وقت للرصد ⓘ</span><strong id="im-best" dir="ltr" style="color:var(--gold-dark);">--</strong></div>
                 <div class="mbox" data-tip="قوس الرؤية (ARCV): الفرق الرأسي بين ارتفاع القمر وارتفاع الشمس عند أفضل وقت للرصد." style="cursor:pointer;"><span>قوس الرؤية ⓘ</span><strong id="im-arcv" dir="ltr">--°</strong></div>
                 <div class="mbox" data-tip="عرض الهلال (W): سماكة الجزء المضيء من الهلال بالدقائق القوسية عند أفضل وقت للرصد." style="cursor:pointer;"><span>عرض الهلال ⓘ</span><strong id="im-width" dir="ltr">--'</strong></div>
+                <div class="mbox" data-tip="معيار يالوب (Yallop 1997): مقياس فلكي عالمي آخر لوضوح الهلال عند أفضل وقت للرصد؛ A (>0.216) سهل، B (>-0.014) صفاء تام، C (>-0.160) قد يحتاج منظاراً، D (>-0.232) منظار فقط، E/F غير مرئي." style="cursor:pointer;grid-column:span 3;border-color:var(--border);background:var(--card);"><span>معيار يالوب (Yallop 1997) ⓘ</span><strong id="im-yallop" dir="ltr">--</strong></div>
               </div>
             </details>
             <div id="ist-wx-box" class="ist-odeh adv-only"></div>
@@ -584,19 +605,17 @@
                 <button id="vmap-d29" type="button" class="active">مساء ٢٩</button>
                 <button id="vmap-d30" type="button">مساء ٣٠ (اليوم التالي)</button>
               </div>
+              <div class="seg adv-only">
+                <button id="vmap-m-odeh" type="button" class="active">معيار عودة (Odeh)</button>
+                <button id="vmap-m-yal" type="button">معيار يالوب (Yallop)</button>
+              </div>
               <div class="vmap-box">
                 <canvas id="vmap-cv" class="vmap-cv" width="720" height="380" aria-label="خريطة إمكانية رؤية الهلال العالمية"></canvas>
               </div>
               <div class="row adv-only" style="justify-content:center;">
                 <button id="vmap-ov" type="button" class="chip">إظهار نطاق الاشتراك في الليل</button>
               </div>
-              <div class="cal-leg" style="margin:0;">
-                <span><i class="lg-sq" style="background:#4f8a5b;"></i>عين مجردة (A)</span>
-                <span><i class="lg-sq" style="background:#9b6b9e;"></i>محتملة (B)</span>
-                <span><i class="lg-sq" style="background:#4c7499;"></i>منظار/تلسكوب (C)</span>
-                <span id="vmap-leg-ov" class="hidden"><i class="lg-sq" style="background:rgba(216,167,62,0.55);border:1px solid #d8a73e;"></i>ليل مشترك</span>
-                <span><i class="lg-dot" style="background:#d8a73e;"></i>مدينتك</span>
-              </div>
+              <div id="vmap-leg" class="cal-leg" style="margin:0;"></div>
               <p id="vmap-cap" class="sub" style="text-align:center;">--</p>
             </div>
 
@@ -642,9 +661,10 @@
     <!-- TAB 3: التقويم -->
     <section id="p-calendar" class="panel">
       <div class="stack">
-        <div class="seg s3">
+        <div class="seg s4">
           <button id="cs-mon" type="button" class="active">الشهر</button>
           <button id="cs-yr" type="button">السنة</button>
+          <button id="cs-conv" type="button">المحوّل</button>
           <button id="cs-ast" type="button">الفلك</button>
         </div>
 
@@ -715,6 +735,36 @@
           </details>
         </div>
 
+        <div id="vc-conv" class="stack hidden">
+          <div class="card pad stack">
+            <div class="row">
+              <div>
+                <h2 class="ttl">محوّل التاريخ الذكي</h2>
+                <p id="conv-jur-sub" class="sub">مرتبط بمبنى الاستهلال المختار</p>
+              </div>
+              <span class="pill p-gold">هجري ⇄ ميلادي</span>
+            </div>
+            <div class="seg">
+              <button id="cv-m-g2h" type="button" class="active">ميلادي ← هجري</button>
+              <button id="cv-m-h2g" type="button">هجري ← ميلادي</button>
+            </div>
+            <div id="cv-g2h-box" class="stack-sm">
+              <label class="sub" style="font-weight:700;color:var(--text);">اختر التاريخ الميلادي
+                <input id="cv-g-in" type="date" class="inp" style="margin-top:4px;" />
+              </label>
+            </div>
+            <div id="cv-h2g-box" class="stack-sm hidden">
+              <div class="g3">
+                <label class="sub">اليوم<select id="cv-h-d" class="inp" style="margin-top:3px;"></select></label>
+                <label class="sub">الشهر<select id="cv-h-m" class="inp" style="margin-top:3px;"></select></label>
+                <label class="sub">السنة هـ<input id="cv-h-y" type="number" min="1350" max="1550" class="inp" dir="ltr" style="margin-top:3px;" /></label>
+              </div>
+            </div>
+            <div id="cv-out" class="conv-res tab"></div>
+            <button id="btn-cv-jump" type="button" class="btn b-pri b-sm b-full">عرض مواقيت وأعمال هذا اليوم</button>
+          </div>
+        </div>
+
         <div id="vc-ast" class="stack hidden">
           <details id="ecl-acc" class="acc" open>
             <summary>
@@ -783,7 +833,8 @@
     <!-- TAB 3: القبلة -->
     <section id="p-qibla" class="panel">
       <div class="card pad stack">
-        <div class="row"><h2 class="ttl">اتجاه القبلة</h2><span id="q-city" class="pill p-gold">القطيف</span></div>
+        <div class="row"><h2 id="q-ttl" class="ttl">اتجاه القبلة</h2><span id="q-city" class="pill p-gold">القطيف</span></div>
+        <div id="q-shrines" class="q-shrines" aria-label="اختيار الوجهة"></div>
         <div id="c-ring" class="c-ring">
           <svg viewBox="-12 -12 264 264" width="214" height="214" aria-label="بوصلة القبلة ومؤشر الشمس والقمر">
             <g id="c-dial" style="transform-origin:120px 120px;transition:transform 0.18s ease-out;">
@@ -822,8 +873,8 @@
           <button id="btn-sky-alt" type="button" class="chip hidden" style="margin-top:2px;">أو المحاذاة مع القمر ☾</button>
         </div>
         <div class="g2 tab">
-          <div class="mbox"><span>زاوية القبلة</span><strong id="q-deg">--°</strong></div>
-          <div class="mbox"><span>المسافة للكعبة</span><strong id="q-dist">-- كم</strong></div>
+          <div class="mbox"><span id="q-deg-lbl">زاوية القبلة</span><strong id="q-deg">--°</strong></div>
+          <div class="mbox"><span id="q-dist-lbl">المسافة للكعبة</span><strong id="q-dist">-- كم</strong></div>
         </div>
         <div id="q-solar-box" class="ast-item tab" style="align-items:center;padding:9px 11px;"></div>
         <div class="g2">
@@ -1002,11 +1053,13 @@
             <div class="stack-sm" style="margin-top:9px;">
               <div class="row"><span class="sub" style="font-weight:700;">الصلوات المصدّرة</span><div class="row-g"><button id="ics-all" type="button" class="chip">الكل (٥)</button><button id="ics-comb" type="button" class="chip">الجمع (٣)</button></div></div>
               <div id="ics-chips" class="cat-strip">
+                <button type="button" class="chip" data-ipr="imsak">الإمساك</button>
                 <button type="button" class="chip active" data-ipr="fajr">الفجر</button>
                 <button type="button" class="chip active" data-ipr="dhuhr">الظهر</button>
                 <button type="button" class="chip" data-ipr="asr">العصر</button>
                 <button type="button" class="chip active" data-ipr="maghrib">المغرب</button>
                 <button type="button" class="chip" data-ipr="isha">العشاء</button>
+                <button type="button" class="chip" data-ipr="laylStart">صلاة الليل</button>
               </div>
               <label class="sub" style="font-weight:700;">وقت التنبيه المسبق في التقويم
                 <select id="s-ics-lead" class="inp" style="margin-top:4px;">
@@ -1284,7 +1337,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.23.1</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.1</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -1369,8 +1422,19 @@
       makkah_conj:'Makkah Conjunction (Umm al-Qura)'
     };
     const ZODIAC_EN = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
-    const PRAYER_NOTI_AR = { fajr:'صلاة الفجر', dhuhr:'صلاة الظهر', asr:'صلاة العصر', maghrib:'صلاة المغرب', isha:'صلاة العشاء' };
-    const PRAYER_NOTI_EN = { fajr:'Fajr Prayer', dhuhr:'Dhuhr Prayer', asr:'Asr Prayer', maghrib:'Maghrib Prayer', isha:'Isha Prayer' };
+    const PRAYER_NOTI_AR = { imsak:'وقت الإمساك', fajr:'صلاة الفجر', dhuhr:'صلاة الظهر', asr:'صلاة العصر', maghrib:'صلاة المغرب', isha:'صلاة العشاء', laylStart:'وقت صلاة الليل (الثلث الأخير)' };
+    const PRAYER_NOTI_EN = { imsak:'Imsak Time', fajr:'Fajr Prayer', dhuhr:'Dhuhr Prayer', asr:'Asr Prayer', maghrib:'Maghrib Prayer', isha:'Isha Prayer', laylStart:'Night Prayer (Last Third)' };
+    const ALL_ALERT_KEYS = ['imsak','fajr','dhuhr','asr','maghrib','isha','laylStart'];
+    const SHRINES = [
+      { id:'kaaba',    ar:'الكعبة المشرفة', en:'Kaaba (Qibla)',   sh:'القبلة',    la:21.4225, ln:39.8262 },
+      { id:'madinah',  ar:'المسجد النبوي',  en:'Al-Madinah',      sh:'المدينة',   la:24.4672, ln:39.6112 },
+      { id:'karbala',  ar:'كربلاء المقدسة', en:'Karbala',         sh:'كربلاء',    la:32.6160, ln:44.0324 },
+      { id:'najaf',    ar:'النجف الأشرف',   en:'Najaf',           sh:'النجف',     la:31.9960, ln:44.3145 },
+      { id:'kadhimiya',ar:'الكاظمية',       en:'Kadhimiya',       sh:'الكاظمية',  la:33.3799, ln:44.3378 },
+      { id:'samarra',  ar:'سامراء',         en:'Samarra',         sh:'سامراء',    la:34.1987, ln:43.8733 },
+      { id:'mashhad',  ar:'مشهد المقدسة',   en:'Mashhad',         sh:'مشهد',      la:36.2880, ln:59.6157 },
+      { id:'damascus', ar:'السيدة زينب (ع)',en:'Sayyida Zaynab',  sh:'السيدة زينب', la:33.4443, ln:36.3411 }
+    ];
     const cityName = () => isEn() ? (CITY_EN[S.cid] || S.cn) : S.cn;
     const jurName = id => isEn() ? (JURIST_EN[id] || (JURISTS[id] && JURISTS[id].n) || id) : ((JURISTS[id] && JURISTS[id].n) || id);
     const zodiacName = idx => isEn() ? (ZODIAC_EN[idx] || '') : (ZODIAC[idx] || '');
@@ -2129,7 +2193,7 @@ const SHARED_HORIZONS = [
     function evalCrescent(jd0, la, ln, cJD, elev) {
       const elM = Math.max(0, Number(elev) || 0), dip = dipDeg(elM);
       const jS = sunsetJD(jd0, la, ln, elM), age = (jS - cJD) * 24;
-      if (age <= 0) return { age, alt: -5, elo: 0, eloB: 0, lag: -20, ill: 0, V: -10, z: 'D', sAz: 270, mAz: 270, dAz: 0, jS, bestJD: NaN, arcvB: 0, wB: 0, altB: -5 };
+      if (age <= 0) return { age, alt: -5, elo: 0, eloB: 0, lag: -20, ill: 0, V: -10, z: 'D', q: -1, yz: 'F', sAz: 270, mAz: 270, dAz: 0, jS, bestJD: NaN, arcvB: 0, wB: 0, altB: -5 };
       const m = moonPos(jS), tm = topoMoon(m, jS, la, ln, elM);
       const alt = tm.alt, mAz = tm.az;
       const Hs = fxA(tm.lst - m.s.ra);
@@ -2184,7 +2248,13 @@ const SHARED_HORIZONS = [
       }
       // Pure Odeh (2006) classification with physical Danjon limit (ARCL >= 6.4 deg), no artificial age cutoff
       const z = (alt <= 0 || lag <= 0 || eloB < 6.4) ? 'D' : V >= 5.65 ? 'A' : V >= 2.0 ? 'B' : V >= -0.96 ? 'C' : 'D';
-      return { age, alt, elo, eloB, lag, ill, V, z, sAz, mAz, dAz, jS, bestJD, arcvB, wB, altB };
+      // Yallop (1997) q-test at best time: q = (ARCV - (11.8371 - 6.3226*W + 0.7319*W^2 - 0.1018*W^3)) / 10
+      const q = (alt > 0 && lag > 0)
+        ? (arcvB - (11.8371 - 6.3226 * wB + 0.7319 * wB * wB - 0.1018 * wB * wB * wB)) / 10
+        : -1;
+      const yz = (alt <= 0 || lag <= 0 || eloB < 6.4 || q <= -0.293) ? 'F'
+        : q > 0.216 ? 'A' : q > -0.014 ? 'B' : q > -0.160 ? 'C' : q > -0.232 ? 'D' : 'E';
+      return { age, alt, elo, eloB, lag, ill, V, z, q, yz, sAz, mAz, dAz, jS, bestJD, arcvB, wB, altB };
     }
     function jurVis(jd0, la, ln, cJD, jId) {
       const jur = JURISTS[jId] || JURISTS.sistani;
@@ -2350,8 +2420,8 @@ const SHARED_HORIZONS = [
     let S = loadS();
     let cNow = nowCity(S.z, S.tz);
     let selD = new Date(cNow.y, cNow.m - 1, cNow.d), isToday = true, lastK = cNow.key, lastNxK = '';
-    let mDate = new Date(cNow.y, cNow.m - 1, 1), istOff = 0, vmapDayOff = 0, vmapShowOv = false, hSchOff = 0, yrOff = 0, occYrOff = 0, occFilt = 'all', astView = 'mon', astMonOff = 0, astCat = 'general', astSelDay = 0, astEvTab = 'occ', istAstMode = 'cal';
-    let qBearing = 242, compOn = false, skyAlign = '', curMoonPhase = null, zwLon = null, zwJD = null, zwDrag = false;
+    let mDate = new Date(cNow.y, cNow.m - 1, 1), istOff = 0, vmapDayOff = 0, vmapShowOv = false, vmapCrit = 'odeh', hSchOff = 0, yrOff = 0, occYrOff = 0, occFilt = 'all', astView = 'mon', astMonOff = 0, astCat = 'general', astSelDay = 0, astEvTab = 'occ', istAstMode = 'cal';
+    let qBearing = 242, qTargetId = 'kaaba', compOn = false, skyAlign = '', curMoonPhase = null, zwLon = null, zwJD = null, zwDrag = false, istCompOn = false, istCompEv = null, convMode = 'g2h', convTargetDate = null;
 
     function getHijri(dObj, jOv) {
       const j = jOv || S.jur, jd = jdOf(dObj.getFullYear(), dObj.getMonth() + 1, dObj.getDate()) + S.hoff;
@@ -4091,7 +4161,11 @@ const SHARED_HORIZONS = [
       ['#btn-csv', 'Export Monthly Schedule (CSV)'],
       ['#cs-mon', 'Month'],
       ['#cs-yr', 'Year'],
+      ['#cs-conv', 'Converter'],
       ['#cs-ast', 'Astronomy'],
+      ['#btn-ist-comp', 'Live Crescent Finder'],
+      ['#ics-chips [data-ipr="imsak"]', 'Imsak'],
+      ['#ics-chips [data-ipr="laylStart"]', 'Night Prayer'],
       ['#ast-tab-mon', 'Calendar'],
       ['#ast-tab-day', 'Today'],
       ['#ast-tab-ev', 'Month Events'],
@@ -4279,6 +4353,26 @@ const SHARED_HORIZONS = [
           subEl.classList.add('hidden');
         }
       }
+      const fadEl = $('nx-fadila');
+      if (fadEl) {
+        const ns0 = cNow.sec, sc = t.secs;
+        let fLbl = '', fRem = 0;
+        if (ns0 >= sc.fajr && ns0 < sc.fajrEnd) { fLbl = tr('فضيلة الفجر','Fajr Virtue'); fRem = sc.fajrEnd - ns0; }
+        else if (ns0 >= sc.dhuhr && ns0 < sc.dhuhrEnd) { fLbl = tr('فضيلة الظهر','Dhuhr Virtue'); fRem = sc.dhuhrEnd - ns0; }
+        else if (ns0 >= sc.asr && ns0 < sc.asrEnd) { fLbl = tr('فضيلة العصر','Asr Virtue'); fRem = sc.asrEnd - ns0; }
+        else if (ns0 >= sc.maghrib && ns0 < sc.maghribEnd) { fLbl = tr('فضيلة المغرب','Maghrib Virtue'); fRem = sc.maghribEnd - ns0; }
+        else if (ns0 >= sc.isha && ns0 < sc.ishaEnd) { fLbl = tr('فضيلة العشاء','Isha Virtue'); fRem = sc.ishaEnd - ns0; }
+        else if ((sc.laylStart < sc.fajr && ns0 >= sc.laylStart && ns0 < sc.fajr) || (sc.laylStart > sc.fajr && (ns0 >= sc.laylStart || ns0 < sc.fajr))) {
+          fLbl = tr('فضيلة صلاة الليل','Night Prayer Virtue');
+          fRem = (sc.fajr - ns0 + 86400) % 86400;
+        }
+        if (fLbl && fRem > 0) {
+          fadEl.textContent = isEn() ? `${fLbl} · ${fmtCD(fRem)} left` : `${fLbl} · متبقي ${fmtCD(fRem)}`;
+          fadEl.classList.remove('hidden');
+        } else {
+          fadEl.classList.add('hidden');
+        }
+      }
       const ns = cNow.sec, sr = t.secs.sunrise, ss = t.secs.sunset, day = ns >= sr && ns <= ss;
       let p = day ? (ns - sr) / Math.max(1, ss - sr) : (((ns - ss + 86400) % 86400) / Math.max(1, (t.secs.fajr - ss + 86400) % 86400));
       p = Math.max(0, Math.min(1, p));
@@ -4360,7 +4454,7 @@ const SHARED_HORIZONS = [
         let turnedOn = false;
         if (cur.has(k)) { cur.delete(k); turnedOn = false; }
         else { cur.add(k); turnedOn = true; }
-        S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha'].filter(x => cur.has(x));
+        S.icsPrayers = ALL_ALERT_KEYS.filter(x => cur.has(x));
         if (typeof NativeAdhan !== 'undefined') NativeAdhan.haptic();
         saveS(); renderToday(); renderSettings();
         const pLbl = isEn() ? (PRAYER_NOTI_EN[k] || k) : (PRAYER_NOTI_AR[k] || k);
@@ -4554,6 +4648,15 @@ const SHARED_HORIZONS = [
       txt('im-best', Number.isFinite(fc.ev.bestJD) ? fmtJDTime(fc.ev.bestJD, evTz) : 'غير متاح');
       txt('im-arcv', Number.isFinite(fc.ev.bestJD) ? `${fc.ev.arcvB.toFixed(1)}°` : '--');
       txt('im-width', (Number.isFinite(fc.ev.bestJD) && fc.ev.wB > 0) ? `${fc.ev.wB.toFixed(2)}'` : '--');
+      const yalLabels = { A:'سهولة (A)', B:'صفاء تام (B)', C:'قد يحتاج منظاراً (C)', D:'منظار فقط (D)', E:'غير مرئي بالتلسكوب (E)', F:'دون حدّ دانجون (F)' };
+      txt('im-yallop', (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) ? `q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} · ${yalLabels[fc.ev.yz] || fc.ev.yz}` : 'غير متاح (F)');
+      istCompEv = fc.localEv || fc.ev;
+      const icBtn = $('btn-ist-comp');
+      if (icBtn) {
+        const canAim = Boolean(istCompEv && istCompEv.age > 0 && istCompEv.alt > 0);
+        icBtn.classList.toggle('hidden', !canAim);
+        if (!canAim && istCompOn) stopIstCompass();
+      }
       const odehMap = {
         A: '<i class="sdot ok"></i>النطاق A (عودة): الرؤية بالعين المجردة ممكنة بوضوح بإذن الله.',
         B: '<i class="sdot gold"></i>النطاق B (عودة): الرؤية بالعين المجردة محتملة في صفاء تام، وقد تحتاج مساعدة بصرية.',
@@ -4581,6 +4684,10 @@ const SHARED_HORIZONS = [
       }
       if (fc.observer && (fc.observer.mode === 'auto' || fc.observer.mode === 'manual' || fc.observer.mode === 'old_world') && fc.observer.shared && fc.observer.ovM > 0 && fc.observer.n !== S.cn) {
         odehLines.push(`<div style="color:var(--muted);">سبب الاعتماد: اشتراك في الليل${fc.observer.scopeLbl ? ' ضمن ' + fc.observer.scopeLbl : ''} مع <strong>${fc.observer.n}</strong> لمدة ${fmtDur(fc.observer.ovM)}${fc.observer.localOk ? '' : ' (الرؤية المحلية غير متوقعة)'}.</div>`);
+      }
+      if (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) {
+        const yShort = { A:'سهل بالعين المجردة', B:'صفاء تام', C:'قد يحتاج منظاراً', D:'منظار فقط', E:'صعب بالتلسكوب', F:'دون حدّ دانجون' };
+        odehLines.push(`<div class="adv-only" style="color:var(--muted);">معيار يالوب (Yallop 1997): <strong dir="ltr">q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} (${fc.ev.yz})</strong> — ${yShort[fc.ev.yz] || ''}.</div>`);
       }
       const ob = $('ist-odeh-box');
       if (ob) { ob.innerHTML = odehLines.join(''); ob.classList.toggle('warn', isNear || isGulfCrit || isLowAge); }
@@ -4890,15 +4997,23 @@ const SHARED_HORIZONS = [
 
     function renderVisMap() {
       const vh = viewIstMonth(), fc = forecast(vh.y, vh.m, S.jur);
-      const is30 = vmapDayOff === 1;
+      const is30 = vmapDayOff === 1, isYal = vmapCrit === 'yallop';
       if ($('vmap-d29')) $('vmap-d29').classList.toggle('active', !is30);
       if ($('vmap-d30')) $('vmap-d30').classList.toggle('active', is30);
+      if ($('vmap-m-odeh')) $('vmap-m-odeh').classList.toggle('active', !isYal);
+      if ($('vmap-m-yal'))  $('vmap-m-yal').classList.toggle('active', isYal);
       const ovBtn = $('vmap-ov');
       if (ovBtn) {
         ovBtn.classList.toggle('active', vmapShowOv);
         ovBtn.textContent = vmapShowOv ? 'نطاق الاشتراك في الليل ✓' : 'إظهار نطاق الاشتراك في الليل';
       }
-      if ($('vmap-leg-ov')) $('vmap-leg-ov').classList.toggle('hidden', !vmapShowOv);
+      const legEl = $('vmap-leg');
+      if (legEl) {
+        const ovLeg = vmapShowOv ? '<span><i class="lg-sq" style="background:rgba(216,167,62,0.55);border:1px solid #d8a73e;"></i>ليل مشترك</span>' : '';
+        legEl.innerHTML = isYal
+          ? `<span><i class="lg-sq" style="background:#4f8a5b;"></i>سهل (A)</span><span><i class="lg-sq" style="background:#85a858;"></i>صفاء تام (B)</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>قد يحتاج منظاراً (C)</span><span><i class="lg-sq" style="background:#4c7499;"></i>منظار فقط (D)</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>مدينتك</span>`
+          : `<span><i class="lg-sq" style="background:#4f8a5b;"></i>عين مجردة (A)</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>محتملة (B)</span><span><i class="lg-sq" style="background:#4c7499;"></i>منظار/تلسكوب (C)</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>مدينتك</span>`;
+      }
       const ipMap = $('ip-map');
       if (!ipMap || ipMap.classList.contains('hidden')) return;
 
@@ -4924,7 +5039,12 @@ const SHARED_HORIZONS = [
       const step = 4;
       const cellW = (step / 360) * mapW + 0.8;
       const cellH = (step / 145) * mapH + 0.8;
-      const colors = {
+      const colors = isYal ? {
+        A: dk ? 'rgba(85, 152, 98, 0.74)'  : 'rgba(79, 138, 91, 0.70)',
+        B: dk ? 'rgba(145, 180, 96, 0.70)' : 'rgba(133, 168, 88, 0.66)',
+        C: dk ? 'rgba(166, 114, 170, 0.68)': 'rgba(155, 107, 158, 0.64)',
+        D: dk ? 'rgba(84, 132, 175, 0.65)' : 'rgba(76, 116, 153, 0.60)'
+      } : {
         A: dk ? 'rgba(85, 152, 98, 0.72)'  : 'rgba(79, 138, 91, 0.68)',
         B: dk ? 'rgba(166, 114, 170, 0.68)' : 'rgba(155, 107, 158, 0.64)',
         C: dk ? 'rgba(84, 132, 175, 0.65)' : 'rgba(76, 116, 153, 0.60)'
@@ -4935,7 +5055,7 @@ const SHARED_HORIZONS = [
         for (let lon = -180; lon < 180; lon += step) {
           const cLon = lon + step / 2;
           const ev = evalCrescent(eveJD, lat, cLon, cJD);
-          const col = colors[ev.z];
+          const col = colors[isYal ? ev.yz : ev.z];
           if (col) {
             ctx.fillStyle = col;
             ctx.fillRect(toX(lon), py, cellW, cellH);
@@ -4996,8 +5116,10 @@ const SHARED_HORIZONS = [
       const evDate = jdToDate(eveJD - S.hoff);
       const localEv = evalCrescent(eveJD, S.la, S.ln, cJD, (S && S.elev) || 0);
       const zNames = { A: 'عين مجردة (A)', B: 'محتملة بالعين المجردة (B)', C: 'منظار/تلسكوب فقط (C)', D: 'غير ممكنة (D)' };
+      const yNames = { A: 'سهل بالعين المجردة (A)', B: 'صفاء تام (B)', C: 'قد يحتاج منظاراً (C)', D: 'منظار فقط (D)', E: 'غير مرئي بالتلسكوب (E)', F: 'غير ممكنة (F)' };
       const ovNote = vmapShowOv ? ' · المنطقة المظللة بالذهبي تشترك مع مدينتك في جزء من الليل' : '';
-      txt('vmap-cap', `${is30 ? 'مساء ٣٠' : 'مساء ٢٩'} ${vh.mn} (${fmtGS(evDate)}) · في ${S.cn}: ${zNames[localEv.z] || zNames.D}${ovNote}`);
+      const locLbl = isYal ? (yNames[localEv.yz] || yNames.F) : (zNames[localEv.z] || zNames.D);
+      txt('vmap-cap', `${is30 ? 'مساء ٣٠' : 'مساء ٢٩'} ${vh.mn} (${fmtGS(evDate)}) · [${isYal ? 'يالوب' : 'عودة'}] في ${S.cn}: ${locLbl}${ovNote}`);
     }
 
     function renderYearGuide() {
@@ -5406,11 +5528,12 @@ const SHARED_HORIZONS = [
         if (refBody) {
           const dRel = (((qBearing - refBody.az) % 360) + 540) % 360 - 180;
           const aRel = Math.round(Math.abs(dRel));
+          const shNow = activeShrine(), shWord = shNow.id === 'kaaba' ? 'القبلة' : `اتجاه ${shNow.sh}`;
           const relTxt = aRel <= 4
-            ? `القبلة الآن أمام ${refBody.nm} مباشرةً ✓`
+            ? `${shWord} الآن أمام ${refBody.nm} مباشرةً ✓`
             : (aRel >= 176
-                ? `القبلة الآن خلف ${refBody.nm} تماماً (مع امتداد الظل)`
-                : `القبلة الآن على ${dRel > 0 ? 'يمين' : 'يسار'} ${refBody.nm} بـ ${aRel}°`);
+                ? `${shWord} الآن خلف ${refBody.nm} تماماً (مع امتداد الظل)`
+                : `${shWord} الآن على ${dRel > 0 ? 'يمين' : 'يسار'} ${refBody.nm} بـ ${aRel}°`);
           relEl.textContent = relTxt;
           relEl.classList.remove('hidden');
         } else {
@@ -5622,20 +5745,35 @@ const SHARED_HORIZONS = [
           : 'تلميح لجهازك: بعض أجهزة أندرويد تقرأ الشمال المغناطيسي — جرّب تفعيل المفتاح إذا لاحظت فرقاً ثابتاً عند المقارنة بالشمس.';
       }
     }
+    const activeShrine = () => SHRINES.find(s => s.id === qTargetId) || SHRINES[0];
     function renderQibla() {
-      const kLa = 21.4225 * D2R, kLn = 39.8262 * D2R, pLa = S.la * D2R, pLn = S.ln * D2R, dLn = kLn - pLn;
+      const sh = activeShrine(), isKaaba = sh.id === 'kaaba';
+      const shEl = $('q-shrines');
+      if (shEl) {
+        shEl.innerHTML = SHRINES.map(s => `<button type="button" class="chip ${s.id === sh.id ? 'active' : ''}" data-sh="${s.id}">${isEn() ? s.en : s.ar}</button>`).join('');
+        shEl.querySelectorAll('[data-sh]').forEach(b => b.addEventListener('click', () => {
+          qTargetId = b.dataset.sh;
+          renderQibla();
+        }));
+      }
+      const kLa = sh.la * D2R, kLn = sh.ln * D2R, pLa = S.la * D2R, pLn = S.ln * D2R, dLn = kLn - pLn;
       qBearing = fxA(Math.atan2(Math.sin(dLn), Math.cos(pLa) * Math.tan(kLa) - Math.sin(pLa) * Math.cos(dLn)) * R2D);
       const a = Math.sin((kLa - pLa) / 2) ** 2 + Math.cos(pLa) * Math.cos(kLa) * Math.sin(dLn / 2) ** 2;
       const dist = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      const tLbl = isEn() ? sh.en : (isKaaba ? 'القبلة' : sh.ar);
+      txt('q-ttl', isEn() ? (isKaaba ? 'Qibla Direction' : `Direction to ${sh.en}`) : (isKaaba ? 'اتجاه القبلة' : `اتجاه ${sh.ar}`));
+      txt('q-deg-lbl', isEn() ? (isKaaba ? 'Qibla Angle' : 'Bearing') : (isKaaba ? 'زاوية القبلة' : `زاوية ${sh.sh}`));
+      txt('q-dist-lbl', isEn() ? (isKaaba ? 'Distance to Kaaba' : 'Distance') : (isKaaba ? 'المسافة للكعبة' : `المسافة لـ${sh.sh}`));
       txt('q-city', cityName()); txt('q-deg', `${Math.round(qBearing)}°`); txt('q-dist', isEn() ? `${dist} km` : `${dist} كم`);
       if ($('q-needle')) $('q-needle').style.transform = `rotate(${qBearing.toFixed(1)}deg)`;
       if ($('q-cal-in')) $('q-cal-in').value = S.qcal; txt('q-cal-badge', (S.qcal > 0 ? '+' : '') + S.qcal + '°');
       const sq = calcSolarQiblaTimes(cNow.obj, qBearing);
+      const sqTtl = isKaaba ? 'وقت سمت القبلة بالشمس اليوم' : `وقت سمت ${sh.sh} بالشمس اليوم`;
       if (sq.length) {
         const lines = sq.map(x => `<strong dir="ltr">${fmtM(x.mins)}</strong> (${x.lbl} · ارتفاع ${x.alt}°)`).join('<br>');
-        htm('q-solar-box', `<div><strong>وقت سمت القبلة بالشمس اليوم</strong><small style="color:var(--text);">${lines}</small></div><span class="pill p-ok">بدون بوصلة</span>`);
+        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small style="color:var(--text);">${lines}</small></div><span class="pill p-ok">بدون بوصلة</span>`);
       } else {
-        htm('q-solar-box', `<div><strong>وقت سمت القبلة بالشمس اليوم</strong><small>لا يتقاطع سمت الشمس مع القبلة فوق الأفق اليوم — استخدم زر المحاذاة الحية أو البوصلة.</small></div><span class="pill p-gold">توجيه حي</span>`);
+        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small>لا يتقاطع سمت الشمس مع ${tLbl} فوق الأفق اليوم — استخدم زر المحاذاة الحية أو البوصلة.</small></div><span class="pill p-gold">توجيه حي</span>`);
       }
       renderWMMStatus();
       updateQiblaSky();
@@ -5869,13 +6007,14 @@ const SHARED_HORIZONS = [
       compOn = false; hasAbsOrient = false; compGotData = false; compSmooth = null; compDialAng = 0; relWarnShown = false;
       txt('q-stat', 'وضع الاتجاه الثابت');
       if ($('q-align-guide')) $('q-align-guide').classList.add('hidden');
-      if ($('c-dial')) $('c-dial').style.transform = 'rotate(0deg)';
+      if ($('c-dial')) { $('c-dial').style.transition = 'transform 0.18s ease-out'; $('c-dial').style.transform = 'rotate(0deg)'; }
       if ($('c-ring')) $('c-ring').classList.remove('ok');
       const bc = $('btn-comp');
       if (bc) { bc.textContent = 'تفعيل البوصلة الحية'; bc.className = 'btn b-pri b-full'; bc.style.fontSize = '0.78rem'; bc.style.padding = '0 10px'; }
     }
     function switchTab(t) {
       if (t !== 'qibla') { stopCompass(); stopSkyAlign(true); }
+      if (t !== 'ahillah') { stopIstCompass(); }
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       const p = $('p-' + t); if (p) p.classList.add('active');
       document.querySelectorAll('.nb').forEach(b => b.classList.toggle('active', b.dataset.t === t));
@@ -5884,7 +6023,7 @@ const SHARED_HORIZONS = [
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function openSettings() {
-      stopCompass(); stopSkyAlign(true);
+      stopCompass(); stopSkyAlign(true); stopIstCompass();
       renderSettings();
       const pg = $('pg-settings'); pg.classList.add('open'); pg.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -6123,7 +6262,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.23.1', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.1', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6186,11 +6325,12 @@ const SHARED_HORIZONS = [
     });
     on('st-imsak-btn', 'click', () => toast(`الإمساك: وقت احتياطي قبل الفجر الصادق (بزاوية ${S.ia.toFixed(1)}° و-${S.ip} د)، أما بدء الصيام الواجب فعند الفجر الصادق.`));
     on('st-mid-btn', 'click', () => toast(`منتصف الليل الشرعي: منتصف ما بين الغروب و${effMidMode(S) === 'sunrise' ? 'شروق الشمس' : 'الفجر الصادق'}، وهو آخر وقت اختياري لصلاة العشاء.`));
-    [['cs-mon','vc-mon'],['cs-yr','vc-yr'],['cs-ast','vc-ast']].forEach((x, idx, arr) => {
+    [['cs-mon','vc-mon'],['cs-yr','vc-yr'],['cs-conv','vc-conv'],['cs-ast','vc-ast']].forEach((x, idx, arr) => {
       on(x[0], 'click', () => {
         arr.forEach((y, i) => { $(y[0]).classList.toggle('active', i === idx); $(y[1]).classList.toggle('hidden', i !== idx); });
         if (x[0] === 'cs-mon') renderTodayAstroMonth();
         else if (x[0] === 'cs-yr') { renderYearGuide(); renderYearOccasions(); }
+        else if (x[0] === 'cs-conv') renderConverter();
         else if (x[0] === 'cs-ast') { renderEclipseTracker(); renderAnwaaGuide(); renderZodiacWheel(); }
       });
     });
@@ -6245,6 +6385,8 @@ const SHARED_HORIZONS = [
     on('vmap-d29', 'click', () => { vmapDayOff = 0; renderVisMap(); });
     on('vmap-d30', 'click', () => { vmapDayOff = 1; renderVisMap(); });
     on('vmap-ov', 'click', () => { vmapShowOv = !vmapShowOv; renderVisMap(); });
+    on('vmap-m-odeh', 'click', () => { vmapCrit = 'odeh'; renderVisMap(); });
+    on('vmap-m-yal', 'click', () => { vmapCrit = 'yallop'; renderVisMap(); });
     on('zw-acc', 'toggle', () => { renderZodiacWheel(); });
     function setZwTargetLon(newLon) {
       const ref = zwJD !== null ? zwJD : getLiveMoonLonAndAy().jdMid;
@@ -6340,7 +6482,10 @@ const SHARED_HORIZONS = [
       return fxA(hd + scrAng);
     }
     function onOrient(e) {
-      const isWebkit = typeof e.webkitCompassHeading === 'number';
+      const isWebkit = typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading);
+      const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '');
+      if (isIOS && !isWebkit) return; // Ignore relative alpha events on iOS
+      if (isWebkit && typeof e.webkitCompassAccuracy === 'number' && e.webkitCompassAccuracy < 0) return;
       const isAbs = isWebkit || e.absolute === true || e.type === 'deviceorientationabsolute';
       if (isAbs) {
         hasAbsOrient = true;
@@ -6348,23 +6493,29 @@ const SHARED_HORIZONS = [
       } else if (hasAbsOrient) {
         return;
       }
-      let hd = isWebkit ? e.webkitCompassHeading : calcAndroidHeading(e);
+      const scrAng = (screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0);
+      let hd = isWebkit ? fxA(e.webkitCompassHeading + scrAng) : calcAndroidHeading(e);
       if (hd === null || isNaN(hd)) return;
       if (!compGotData) { compGotData = true; clearTimeout(compTmr); }
-      const target = fxA(hd + S.qcal + (S.wmmAuto ? wmmDeclNow : 0));
-      // Circular low-pass filter to remove sensor jitter without 0°/360° jumps
+      // On iOS, webkitCompassHeading is already True North; never double-apply WMM declination
+      const wmmCorr = (!isWebkit && S.wmmAuto) ? wmmDeclNow : 0;
+      const target = fxA(hd + S.qcal + wmmCorr);
+      // Circular low-pass filter (snappier on iOS since Apple already fuses magnetometer+gyro)
+      const alphaF = isWebkit ? 0.45 : 0.25;
       if (compSmooth === null) {
         compSmooth = target;
         compDialAng = -target;
       } else {
         const step = (((target - compSmooth) % 360) + 540) % 360 - 180;
-        compSmooth = fxA(compSmooth + step * 0.25);
+        compSmooth = fxA(compSmooth + step * alphaF);
         const dialStep = (((-compSmooth - compDialAng) % 360) + 540) % 360 - 180;
         compDialAng += dialStep;
       }
       if ($('c-dial')) $('c-dial').style.transform = `rotate(${compDialAng.toFixed(1)}deg)`;
       const diff = Math.abs(((compSmooth - qBearing + 540) % 360) - 180);
-      $('c-ring').classList.toggle('ok', isAbs && diff <= 5);
+      const poorAcc = isWebkit && typeof e.webkitCompassAccuracy === 'number' && e.webkitCompassAccuracy > 25;
+      $('c-ring').classList.toggle('ok', isAbs && !poorAcc && diff <= 5);
       if (!isAbs) {
         txt('q-stat', `قراءة نسبية (${Math.round(compSmooth)}°) — غير دقيقة`);
         if (!relWarnShown && $('q-align-guide')) {
@@ -6372,8 +6523,15 @@ const SHARED_HORIZONS = [
           $('q-align-guide').classList.remove('hidden');
           relWarnShown = true;
         }
+      } else if (poorAcc) {
+        txt('q-stat', `معايرة مطلوبة (±${Math.round(e.webkitCompassAccuracy)}°)`);
+        if ($('q-align-guide')) {
+          $('q-align-guide').textContent = 'دقة حساس البوصلة منخفضة (بسبب مغناطيس أو غطاء MagSafe) — حرّك الآيفون بشكل رقم 8 أو استخدم زر «محاذاة مع الشمس».';
+          $('q-align-guide').classList.remove('hidden');
+          relWarnShown = true;
+        }
       } else {
-        txt('q-stat', diff <= 5 ? 'أنت متجه نحو القبلة ✓' : `البوصلة الحية (${Math.round(compSmooth)}°)`);
+        const shCur = activeShrine(); txt('q-stat', diff <= 5 ? (shCur.id === 'kaaba' ? 'أنت متجه نحو القبلة ✓' : `أنت متجه نحو ${shCur.sh} ✓`) : `البوصلة الحية (${Math.round(compSmooth)}°)`);
       }
     }
     on('btn-wmm-load', 'click', () => { if ($('wmm-file')) $('wmm-file').click(); });
@@ -6413,6 +6571,7 @@ const SHARED_HORIZONS = [
           if (await DeviceOrientationEvent.requestPermission() !== 'granted') { toast('لم يُمنح إذن البوصلة'); return; }
         }
         compGotData = false;
+        if ($('c-dial')) $('c-dial').style.transition = 'none';
         window.addEventListener('deviceorientationabsolute', onOrient, true);
         window.addEventListener('deviceorientation', onOrient, true);
         compOn = true;
@@ -6435,6 +6594,138 @@ const SHARED_HORIZONS = [
     on('q-cal-m', 'click', () => setQCal(S.qcal - 1)); on('q-cal-p', 'click', () => setQCal(S.qcal + 1));
     on('q-cal-rst', 'click', () => setQCal(0)); on('q-cal-in', 'change', e => setQCal(e.target.value));
 
+    // Live Crescent Compass Finder (uses 3D tilt-compensated compass + WMM + mAz/alt)
+    let istAbs = false, istSmooth = null, istGotData = false, istCompTmr = null;
+    function stopIstCompass() {
+      if (!istCompOn) return;
+      clearTimeout(istCompTmr);
+      window.removeEventListener('deviceorientationabsolute', onIstOrient, true);
+      window.removeEventListener('deviceorientation', onIstOrient, true);
+      istCompOn = false; istAbs = false; istSmooth = null; istGotData = false;
+      if ($('ist-comp-box')) { $('ist-comp-box').classList.add('hidden'); $('ist-comp-box').classList.remove('hit'); }
+      const b = $('btn-ist-comp');
+      if (b) { b.textContent = tr('توجيه حي نحو الهلال بالبوصلة', 'Live Crescent Finder'); b.className = 'btn b-pri b-sm b-full'; }
+    }
+    function onIstOrient(e) {
+      if (!istCompOn || !istCompEv) return;
+      const isWebkit = typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading);
+      const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '');
+      if (isIOS && !isWebkit) return;
+      if (isWebkit && typeof e.webkitCompassAccuracy === 'number' && e.webkitCompassAccuracy < 0) return;
+      const isAbs = isWebkit || e.absolute === true || e.type === 'deviceorientationabsolute';
+      if (isAbs) istAbs = true;
+      else if (istAbs) return;
+      const scrAng = (screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0);
+      const hd = isWebkit ? fxA(e.webkitCompassHeading + scrAng) : calcAndroidHeading(e);
+      if (hd === null || isNaN(hd)) return;
+      if (!istGotData) { istGotData = true; clearTimeout(istCompTmr); }
+      const wmmCorr = (!isWebkit && S.wmmAuto) ? wmmDeclNow : 0;
+      const target = fxA(hd + S.qcal + wmmCorr);
+      const alphaF = isWebkit ? 0.45 : 0.25;
+      if (istSmooth === null) istSmooth = target;
+      else istSmooth = fxA(istSmooth + ((((target - istSmooth) % 360) + 540) % 360 - 180) * alphaF);
+      const mAz = istCompEv.mAz || 270, mAlt = istCompEv.alt || 0;
+      const diff = (((mAz - istSmooth) % 360) + 540) % 360 - 180;
+      const aDiff = Math.abs(diff), hit = isAbs && aDiff <= 4;
+      const box = $('ist-comp-box'), dot = $('ist-comp-dot');
+      if (box) box.classList.toggle('hit', hit);
+      if (dot) dot.style.left = `${Math.max(6, Math.min(94, 50 + (diff / 60) * 44)).toFixed(1)}%`;
+      if (!isAbs) {
+        txt('ist-comp-dir', 'قراءة نسبية غير دقيقة — افتح الرابط في Google Chrome');
+      } else if (hit) {
+        txt('ist-comp-dir', `أنت موجّه نحو موقع الهلال ✓ · ارفع نظرك ${mAlt.toFixed(1)}°`);
+      } else {
+        txt('ist-comp-dir', `استدر ${diff > 0 ? 'يميناً' : 'يساراً'} ${Math.round(aDiff)}° · الارتفاع ${mAlt.toFixed(1)}°`);
+      }
+      txt('ist-comp-meta', `اتجاه هاتفك: ${Math.round(istSmooth)}° · سمت الهلال: ${Math.round(mAz)}° · يمين/يسار الشمس: ${istCompEv.dAz >= 0 ? '+' : ''}${(istCompEv.dAz || 0).toFixed(1)}°`);
+    }
+    on('btn-ist-comp', 'click', async () => {
+      if (istCompOn) { stopIstCompass(); toast('تم إيقاف التوجيه الحي للهلال'); return; }
+      if (!istCompEv || istCompEv.age <= 0 || istCompEv.alt <= 0) { toast('القمر تحت الأفق عند الغروب في هذا الشهر'); return; }
+      stopCompass(); stopSkyAlign(true);
+      try {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          if (await DeviceOrientationEvent.requestPermission() !== 'granted') { toast('لم يُمنح إذن البوصلة'); return; }
+        }
+        istGotData = false; istAbs = false; istSmooth = null; istCompOn = true;
+        window.addEventListener('deviceorientationabsolute', onIstOrient, true);
+        window.addEventListener('deviceorientation', onIstOrient, true);
+        if ($('ist-comp-box')) $('ist-comp-box').classList.remove('hidden');
+        const b = $('btn-ist-comp');
+        if (b) { b.textContent = tr('إيقاف التوجيه الحي للهلال', 'Stop Crescent Finder'); b.className = 'btn b-err b-sm b-full'; }
+        txt('ist-comp-dir', 'حرّك الهاتف نحو الأفق الغربي...');
+        clearTimeout(istCompTmr);
+        istCompTmr = setTimeout(() => {
+          if (istCompOn && !istGotData) txt('ist-comp-dir', 'لم يستجب حساس البوصلة — جرّب فتح الرابط في Google Chrome');
+        }, 2500);
+      } catch (e) { toast('تعذر تشغيل بوصلة الرصد'); }
+    });
+
+    // Smart Jurist-Aware Date Converter (Gregorian <-> Hijri)
+    function initConverterInputs() {
+      if ($('cv-h-d') && !$('cv-h-d').options.length) {
+        htm('cv-h-d', Array.from({ length: 30 }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join(''));
+      }
+      if ($('cv-h-m') && !$('cv-h-m').options.length) {
+        htm('cv-h-m', H_MON.slice(1).map((m, i) => `<option value="${i+1}">${m}</option>`).join(''));
+      }
+      if ($('cv-g-in') && !$('cv-g-in').value) $('cv-g-in').value = toISO(selD);
+      const h = getHijri(selD);
+      if ($('cv-h-d') && !convTargetDate) $('cv-h-d').value = String(h.d);
+      if ($('cv-h-m') && !convTargetDate) $('cv-h-m').value = String(h.m);
+      if ($('cv-h-y') && !$('cv-h-y').value) $('cv-h-y').value = String(h.y);
+    }
+    function renderConverter() {
+      initConverterInputs();
+      const j = JURISTS[S.jur] || JURISTS.sistani;
+      txt('conv-jur-sub', `وفق مبنى ${j.n} (${S.cn})`);
+      const isG2H = convMode === 'g2h';
+      if ($('cv-m-g2h')) $('cv-m-g2h').classList.toggle('active', isG2H);
+      if ($('cv-m-h2g')) $('cv-m-h2g').classList.toggle('active', !isG2H);
+      if ($('cv-g2h-box')) $('cv-g2h-box').classList.toggle('hidden', !isG2H);
+      if ($('cv-h2g-box')) $('cv-h2g-box').classList.toggle('hidden', isG2H);
+      let dObj = null, warnNote = '';
+      if (isG2H) {
+        const v = $('cv-g-in') ? $('cv-g-in').value : '';
+        if (v) { const ps = v.split('-').map(Number); if (ps.length === 3) dObj = new Date(ps[0], ps[1] - 1, ps[2]); }
+        if (!dObj) dObj = new Date(selD.getFullYear(), selD.getMonth(), selD.getDate());
+      } else {
+        const hd = Math.max(1, Math.min(30, parseInt($('cv-h-d')?.value, 10) || 1));
+        const hm = Math.max(1, Math.min(12, parseInt($('cv-h-m')?.value, 10) || 1));
+        const hy = Math.max(1350, Math.min(1550, parseInt($('cv-h-y')?.value, 10) || getHijri(cNow.obj).y));
+        const k = ymToK(hy, hm), sJD = mStartJD(k, S.jur, S.la, S.ln), nJD = mStartJD(k + 1, S.jur, S.la, S.ln);
+        const len = Math.max(29, Math.min(30, Math.round(nJD - sJD)));
+        const effD = Math.min(hd, len);
+        if (hd === 30 && len === 29) warnNote = `تنبيه: شهر ${H_MON[hm]} ${hy} هـ عدّته ٢٩ يوماً وفق مبنى ${j.n}؛ تم عرض اليوم ٢٩.`;
+        dObj = jdToDate(sJD + effD - 1 - S.hoff);
+      }
+      convTargetDate = dObj;
+      const h = getHijri(dObj), mp = calcMoonPhase(dObj), af = calcDayAstroFiqh(dObj, h);
+      const occs = getImamiOccasions(h, dObj.getDay());
+      const occTxt = occs.length ? `<div style="color:var(--gold-dark);font-weight:700;font-size:0.75rem;">✦ ${occs.map(o => o[0].split(' · ')[0]).join(' · ')}</div>` : '';
+      const warnHtml = warnNote ? `<div class="margin-note" style="color:var(--err);">${warnNote}</div>` : '';
+      htm('cv-out', `
+        <div class="row"><strong style="font-size:0.95rem;color:var(--primary);">${isG2H ? h.str : fmtG(dObj)}</strong><span class="pill ${af.badgeCls}">${af.badge}</span></div>
+        <div class="sub" style="font-weight:700;color:var(--text);">${isG2H ? fmtG(dObj) : h.str}</div>
+        <div class="sub">القمر: ${mp.name} (${mp.illPct}%) · البرج: ${af.tropName} · الطالع: ${af.anw.common} (${af.anw.star})</div>
+        ${occTxt}${warnHtml}
+      `);
+    }
+    on('cv-m-g2h', 'click', () => { convMode = 'g2h'; renderConverter(); });
+    on('cv-m-h2g', 'click', () => { convMode = 'h2g'; renderConverter(); });
+    on('cv-g-in', 'change', renderConverter);
+    on('cv-h-d', 'change', renderConverter);
+    on('cv-h-m', 'change', renderConverter);
+    on('cv-h-y', 'change', renderConverter);
+    on('btn-cv-jump', 'click', () => {
+      if (!convTargetDate) return;
+      selD = new Date(convTargetDate.getFullYear(), convTargetDate.getMonth(), convTargetDate.getDate());
+      isToday = toISO(selD) === cNow.key; astMonOff = 0; astSelDay = 0; zwLon = null; zwJD = null;
+      renderAll(); switchTab('today');
+      toast(`تم الانتقال إلى ${getHijri(selD).sh}`);
+    });
+
     // Language switcher (Arabic default, English optional)
     function setLang(l) {
       S.lang = l === 'en' ? 'en' : 'ar';
@@ -6451,7 +6742,7 @@ const SHARED_HORIZONS = [
       const cur = new Set(Array.isArray(S.icsPrayers) ? S.icsPrayers : defS.icsPrayers);
       if (cur.has(k)) cur.delete(k);
       else cur.add(k);
-      S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha'].filter(x => cur.has(x));
+      S.icsPrayers = ALL_ALERT_KEYS.filter(x => cur.has(x));
       saveS(); renderToday(); renderSettings();
     }));
     on('ics-all', 'click', () => { S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha']; saveS(); renderToday(); renderSettings(); });
@@ -6464,7 +6755,7 @@ const SHARED_HORIZONS = [
       const y = cNow.y, m = cNow.m - 1, days = new Date(y, m + 1, 0).getDate();
       const ls = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alahillah//AR'];
       const pNames = isEn() ? PRAYER_NOTI_EN : PRAYER_NOTI_AR;
-      const allP = ['fajr','dhuhr','asr','maghrib','isha'].map(k => [k, pNames[k]]);
+      const allP = ALL_ALERT_KEYS.map(k => [k, pNames[k]]);
       const selSet = new Set(Array.isArray(S.icsPrayers) && S.icsPrayers.length ? S.icsPrayers : ['fajr','dhuhr','maghrib']);
       const en = allP.filter(p => selSet.has(p[0]));
       const lead = Number.isFinite(Number(S.icsLead)) ? Number(S.icsLead) : 0;
@@ -6697,7 +6988,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.23.1';
+      const sw = `const CACHE = 'alahillah-v3.24.1';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -6777,7 +7068,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})`,
         jurist: (JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur,
-        version: 'v3.23.1'
+        version: 'v3.24.1'
       };
       if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', 'جاري إرسال ملاحظتك...');
@@ -6926,10 +7217,13 @@ self.addEventListener('fetch', e => {
             const totalSec = pr.secs[k] - leadMin * 60;
             const at = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + (totalSec - pr.tz * 3600) * 1000);
             if (at.getTime() <= nowMs + 15000) continue;
-            const title = names[k];
+            const title = names[k] || k;
+            const defBody = k === 'imsak' ? tr('بدأ وقت الإمساك الاحتياطي للصيام','Imsak precautionary time has started')
+              : (k === 'laylStart' ? tr('دخل الثلث الأخير من الليل — وقت فضيلة صلاة الليل','Last third of the night has begun')
+              : tr('حي على الصلاة','Time to pray'));
             const body = leadMin > 0
-              ? (isEn() ? `${leadMin} min until ${names[k]} (${fmtT(pr, k)})` : `بقي ${leadMin} دقائق على ${names[k]} (${fmtT(pr, k)})`)
-              : (isEn() ? 'Time to pray' : 'حي على الصلاة');
+              ? (isEn() ? `${leadMin} min until ${title} (${fmtT(pr, k)})` : `بقي ${leadMin} دقائق على ${title} (${fmtT(pr, k)})`)
+              : defBody;
             const item = { id: nid++, title, body, schedule: { at, allowWhileIdle: true } };
             if (snd) item.sound = snd;
             notifications.push(item);
@@ -6978,7 +7272,7 @@ self.addEventListener('fetch', e => {
         on('ios-noti-snd', 'change', e => { S.iosSound = e.target.value; saveS(); this.scheduleAll(true); });
         on('btn-ios-test', 'click', () => { this.haptic(); this.testIn5Sec(); });
         on('btn-ios-sync', 'click', () => { this.haptic(); this.scheduleAll(true); });
-        document.addEventListener('visibilitychange', () => { if (document.hidden) stopCompass(); else this.scheduleDebounced(); });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { stopCompass(); stopIstCompass(); } else this.scheduleDebounced(); });
         try {
           const AppPlg = this.plugin('App');
           if (AppPlg && AppPlg.addListener) AppPlg.addListener('appStateChange', st => { if (st && st.isActive) this.scheduleDebounced(); });
