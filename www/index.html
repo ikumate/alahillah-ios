@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.22.2" />
+  <link rel="manifest" href="./manifest.json?v=3.23.0" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -355,6 +355,33 @@
     .adv-unlock-btn { width: 100%; padding: 13px 14px; border-radius: 16px; background: var(--card); border: 1.5px dashed var(--gold); color: var(--gold-dark); font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); }
     .adv-unlock-btn:active { transform: scale(0.98); background: var(--gold-soft); }
     .swipe-hint { font-size: 0.67rem; color: var(--faint); text-align: center; margin-top: -4px; }
+    .bell-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--faint); flex-shrink: 0; transition: 0.16s ease; }
+    .bell-btn:active { transform: scale(0.9); }
+    .bell-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-dark); }
+    .bell-btn.off { opacity: 0.58; }
+    html[dir="ltr"] body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    html[dir="ltr"] .brand,
+    html[dir="ltr"] .strip > button,
+    html[dir="ltr"] .ast-banner,
+    html[dir="ltr"] .copt,
+    html[dir="ltr"] .ist-status-bar,
+    html[dir="ltr"] table { text-align: left; }
+    html[dir="ltr"] .strip > button:first-child { border-left: none; border-right: 1px solid var(--border); }
+    html[dir="ltr"] .p-card.next { border-right-width: 1px; border-left-width: 4px; background: linear-gradient(270deg, var(--card) 0%, var(--gold-soft) 100%); }
+    html[dir="ltr"] .p-card.now { border-right-width: 1px; border-left-width: 4px; background: linear-gradient(270deg, var(--card) 0%, var(--ok-soft) 100%); }
+    html[dir="ltr"] .ast-row,
+    html[dir="ltr"] .tl-row { border-right: none; border-left: 3px solid transparent; }
+    html[dir="ltr"] .ast-row.ok, html[dir="ltr"] .tl-row.ok { border-left-color: var(--ok); }
+    html[dir="ltr"] .ast-row.warn, html[dir="ltr"] .tl-row.warn { border-left-color: var(--err); }
+    html[dir="ltr"] .ast-row.gold, html[dir="ltr"] .tl-row.gold { border-left-color: var(--gold); }
+    html[dir="ltr"] .ast-row.info { border-left-color: var(--primary); }
+    html[dir="ltr"] .tl-row.tl-short { border-right: none; border-left: 3px dashed var(--muted); }
+    html[dir="ltr"] .sw span::after { right: auto; left: 3px; }
+    html[dir="ltr"] .sw input:checked + span::after { transform: translateX(20px); }
+    html[dir="ltr"] .sdot { margin-left: 0; margin-right: 6px; }
+    html[dir="ltr"] .tip-i { margin-right: 0; margin-left: 2px; }
+    html[dir="ltr"] .meth-list { padding: 0 0 0 16px; }
+    html[dir="ltr"] .c-dot { left: auto; right: 4px; }
   </style>
 </head>
 <body>
@@ -862,6 +889,18 @@
           <select id="s-city" class="inp"></select>
         </div>
 
+        <!-- 1.2 اللغة / Language -->
+        <div class="card pad stack-sm">
+          <div class="row">
+            <h2 id="lang-card-ttl" class="ttl">اللغة / Language</h2>
+            <span id="lang-badge" class="pill p-gold">العربية</span>
+          </div>
+          <div class="seg">
+            <button id="lg-ar" type="button" class="active">العربية</button>
+            <button id="lg-en" type="button">English</button>
+          </div>
+        </div>
+
         <!-- 1.5 أسلوب العرض (مبسّط / باحث) -->
         <div class="card pad stack-sm">
           <div class="row">
@@ -943,7 +982,7 @@
             <div id="ios-noti-opts" class="stack-sm" style="padding-top:6px;border-top:1px solid var(--line);">
               <label class="sub" style="font-weight:700;color:var(--text);">صوت إشعار الأذان
                 <select id="ios-noti-snd" class="inp" style="margin-top:4px;background:var(--card);">
-                  <option value="adhan.caf">صوت الأذان المدمج (adhan.caf — حتى ٢٩ ثانية)</option>
+                  <option value="adhan.caf">صوت الأذان المدمج (adhan.caf — حتى ٣٠ ثانية)</option>
                   <option value="default">نغمة إشعارات الآيفون الافتراضية</option>
                 </select>
               </label>
@@ -958,16 +997,16 @@
           <details id="ics-cust-acc" class="abox adv-only" style="padding:10px 12px;">
             <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--gold-dark);">
               <span>تخصيص الصلوات ووقت التذكير</span>
-              <span class="row-g"><span id="ics-sum" class="pill p-gold">٥ صلوات · 0 د</span><span style="color:var(--faint);">▾</span></span>
+              <span class="row-g"><span id="ics-sum" class="pill p-gold">٣ صلوات · عند الوقت</span><span style="color:var(--faint);">▾</span></span>
             </summary>
             <div class="stack-sm" style="margin-top:9px;">
               <div class="row"><span class="sub" style="font-weight:700;">الصلوات المصدّرة</span><div class="row-g"><button id="ics-all" type="button" class="chip">الكل (٥)</button><button id="ics-comb" type="button" class="chip">الجمع (٣)</button></div></div>
               <div id="ics-chips" class="cat-strip">
                 <button type="button" class="chip active" data-ipr="fajr">الفجر</button>
                 <button type="button" class="chip active" data-ipr="dhuhr">الظهر</button>
-                <button type="button" class="chip active" data-ipr="asr">العصر</button>
+                <button type="button" class="chip" data-ipr="asr">العصر</button>
                 <button type="button" class="chip active" data-ipr="maghrib">المغرب</button>
-                <button type="button" class="chip active" data-ipr="isha">العشاء</button>
+                <button type="button" class="chip" data-ipr="isha">العشاء</button>
               </div>
               <label class="sub" style="font-weight:700;">وقت التنبيه المسبق في التقويم
                 <select id="s-ics-lead" class="inp" style="margin-top:4px;">
@@ -1245,7 +1284,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.22.2</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.23.0</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -1307,6 +1346,34 @@
     const on = (id, ev, fn) => { const e = $(id); if (e) e.addEventListener(ev, fn); };
 
     const H_MON = ['','محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+    const H_MON_EN = ['','Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-Ula','Jumada al-Akhirah','Rajab',"Sha'ban",'Ramadan','Shawwal',"Dhu al-Qi'dah",'Dhu al-Hijjah'];
+    const isEn = () => (typeof S !== 'undefined' && S && S.lang === 'en');
+    const tr = (ar, en) => isEn() ? en : ar;
+    const hMon = m => isEn() ? (H_MON_EN[m] || '') : (H_MON[m] || '');
+    const CITY_EN = {
+      qatif:'Al-Qatif', ahsa:'Al-Ahsa', dammam:'Dammam', khobar:'Al-Khobar', jubail:'Jubail',
+      riyadh:'Riyadh', bahrain:'Manama', kuwait:'Kuwait', doha:'Doha', abudhabi:'Abu Dhabi', muscat:'Muscat',
+      makkah:'Makkah', madinah:'Madinah', najaf:'Najaf', karbala:'Karbala', baghdad:'Baghdad — Kadhimiya',
+      mashhad:'Mashhad', qom:'Qom', damascus:'Damascus',
+      custom:'My Location (GPS)', custom_manual:'Custom City'
+    };
+    const CITY_GRP_EN = { east:'Eastern Province', gcc:'Gulf Capitals', shrine:'Holy Cities' };
+    const PRESET_EN = { alahillah:'Alahillah', fajr:'Al-Fajr', lewa:'Lewa (Qom)', tehran:'Tehran', ummalqura:'Umm al-Qura', custom:'Custom' };
+    const JURIST_EN = {
+      sistani:'Ayatollah Sistani (Local · Naked Eye)',
+      old_world:'Old World Horizon (Naked Eye)',
+      khoei:'Ayatollah Khoei (Shared Night · Naked Eye)',
+      local_opt:'Local Horizon (Optical Aid)',
+      shared_opt:'Shared Night (Optical Aid)',
+      global_opt:'Global Horizon (Optical Aid)',
+      makkah_conj:'Makkah Conjunction (Umm al-Qura)'
+    };
+    const ZODIAC_EN = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+    const PRAYER_NOTI_AR = { fajr:'صلاة الفجر', dhuhr:'صلاة الظهر', asr:'صلاة العصر', maghrib:'صلاة المغرب', isha:'صلاة العشاء' };
+    const PRAYER_NOTI_EN = { fajr:'Fajr Prayer', dhuhr:'Dhuhr Prayer', asr:'Asr Prayer', maghrib:'Maghrib Prayer', isha:'Isha Prayer' };
+    const cityName = () => isEn() ? (CITY_EN[S.cid] || S.cn) : S.cn;
+    const jurName = id => isEn() ? (JURIST_EN[id] || (JURISTS[id] && JURISTS[id].n) || id) : ((JURISTS[id] && JURISTS[id].n) || id);
+    const zodiacName = idx => isEn() ? (ZODIAC_EN[idx] || '') : (ZODIAC[idx] || '');
 
     // 1. CITIES & JURISTS
     const CITY_GROUPS = [
@@ -2245,8 +2312,8 @@ const SHARED_HORIZONS = [
     // 6. STATE (preserves saved user settings)
     const SKEY = 'alahillah_state_v8';
     const defS = {
-      theme:'light', mode:'comb', uiMode:'simple', showSec:true, onboarded:false, jur:'sistani',
-      icsPrayers:['fajr','dhuhr','asr','maghrib','isha'], icsLead:0, sisScope:'city', highLat:'seventh', schMode:'hijri', scMode:'trop', midMode:'auto', midAutoMig:2,
+      theme:'light', lang:'ar', mode:'comb', uiMode:'simple', showSec:true, onboarded:false, jur:'sistani',
+      icsPrayers:['fajr','dhuhr','maghrib'], notiDef3Mig:1, icsLead:0, sisScope:'city', highLat:'seventh', schMode:'hijri', scMode:'trop', midMode:'auto', midAutoMig:2,
       hoff:0, locks:{}, obsMode:'auto', obsLa:-33.4, obsLn:-70.6, nightEnd:'fajr',
       cid:'qatif', cn:'القطيف', la:26.5196, ln:50.0115, elev:0, atmRef:false, atmTemp:10, atmPres:1010, tz:3, z:'Asia/Riyadh',
       preset:'alahillah', fa:15.0, ma:4.5, ia:18.0, ip:6, is:14.0, isMin:0, qcal:0,
@@ -2263,10 +2330,13 @@ const SHARED_HORIZONS = [
         const cn = (cObj && cObj.g) ? cObj.n : (p.cn || defS.cn);
         let midMode = (p.midMode === 'auto' || p.midMode === 'fajr' || p.midMode === 'sunrise') ? p.midMode : 'auto';
         if ((Number(p.midAutoMig) || 0) < 2) midMode = 'auto';
+        const lang = p.lang === 'en' ? 'en' : 'ar';
         const uiMode = (p.uiMode === 'simple' || p.uiMode === 'research') ? p.uiMode : 'research';
         const showSec = typeof p.showSec === 'boolean' ? p.showSec : true;
         const onboarded = typeof p.onboarded === 'boolean' ? p.onboarded : true;
-        return { ...defS, ...p, cid, cn, jur, uiMode, showSec, onboarded, midMode, midAutoMig: 2, icsPrayers: (Array.isArray(p.icsPrayers) && p.icsPrayers.length ? p.icsPrayers : defS.icsPrayers.slice()), icsLead: (Number.isFinite(Number(p.icsLead)) ? Number(p.icsLead) : 0), muazzin: (p.muazzin === 'moazenzadeh' ? 'qahtan' : (p.muazzin || 'qahtan')), fajrObs: (Array.isArray(p.fajrObs) ? p.fajrObs : []), off: { ...defS.off, ...(p.off||{}) }, locks: { ...(p.locks||{}) } };
+        let icsPrayers = Array.isArray(p.icsPrayers) ? p.icsPrayers.slice() : defS.icsPrayers.slice();
+        if ((Number(p.notiDef3Mig) || 0) < 1 && icsPrayers.length === 5) icsPrayers = ['fajr','dhuhr','maghrib'];
+        return { ...defS, ...p, lang, cid, cn, jur, uiMode, showSec, onboarded, midMode, midAutoMig: 2, notiDef3Mig: 1, icsPrayers, icsLead: (Number.isFinite(Number(p.icsLead)) ? Number(p.icsLead) : 0), muazzin: (p.muazzin === 'moazenzadeh' ? 'qahtan' : (p.muazzin || 'qahtan')), fajrObs: (Array.isArray(p.fajrObs) ? p.fajrObs : []), off: { ...defS.off, ...(p.off||{}) }, locks: { ...(p.locks||{}) } };
       } catch (e) { return JSON.parse(JSON.stringify(defS)); }
     }
     const saveS = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} if (typeof NativeAdhan !== 'undefined') NativeAdhan.scheduleDebounced(); };
@@ -2296,7 +2366,8 @@ const SHARED_HORIZONS = [
       const lk = S.locks[key];
       if (lk === 29 || lk === 30) len = lk;
       const day = Math.max(1, Math.min(len, Math.floor(jd - sJD) + 1));
-      return { y, m, d: day, len, key, sJD, last: day === len, mn: H_MON[m], str: `${day} ${H_MON[m]} ${y} هـ`, sh: `${day} ${H_MON[m]}` };
+      const mLbl = hMon(m);
+      return { y, m, d: day, len, key, sJD, last: day === len, mn: mLbl, str: isEn() ? `${day} ${mLbl} ${y} AH` : `${day} ${mLbl} ${y} هـ`, sh: `${day} ${mLbl}` };
     }
     function forecast(hy, hm, jId) {
       const k = ymToK(hy, hm), sJD = mStartJD(k, jId, S.la, S.ln), eve = sJD + 28, cJD = newMoonJD(k + 1);
@@ -2306,23 +2377,24 @@ const SHARED_HORIZONS = [
     }
 
     // 7. HELPERS
-    const fmtM = m => { const x = ((m % 1440) + 1440) % 1440, h = Math.floor(x / 60), mi = x % 60; return `${h % 12 || 12}:${String(mi).padStart(2,'0')} ${h >= 12 ? 'م' : 'ص'}`; };
-    const fmtS = s => { const x = ((Math.round(s) % 86400) + 86400) % 86400, h = Math.floor(x / 3600), mi = Math.floor((x % 3600) / 60), sc = x % 60; return `${h % 12 || 12}:${String(mi).padStart(2,'0')}:${String(sc).padStart(2,'0')} ${h >= 12 ? 'م' : 'ص'}`; };
+    const fmtAP = h => isEn() ? (h >= 12 ? 'PM' : 'AM') : (h >= 12 ? 'م' : 'ص');
+    const fmtM = m => { const x = ((m % 1440) + 1440) % 1440, h = Math.floor(x / 60), mi = x % 60; return `${h % 12 || 12}:${String(mi).padStart(2,'0')} ${fmtAP(h)}`; };
+    const fmtS = s => { const x = ((Math.round(s) % 86400) + 86400) % 86400, h = Math.floor(x / 3600), mi = Math.floor((x % 3600) / 60), sc = x % 60; return `${h % 12 || 12}:${String(mi).padStart(2,'0')}:${String(sc).padStart(2,'0')} ${fmtAP(h)}`; };
     const fmtT = (t, k) => S.showSec ? fmtS(t.secs[k]) : fmtM(t.mins[k]);
     const fmtTH = (t, k) => {
       if (!S.showSec) {
         const x = ((t.mins[k] % 1440) + 1440) % 1440, h = Math.floor(x / 60), mi = x % 60;
-        return `<span class="tm" dir="ltr">${h % 12 || 12}:${String(mi).padStart(2,'0')}<span class="t-ap">${h >= 12 ? 'م' : 'ص'}</span></span>`;
+        return `<span class="tm" dir="ltr">${h % 12 || 12}:${String(mi).padStart(2,'0')}<span class="t-ap">${fmtAP(h)}</span></span>`;
       }
       const x = ((Math.round(t.secs[k]) % 86400) + 86400) % 86400, h = Math.floor(x / 3600), mi = Math.floor((x % 3600) / 60), sc = x % 60;
-      return `<span class="tm" dir="ltr">${h % 12 || 12}:${String(mi).padStart(2,'0')}<span class="t-sec">:${String(sc).padStart(2,'0')}</span><span class="t-ap">${h >= 12 ? 'م' : 'ص'}</span></span>`;
+      return `<span class="tm" dir="ltr">${h % 12 || 12}:${String(mi).padStart(2,'0')}<span class="t-sec">:${String(sc).padStart(2,'0')}</span><span class="t-ap">${fmtAP(h)}</span></span>`;
     };
     const fmtCD = s => { const a = Math.max(0, Math.floor(s)); return `${String(Math.floor(a/3600)).padStart(2,'0')}:${String(Math.floor((a%3600)/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`; };
     const toISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const fmtG = d => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d); } catch (e) { return toISO(d); } };
-    const fmtGS = d => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { weekday:'short', day:'numeric', month:'short' }).format(d); } catch (e) { return toISO(d); } };
-    const fmtGSY = d => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { weekday:'short', day:'numeric', month:'short', year:'numeric' }).format(d); } catch (e) { return toISO(d); } };
-    const fmtDur = mins => { const m = Math.max(0, Math.round(mins)); return `${Math.floor(m / 60)} س ${m % 60} د`; };
+    const fmtG = d => { try { return new Intl.DateTimeFormat(isEn() ? 'en-US' : 'ar-SA-u-ca-gregory', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d); } catch (e) { return toISO(d); } };
+    const fmtGS = d => { try { return new Intl.DateTimeFormat(isEn() ? 'en-US' : 'ar-SA-u-ca-gregory', { weekday:'short', day:'numeric', month:'short' }).format(d); } catch (e) { return toISO(d); } };
+    const fmtGSY = d => { try { return new Intl.DateTimeFormat(isEn() ? 'en-US' : 'ar-SA-u-ca-gregory', { weekday:'short', day:'numeric', month:'short', year:'numeric' }).format(d); } catch (e) { return toISO(d); } };
+    const fmtDur = mins => { const m = Math.max(0, Math.round(mins)); return isEn() ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)} س ${m % 60} د`; };
     function calcSunNow() {
       const jd = Date.now() / 86400000 + 2440587.5, dip = dipDeg((S && S.elev) || 0);
       const sn = sunPos(jd);
@@ -3994,6 +4066,147 @@ const SHARED_HORIZONS = [
     }
 
     // 8. RENDERERS
+    const EN_STATIC = [
+      ['.splash-ttl', 'Alahillah'],
+      ['.splash-ref', 'Surah Al-Baqarah · 189'],
+      ['.app-name', 'Alahillah'],
+      ['#btn-today', 'Back to Today'],
+      ['#m-comb', 'Combined (3)'],
+      ['#m-det', 'Detailed (5)'],
+      ['#btn-share', 'Share Text'],
+      ['#btn-png-today', 'Today Card (PNG)'],
+      ['.swipe-hint', 'Swipe left or right to navigate days'],
+      ['#as-ist', 'Crescent'],
+      ['#as-sch', 'Schedule'],
+      ['#btn-ist-cur', 'Current Month'],
+      ['#btn-share-ist', 'Share Crescent Card'],
+      ['#btn-png-ist', 'Save Image (PNG)'],
+      ['#it-map', 'Map'],
+      ['#it-lock', 'Lock'],
+      ['#it-log', 'Log'],
+      ['#it-jur', 'Jurists'],
+      ['#vmap-d29', '29th Eve'],
+      ['#vmap-d30', '30th Eve (Next Day)'],
+      ['#lk-auto', 'Auto'],
+      ['#lk-29', '29 Days'],
+      ['#lk-30', '30 Days'],
+      ['#sch-hij', 'Hijri Schedule'],
+      ['#sch-greg', 'Gregorian Table'],
+      ['#btn-csv', 'Export Monthly Schedule (CSV)'],
+      ['#cs-mon', 'Month'],
+      ['#cs-yr', 'Year'],
+      ['#cs-ast', 'Astronomy'],
+      ['#ast-tab-mon', 'Calendar'],
+      ['#ast-tab-day', 'Today'],
+      ['#ast-tab-ev', 'Month Events'],
+      ['#ecl-f-loc', 'Visible in Your City'],
+      ['#ecl-f-all', 'All Worldwide'],
+      ['#st-back', '← Back'],
+      ['#pg-settings .p-top strong.ttl', 'Settings'],
+      ['#btn-gps', 'Locate Me (GPS)'],
+      ['#um-simple', 'Simple Mode'],
+      ['#um-research', 'Researcher Mode'],
+      ['#btn-ios-test', 'Test in 5s'],
+      ['#btn-ios-sync', 'Reschedule Now'],
+      ['#ics-all', 'All (5)'],
+      ['#ics-comb', 'Combined (3)'],
+      ['#btn-ics', 'Export Month to Calendar (.ics)'],
+      ['#btn-unlock-adv span:first-child', 'Open Researcher Settings (Angles, Calibration, Backup)'],
+      ['#btn-fb-send', 'Send Feedback'],
+      ['#btn-upd', 'Check for Updates'],
+      ['#cm-gps', 'Detect My Location (GPS)'],
+      ['#onb-gps', 'Auto-detect (GPS)'],
+      ['#onb-um-s', 'Simple Mode (Recommended)'],
+      ['#onb-um-r', 'Researcher Mode'],
+      ['#onb-start', 'Start Using Alahillah'],
+      ['#p-qibla .ttl', 'Qibla Direction'],
+      ['#p-qibla .g2.tab .mbox:nth-child(1) span', 'Qibla Angle'],
+      ['#p-qibla .g2.tab .mbox:nth-child(2) span', 'Distance to Kaaba'],
+      ['.bnav .nb[data-t="today"] span:last-child', 'Today'],
+      ['.bnav .nb[data-t="ahillah"] span:last-child', 'Crescent'],
+      ['.bnav .nb[data-t="calendar"] span:last-child', 'Calendar'],
+      ['.bnav .nb[data-t="qibla"] span:last-child', 'Qibla'],
+      ['#p-today .today-grp details.acc:nth-child(1) summary .row-g > div > span:first-child', 'Virtue Times & Night Prayer'],
+      ['#p-today .today-grp details.acc:nth-child(1) .acc-sub', 'End of virtue times, fasting duration & last third'],
+      ['#deeds-acc summary .row-g > div > span:first-child', 'Daily Deeds & Occasions'],
+      ['#btn-ast-banner div > div:first-child', 'Astronomical Conditions'],
+      ['#p-today .row > span[style*="0.84rem"]', "Today's Prayer Times"],
+      ['#st-imsak-btn > span', 'Imsak ⓘ'],
+      ['#city-mod .ttl', 'Select City'],
+      ['#onb-mod .ttl', 'Welcome to Alahillah'],
+      ['#fb-card .ttl', 'Feedback & Contact'],
+      ['#fb-card .sub', 'Share your feedback or suggestions'],
+      ['#ics-chips [data-ipr="fajr"]', 'Fajr'],
+      ['#ics-chips [data-ipr="dhuhr"]', 'Dhuhr'],
+      ['#ics-chips [data-ipr="asr"]', 'Asr'],
+      ['#ics-chips [data-ipr="maghrib"]', 'Maghrib'],
+      ['#ics-chips [data-ipr="isha"]', 'Isha']
+    ];
+    function populateCitySelects() {
+      const en = isEn();
+      const htmlOpt = CITY_GROUPS.map(g =>
+        `<optgroup label="${en ? (CITY_GRP_EN[g.id] || g.t) : g.t}">${CITIES.filter(c => c.g === g.id).map(c => `<option value="${c.id}">${en ? (CITY_EN[c.id] || c.n) : c.n}</option>`).join('')}</optgroup>`
+      ).join('') + `<optgroup label="${en ? 'Auto / Custom' : 'تحديد تلقائي / مخصص'}">${CITIES.filter(c => !c.g).map(c => `<option value="${c.id}">${en ? (CITY_EN[c.id] || c.n) : c.n}</option>`).join('')}</optgroup>`;
+      htm('s-city', htmlOpt);
+      htm('onb-city', htmlOpt);
+      if ($('s-city')) $('s-city').value = S.cid;
+      if ($('onb-city')) $('onb-city').value = S.cid;
+    }
+    function applyLang() {
+      const en = isEn();
+      document.documentElement.lang = en ? 'en' : 'ar';
+      document.documentElement.dir = en ? 'ltr' : 'rtl';
+      document.title = en ? 'Alahillah — Prayer Times & Crescent' : 'الأهلة — أوقات الصلاة والاستهلال';
+      for (const [sel, enTxt] of EN_STATIC) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        if (el.dataset.ar === undefined) el.dataset.ar = el.textContent;
+        el.textContent = en ? enTxt : el.dataset.ar;
+      }
+      // Settings section titles & key labels
+      const setTtls = document.querySelectorAll('#pg-settings .card > .row > div > h2.ttl, #pg-settings .card > h2.ttl');
+      const setMap = [
+        ['المدينة والموقع', 'City & Location'],
+        ['اللغة / Language', 'Language'],
+        ['أسلوب العرض', 'Display Mode'],
+        ['الاستهلال والمعيار الفلكي', 'Crescent & Astronomical Method'],
+        ['التنبيه والصوت', 'Notifications & Audio']
+      ];
+      setTtls.forEach(el => {
+        if (el.dataset.ar === undefined) el.dataset.ar = el.textContent.trim();
+        const hit = setMap.find(m => m[0] === el.dataset.ar);
+        if (hit) el.textContent = en ? hit[1] : hit[0];
+      });
+      // Compass cardinal letters
+      const cTexts = document.querySelectorAll('#c-dial > text');
+      const cardsAr = ['ش','ج','ق','غ'], cardsEn = ['N','S','E','W'];
+      cTexts.forEach((el, i) => { if (i < 4) el.textContent = en ? cardsEn[i] : cardsAr[i]; });
+      // Feedback placeholders
+      if ($('fb-msg')) $('fb-msg').placeholder = en ? 'Write your feedback or suggestion here...' : 'اكتب ملاحظتك أو اقتراحك هنا...';
+      if ($('fb-contact')) $('fb-contact').placeholder = en ? 'Name or contact info (optional)' : 'الاسم أو وسيلة تواصل (اختياري)';
+      // iOS notification card labels
+      const iosTtl = document.querySelector('#ios-noti-box .trow div > div:first-child');
+      if (iosTtl) {
+        if (iosTtl.dataset.ar === undefined) iosTtl.dataset.ar = iosTtl.textContent;
+        iosTtl.textContent = en ? 'Automatic Adhan Alerts (iPhone)' : iosTtl.dataset.ar;
+      }
+      const iosSub = document.querySelector('#ios-noti-box .trow .sub');
+      if (iosSub) {
+        if (iosSub.dataset.ar === undefined) iosSub.dataset.ar = iosSub.textContent;
+        iosSub.textContent = en ? 'Offline local notifications even when the app is closed' : iosSub.dataset.ar;
+      }
+      const sndOpt0 = document.querySelector('#ios-noti-snd option[value="adhan.caf"]');
+      const sndOpt1 = document.querySelector('#ios-noti-snd option[value="default"]');
+      if (sndOpt0) sndOpt0.textContent = en ? 'Bundled Adhan Sound (adhan.caf — up to 30s)' : 'صوت الأذان المدمج (adhan.caf — حتى ٣٠ ثانية)';
+      if (sndOpt1) sndOpt1.textContent = en ? 'Default iPhone Notification Sound' : 'نغمة إشعارات الآيفون الافتراضية';
+      const tAdhan = $('btn-test-adhan');
+      if (tAdhan && !AdhanPlayer.playing) tAdhan.textContent = en ? 'Test Adhan Sound' : 'تجربة صوت الأذان';
+      if ($('lg-ar')) $('lg-ar').classList.toggle('active', !en);
+      if ($('lg-en')) $('lg-en').classList.toggle('active', en);
+      txt('lang-badge', en ? 'English' : 'العربية');
+      populateCitySelects();
+    }
+
     function applyTheme() {
       const dk = S.theme === 'dark', simp = (S.uiMode || 'simple') === 'simple';
       document.documentElement.classList.toggle('dark', dk);
@@ -4018,8 +4231,8 @@ const SHARED_HORIZONS = [
     function prayerStatus(t, n) {
       const secOf = (obj, k) => S.showSec ? obj.secs[k] : obj.mins[k] * 60;
       const seq = S.mode === 'comb'
-        ? [['fajr','الفجر الصادق'],['dhuhr','الظهرين'],['maghrib','العشاءين']]
-        : [['fajr','الفجر الصادق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+        ? [['fajr',tr('الفجر الصادق','True Fajr')],['dhuhr',tr('الظهرين','Dhuhr & Asr')],['maghrib',tr('العشاءين','Maghrib & Isha')]]
+        : [['fajr',tr('الفجر الصادق','True Fajr')],['dhuhr',tr('الظهر','Dhuhr')],['asr',tr('العصر','Asr')],['maghrib',tr('المغرب','Maghrib')],['isha',tr('العشاء','Isha')]];
       let upIdx = -1;
       for (let i = 0; i < seq.length; i++) {
         if (secOf(t, seq[i][0]) > n.sec) { upIdx = i; break; }
@@ -4029,7 +4242,7 @@ const SHARED_HORIZONS = [
         up = { k: seq[upIdx][0], n: seq[upIdx][1], tObj: t, d: secOf(t, seq[upIdx][0]) - n.sec };
       } else {
         const tm = calcPrayers(new Date(n.y, n.m - 1, n.d + 1), S);
-        up = { k: 'fajr', n: 'الفجر الصادق', tObj: tm, d: (86400 - n.sec) + secOf(tm, 'fajr') };
+        up = { k: 'fajr', n: tr('الفجر الصادق','True Fajr'), tObj: tm, d: (86400 - n.sec) + secOf(tm, 'fajr') };
       }
       const prevIdx = upIdx === -1 ? (seq.length - 1) : (upIdx - 1);
       if (prevIdx >= 0) {
@@ -4051,7 +4264,7 @@ const SHARED_HORIZONS = [
       lastNxK = st.sig;
       const lblEl = $('nx-lbl');
       if (lblEl) {
-        lblEl.textContent = st.isNow ? 'دخل وقت الصلاة الآن' : 'الصلاة القادمة';
+        lblEl.textContent = st.isNow ? tr('دخل وقت الصلاة الآن','Prayer Time Entered') : tr('الصلاة القادمة','Next Prayer');
         lblEl.style.color = st.isNow ? '#7de0ac' : '';
       }
       txt('nx-name', st.n);
@@ -4059,12 +4272,12 @@ const SHARED_HORIZONS = [
       if (ntEl && ntEl.dataset.v !== ntH) { ntEl.dataset.v = ntH; ntEl.innerHTML = ntH; }
       const cdW = $('nx-cd-wrap');
       if (cdW) cdW.classList.toggle('now', st.isNow);
-      txt('nx-cd-lbl', st.isNow ? 'مضى على الأذان' : 'المتبقي');
+      txt('nx-cd-lbl', st.isNow ? tr('مضى على الأذان','Since Adhan') : tr('المتبقي','Remaining'));
       txt('nx-cd', fmtCD(st.isNow ? st.elapsed : st.d));
       const subEl = $('nx-sub');
       if (subEl) {
         if (st.isNow) {
-          subEl.textContent = `القادمة: ${st.next.n} بعد ${fmtDur(Math.ceil(st.next.d / 60))}`;
+          subEl.textContent = isEn() ? `Next: ${st.next.n} in ${fmtDur(Math.ceil(st.next.d / 60))}` : `القادمة: ${st.next.n} بعد ${fmtDur(Math.ceil(st.next.d / 60))}`;
           subEl.classList.remove('hidden');
         } else {
           subEl.classList.add('hidden');
@@ -4073,7 +4286,7 @@ const SHARED_HORIZONS = [
       const ns = cNow.sec, sr = t.secs.sunrise, ss = t.secs.sunset, day = ns >= sr && ns <= ss;
       let p = day ? (ns - sr) / Math.max(1, ss - sr) : (((ns - ss + 86400) % 86400) / Math.max(1, (t.secs.fajr - ss + 86400) % 86400));
       p = Math.max(0, Math.min(1, p));
-      txt('arc-s', day ? 'الشروق' : 'الغروب'); txt('arc-e', day ? 'الغروب' : 'الفجر');
+      txt('arc-s', day ? tr('الشروق','Sunrise') : tr('الغروب','Sunset')); txt('arc-e', day ? tr('الغروب','Sunset') : tr('الفجر','Fajr'));
       const ang = Math.PI * (1 - p), dot = $('sun-dot'), arc = $('sun-arc');
       if (dot) { dot.setAttribute('cx', (90 + 70 * Math.cos(ang)).toFixed(1)); dot.setAttribute('cy', (68 - 56 * Math.sin(ang)).toFixed(1)); }
       if (arc) { arc.style.strokeDasharray = '202'; arc.style.strokeDashoffset = String(202 * (1 - p)); }
@@ -4081,16 +4294,16 @@ const SHARED_HORIZONS = [
     }
 
     function renderToday() {
-      txt('hdr-city', S.cn);
+      txt('hdr-city', cityName());
       const prId = detectPreset();
-      const prShort = { alahillah:'الأهلة', fajr:'تقويم الفجر', lewa:'لواء قم', tehran:'طهران', ummalqura:'أم القرى', custom:'مخصص' };
+      const prShort = isEn() ? PRESET_EN : { alahillah:'الأهلة', fajr:'تقويم الفجر', lewa:'لواء قم', tehran:'طهران', ummalqura:'أم القرى', custom:'مخصص' };
       const angEl = $('hdr-ang');
       if ((S.uiMode || 'simple') === 'simple') {
-        if (angEl) angEl.setAttribute('dir', 'rtl');
-        txt('hdr-ang', prShort[prId] || 'مخصص');
+        if (angEl) angEl.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
+        txt('hdr-ang', prShort[prId] || tr('مخصص','Custom'));
       } else {
         if (angEl) angEl.setAttribute('dir', 'ltr');
-        txt('hdr-ang', `${S.fa.toFixed(1)}° / ${S.ma <= 0.01 ? 'الغروب' : S.ma.toFixed(1) + '°'}`);
+        txt('hdr-ang', `${S.fa.toFixed(1)}° / ${S.ma <= 0.01 ? tr('الغروب','Sunset') : S.ma.toFixed(1) + '°'}`);
       }
       const h = getHijri(selD), t = calcPrayers(selD, S);
       txt('d-hijri', h.str); txt('d-greg', fmtG(selD));
@@ -4117,31 +4330,48 @@ const SHARED_HORIZONS = [
         } else kb.classList.add('hidden');
       } else kb.classList.add('hidden');
 
-      htm('st-imsak', fmtTH(t, 'imsak')); htm('st-mid', fmtTH(t, 'midnight')); txt('st-mid-lbl', effMidMode(S) === 'sunrise' ? 'منتصف الليل (للشروق)' : 'منتصف الليل (للفجر)');
+      htm('st-imsak', fmtTH(t, 'imsak')); htm('st-mid', fmtTH(t, 'midnight')); txt('st-mid-lbl', effMidMode(S) === 'sunrise' ? tr('منتصف الليل (للشروق)','Midnight (Sunrise)') : tr('منتصف الليل (للفجر)','Midnight (Fajr)'));
       $('m-comb').classList.toggle('active', S.mode === 'comb');
       $('m-det').classList.toggle('active', S.mode === 'det');
 
       const st = isToday ? prayerStatus(t, cNow) : null;
       const items = S.mode === 'comb'
-        ? [['fajr','الفجر الصادق',fmtTH(t,'fajr'),`الشروق ${fmtTH(t,'sunrise')}`],
-           ['dhuhr','الظهرين',fmtTH(t,'dhuhr'),`فضيلة العصر ${fmtTH(t,'asr')} · الغروب ${fmtTH(t,'sunset')}`],
-           ['maghrib','العشاءين',fmtTH(t,'maghrib'),`فضيلة العشاء ${fmtTH(t,'isha')} · منتصف الليل ${fmtTH(t,'midnight')}`]]
-        : [['fajr','الفجر الصادق',fmtTH(t,'fajr'),`الشروق ${fmtTH(t,'sunrise')}`],['dhuhr','الظهر',fmtTH(t,'dhuhr'),''],
-           ['asr','العصر',fmtTH(t,'asr'),`الغروب ${fmtTH(t,'sunset')}`],['maghrib','المغرب',fmtTH(t,'maghrib'),''],
-           ['isha','العشاء',fmtTH(t,'isha'),`منتصف الليل ${fmtTH(t,'midnight')}`]];
+        ? [['fajr',tr('الفجر الصادق','True Fajr'),fmtTH(t,'fajr'),`${tr('الشروق','Sunrise')} ${fmtTH(t,'sunrise')}`],
+           ['dhuhr',tr('الظهرين','Dhuhr & Asr'),fmtTH(t,'dhuhr'),`${tr('فضيلة العصر','Asr Virtue')} ${fmtTH(t,'asr')} · ${tr('الغروب','Sunset')} ${fmtTH(t,'sunset')}`],
+           ['maghrib',tr('العشاءين','Maghrib & Isha'),fmtTH(t,'maghrib'),`${tr('فضيلة العشاء','Isha Virtue')} ${fmtTH(t,'isha')} · ${tr('منتصف الليل','Midnight')} ${fmtTH(t,'midnight')}`]]
+        : [['fajr',tr('الفجر الصادق','True Fajr'),fmtTH(t,'fajr'),`${tr('الشروق','Sunrise')} ${fmtTH(t,'sunrise')}`],['dhuhr',tr('الظهر','Dhuhr'),fmtTH(t,'dhuhr'),''],
+           ['asr',tr('العصر','Asr'),fmtTH(t,'asr'),`${tr('الغروب','Sunset')} ${fmtTH(t,'sunset')}`],['maghrib',tr('المغرب','Maghrib'),fmtTH(t,'maghrib'),''],
+           ['isha',tr('العشاء','Isha'),fmtTH(t,'isha'),`${tr('منتصف الليل','Midnight')} ${fmtTH(t,'midnight')}`]];
 
-      const spkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+      const bellOnSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+      const bellOffSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+      const activeNotis = Array.isArray(S.icsPrayers) ? S.icsPrayers : ['fajr','dhuhr','maghrib'];
       htm('p-list', items.map(it => {
         const isHit = st && st.k === it[0];
         const cardCls = isHit ? (st.isNow ? 'now' : 'next') : '';
         const tagHtml = isHit
           ? (st.isNow
-              ? '<span class="pill p-ok" style="padding:2px 7px;font-size:0.65rem;">دخل الوقت</span>'
-              : '<span class="pill p-gold" style="padding:2px 7px;font-size:0.65rem;">القادمة</span>')
+              ? `<span class="pill p-ok" style="padding:2px 7px;font-size:0.65rem;">${tr('دخل الوقت','Now')}</span>`
+              : `<span class="pill p-gold" style="padding:2px 7px;font-size:0.65rem;">${tr('القادمة','Next')}</span>`)
           : '';
-        return `<div class="p-card ${cardCls}"><div class="row"><div class="row-g"><button type="button" class="spk-btn ${AdhanPlayer.playing?'playing':''}" aria-label="تجربة الصوت">${spkSvg}</button><span class="p-name">${it[1]}</span>${tagHtml}</div><span class="p-time tab">${it[2]}</span></div>${it[3] ? `<div class="p-sub tab">${it[3]}</div>` : ''}</div>`;
+        const isOn = activeNotis.includes(it[0]);
+        const bLbl = isOn ? tr('كتم تنبيه الصلاة','Mute prayer alert') : tr('تفعيل تنبيه الصلاة','Enable prayer alert');
+        return `<div class="p-card ${cardCls}"><div class="row"><div class="row-g"><button type="button" class="bell-btn ${isOn ? 'on' : 'off'}" data-bpr="${it[0]}" aria-label="${bLbl}" aria-pressed="${isOn}" title="${bLbl}">${isOn ? bellOnSvg : bellOffSvg}</button><span class="p-name">${it[1]}</span>${tagHtml}</div><span class="p-time tab">${it[2]}</span></div>${it[3] ? `<div class="p-sub tab">${it[3]}</div>` : ''}</div>`;
       }).join(''));
-      $('p-list').querySelectorAll('.spk-btn').forEach(b => b.addEventListener('click', () => AdhanPlayer.toggle()));
+      $('p-list').querySelectorAll('.bell-btn').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.bpr;
+        const cur = new Set(Array.isArray(S.icsPrayers) ? S.icsPrayers : ['fajr','dhuhr','maghrib']);
+        let turnedOn = false;
+        if (cur.has(k)) { cur.delete(k); turnedOn = false; }
+        else { cur.add(k); turnedOn = true; }
+        S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha'].filter(x => cur.has(x));
+        if (typeof NativeAdhan !== 'undefined') NativeAdhan.haptic();
+        saveS(); renderToday(); renderSettings();
+        const pLbl = isEn() ? (PRAYER_NOTI_EN[k] || k) : (PRAYER_NOTI_AR[k] || k);
+        toast(turnedOn
+          ? (isEn() ? `${pLbl} alert enabled` : `تم تفعيل تنبيه ${pLbl}`)
+          : (isEn() ? `${pLbl} alert muted` : `تم كتم تنبيه ${pLbl}`));
+      }));
 
       const tMin = k => S.showSec ? (t.secs[k] / 60) : t.mins[k];
       const fastFajrM = Math.round(((tMin('maghrib') - tMin('fajr')) + 1440) % 1440);
@@ -4149,16 +4379,16 @@ const SHARED_HORIZONS = [
       const dayLenM = Math.round(((tMin('sunset') - tMin('sunrise')) + 1440) % 1440);
       const nightLenM = 1440 - dayLenM;
       htm('fadila-box', [
-        ['نهاية فضيلة الفجر', 'fajrEnd', 0],
-        ['نهاية فضيلة الظهر', 'dhuhrEnd', 0],
-        ['نهاية فضيلة العصر', 'asrEnd', 0],
-        ['نهاية فضيلة المغرب', 'maghribEnd', 0],
-        ['نهاية فضيلة العشاء (ثلث الليل)', 'ishaEnd', 0],
-        ['فضيلة صلاة الليل (الثلث الأخير)', 'laylStart', 1]
+        [tr('نهاية فضيلة الفجر','Fajr Virtue Ends'), 'fajrEnd', 0],
+        [tr('نهاية فضيلة الظهر','Dhuhr Virtue Ends'), 'dhuhrEnd', 0],
+        [tr('نهاية فضيلة العصر','Asr Virtue Ends'), 'asrEnd', 0],
+        [tr('نهاية فضيلة المغرب','Maghrib Virtue Ends'), 'maghribEnd', 0],
+        [tr('نهاية فضيلة العشاء (ثلث الليل)','Isha Virtue Ends (1/3 Night)'), 'ishaEnd', 0],
+        [tr('فضيلة صلاة الليل (الثلث الأخير)','Night Prayer (Last Third)'), 'laylStart', 1]
       ].map(r => `<div class="f-row ${r[2] ? 'hi' : ''}"><span>${r[0]}</span><strong>${fmtTH(t, r[1])}</strong></div>`).join('')
       + `<div class="g2" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
-           <div class="mbox"><span>مدة الصيام (الفجر ← المغرب)</span><strong>${fmtDur(fastFajrM)}</strong><span style="margin-top:2px;font-size:0.63rem;">من الإمساك: ${fmtDur(fastImsakM)}</span></div>
-           <div class="mbox"><span>طول النهار (الشروق ← الغروب)</span><strong>${fmtDur(dayLenM)}</strong><span style="margin-top:2px;font-size:0.63rem;">طول الليل: ${fmtDur(nightLenM)}</span></div>
+           <div class="mbox"><span>${tr('مدة الصيام (الفجر ← المغرب)','Fasting (Fajr → Maghrib)')}</span><strong>${fmtDur(fastFajrM)}</strong><span style="margin-top:2px;font-size:0.63rem;">${tr('من الإمساك:','From Imsak:')} ${fmtDur(fastImsakM)}</span></div>
+           <div class="mbox"><span>${tr('طول النهار (الشروق ← الغروب)','Daylight (Sunrise → Sunset)')}</span><strong>${fmtDur(dayLenM)}</strong><span style="margin-top:2px;font-size:0.63rem;">${tr('طول الليل:','Night:')} ${fmtDur(nightLenM)}</span></div>
          </div>`);
 
       const dd = calcDayDeeds(selD, h);
@@ -5401,7 +5631,7 @@ const SHARED_HORIZONS = [
       qBearing = fxA(Math.atan2(Math.sin(dLn), Math.cos(pLa) * Math.tan(kLa) - Math.sin(pLa) * Math.cos(dLn)) * R2D);
       const a = Math.sin((kLa - pLa) / 2) ** 2 + Math.cos(pLa) * Math.cos(kLa) * Math.sin(dLn / 2) ** 2;
       const dist = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-      txt('q-city', S.cn); txt('q-deg', `${Math.round(qBearing)}°`); txt('q-dist', `${dist} كم`);
+      txt('q-city', cityName()); txt('q-deg', `${Math.round(qBearing)}°`); txt('q-dist', isEn() ? `${dist} km` : `${dist} كم`);
       if ($('q-needle')) $('q-needle').style.transform = `rotate(${qBearing.toFixed(1)}deg)`;
       if ($('q-cal-in')) $('q-cal-in').value = S.qcal; txt('q-cal-badge', (S.qcal > 0 ? '+' : '') + S.qcal + '°');
       const sq = calcSolarQiblaTimes(cNow.obj, qBearing);
@@ -5456,7 +5686,9 @@ const SHARED_HORIZONS = [
       if ($('ics-chips')) $('ics-chips').querySelectorAll('[data-ipr]').forEach(b => b.classList.toggle('active', selP.includes(b.dataset.ipr)));
       if ($('s-ics-lead')) $('s-ics-lead').value = String(S.icsLead ?? 0);
       const ld = Number(S.icsLead ?? 0);
-      txt('ics-sum', `${selP.length} صلوات · ${ld < 0 ? 'صامت' : (ld === 0 ? 'عند الوقت' : '-' + ld + ' د')}`);
+      txt('ics-sum', isEn()
+        ? `${selP.length} prayers · ${ld < 0 ? 'Silent' : (ld === 0 ? 'On time' : '-' + ld + 'm')}`
+        : `${selP.length} صلوات · ${ld < 0 ? 'صامت' : (ld === 0 ? 'عند الوقت' : '-' + ld + ' د')}`);
 
       if ($('s-muazzin')) $('s-muazzin').value = S.muazzin || 'qahtan';
       if ($('qahtan-box')) {
@@ -5480,7 +5712,7 @@ const SHARED_HORIZONS = [
       const isSimp = (S.uiMode || 'simple') === 'simple';
       if ($('um-simple')) $('um-simple').classList.toggle('active', isSimp);
       if ($('um-research')) $('um-research').classList.toggle('active', !isSimp);
-      txt('ui-mode-badge', isSimp ? 'الوضع المبسّط' : 'وضع الباحث');
+      txt('ui-mode-badge', isSimp ? tr('الوضع المبسّط','Simple Mode') : tr('وضع الباحث','Researcher Mode'));
       txt('ui-mode-note', isSimp
         ? 'واجهة يومية هادئة (مع إبقاء الثواني) وتُخفي إعدادات الباحث الثقيلة حتى تطلبها بضغطة زر.'
         : 'يعرض الزوايا الفلكية وكل أدوات الباحث والمقارنات والإعدادات المتقدمة مفتوحةً.');
@@ -5630,7 +5862,7 @@ const SHARED_HORIZONS = [
       }));
     }
 
-    function renderAll() { applyTheme(); renderToday(); renderAhillah(); renderQibla(); renderSettings(); }
+    function renderAll() { applyTheme(); applyLang(); renderToday(); renderAhillah(); renderQibla(); renderSettings(); }
 
     // 9. INTERACTIONS
     function stopCompass() {
@@ -5699,11 +5931,7 @@ const SHARED_HORIZONS = [
       }
     } catch (e) {}
 
-    const cityOptsHtml = CITY_GROUPS.map(g =>
-      `<optgroup label="${g.t}">${CITIES.filter(c => c.g === g.id).map(c => `<option value="${c.id}">${c.n}</option>`).join('')}</optgroup>`
-    ).join('') + `<optgroup label="تحديد تلقائي / مخصص">${CITIES.filter(c => !c.g).map(c => `<option value="${c.id}">${c.n}</option>`).join('')}</optgroup>`;
-    htm('s-city', cityOptsHtml);
-    htm('onb-city', cityOptsHtml);
+    populateCitySelects();
     htm('kh-d', Array.from({ length: 30 }, (_, i) => `<option value="${i+1}">يوم ${i+1}</option>`).join(''));
     htm('kh-m', H_MON.slice(1).map((m, i) => `<option value="${i+1}">${m}</option>`).join(''));
 
@@ -5742,9 +5970,10 @@ const SHARED_HORIZONS = [
 
     on('btn-theme', 'click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; saveS(); applyTheme(); });
     function renderCityModalList() {
+      const en = isEn();
       htm('cm-list', CITY_GROUPS.map(g =>
-        `<div class="cgrp">${g.t}</div>` +
-        CITIES.filter(c => c.g === g.id).map(c => `<button type="button" class="copt ${S.cid===c.id?'active':''}" data-c="${c.id}"><span>${c.n}</span>${S.cid===c.id?'<span>✓</span>':''}</button>`).join('')
+        `<div class="cgrp">${en ? (CITY_GRP_EN[g.id] || g.t) : g.t}</div>` +
+        CITIES.filter(c => c.g === g.id).map(c => `<button type="button" class="copt ${S.cid===c.id?'active':''}" data-c="${c.id}"><span>${en ? (CITY_EN[c.id] || c.n) : c.n}</span>${S.cid===c.id?'<span>✓</span>':''}</button>`).join('')
       ).join(''));
       $('cm-list').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { selectCity(b.dataset.c); $('city-mod').classList.remove('open'); }));
     }
@@ -5896,7 +6125,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.22.2', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.23.0', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6153,17 +6382,27 @@ const SHARED_HORIZONS = [
     on('q-cal-m', 'click', () => setQCal(S.qcal - 1)); on('q-cal-p', 'click', () => setQCal(S.qcal + 1));
     on('q-cal-rst', 'click', () => setQCal(0)); on('q-cal-in', 'change', e => setQCal(e.target.value));
 
+    // Language switcher (Arabic default, English optional)
+    function setLang(l) {
+      S.lang = l === 'en' ? 'en' : 'ar';
+      astCache.clear(); mAstCache.clear();
+      saveS(); renderAll();
+      toast(S.lang === 'en' ? 'Language set to English' : 'تم التحويل إلى اللغة العربية');
+    }
+    on('lg-ar', 'click', () => setLang('ar'));
+    on('lg-en', 'click', () => setLang('en'));
+
     // ICS customization & export
     if ($('ics-chips')) $('ics-chips').querySelectorAll('[data-ipr]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.ipr;
       const cur = new Set(Array.isArray(S.icsPrayers) ? S.icsPrayers : defS.icsPrayers);
-      if (cur.has(k)) { if (cur.size <= 1) { toast('يجب اختيار صلاة واحدة على الأقل'); return; } cur.delete(k); }
+      if (cur.has(k)) cur.delete(k);
       else cur.add(k);
       S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha'].filter(x => cur.has(x));
-      saveS(); renderSettings();
+      saveS(); renderToday(); renderSettings();
     }));
-    on('ics-all', 'click', () => { S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha']; saveS(); renderSettings(); });
-    on('ics-comb', 'click', () => { S.icsPrayers = ['fajr','dhuhr','maghrib']; saveS(); renderSettings(); });
+    on('ics-all', 'click', () => { S.icsPrayers = ['fajr','dhuhr','asr','maghrib','isha']; saveS(); renderToday(); renderSettings(); });
+    on('ics-comb', 'click', () => { S.icsPrayers = ['fajr','dhuhr','maghrib']; saveS(); renderToday(); renderSettings(); });
     on('s-ics-lead', 'change', e => { S.icsLead = parseInt(e.target.value, 10); saveS(); renderSettings(); });
 
     on('btn-ics', 'click', () => {
@@ -6171,18 +6410,20 @@ const SHARED_HORIZONS = [
       const fU = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
       const y = cNow.y, m = cNow.m - 1, days = new Date(y, m + 1, 0).getDate();
       const ls = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alahillah//AR'];
-      const allP = [['fajr','الفجر الصادق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-      const selSet = new Set(Array.isArray(S.icsPrayers) && S.icsPrayers.length ? S.icsPrayers : ['fajr','dhuhr','asr','maghrib','isha']);
+      const pNames = isEn() ? PRAYER_NOTI_EN : PRAYER_NOTI_AR;
+      const allP = ['fajr','dhuhr','asr','maghrib','isha'].map(k => [k, pNames[k]]);
+      const selSet = new Set(Array.isArray(S.icsPrayers) && S.icsPrayers.length ? S.icsPrayers : ['fajr','dhuhr','maghrib']);
       const en = allP.filter(p => selSet.has(p[0]));
       const lead = Number.isFinite(Number(S.icsLead)) ? Number(S.icsLead) : 0;
       const trig = lead === 0 ? 'PT0S' : `-PT${lead}M`;
+      const callTxt = tr('حي على الصلاة', 'Time to pray');
       for (let d = 1; d <= days; d++) {
         const dtt = new Date(y, m, d), t = calcPrayers(dtt, S);
         en.forEach(p => {
           const secVal = S.showSec ? t.secs[p[0]] : t.mins[p[0]] * 60;
           const ms = Date.UTC(y, m, d) + (secVal - t.tz * 3600) * 1000;
-          ls.push('BEGIN:VEVENT', `UID:ah-${toISO(dtt)}-${p[0]}@alahillah`, `DTSTAMP:${fU(new Date())}`, `DTSTART:${fU(new Date(ms))}`, `DTEND:${fU(new Date(ms+600000))}`, `SUMMARY:${p[1]} - ${S.cn}`, `DESCRIPTION:${p[1]} (${S.cn}) — توقيت حسابي من تطبيق الأهلة.`);
-          if (lead >= 0) ls.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${p[1]}`, `TRIGGER:${trig}`, 'END:VALARM');
+          ls.push('BEGIN:VEVENT', `UID:ah-${toISO(dtt)}-${p[0]}@alahillah`, `DTSTAMP:${fU(new Date())}`, `DTSTART:${fU(new Date(ms))}`, `DTEND:${fU(new Date(ms+600000))}`, `SUMMARY:${p[1]}`, `DESCRIPTION:${callTxt} — ${cityName()}`);
+          if (lead >= 0) ls.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${p[1]} — ${callTxt}`, `TRIGGER:${trig}`, 'END:VALARM');
           ls.push('END:VEVENT');
         });
       }
@@ -6403,7 +6644,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.22.2';
+      const sw = `const CACHE = 'alahillah-v3.23.0';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -6483,7 +6724,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})`,
         jurist: (JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur,
-        version: 'v3.22.2'
+        version: 'v3.23.0'
       };
       if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', 'جاري إرسال ملاحظتك...');
@@ -6611,8 +6852,13 @@ self.addEventListener('fetch', e => {
           return;
         }
         await this.clearPrayerNotis();
-        const names = { fajr:'الفجر الصادق', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء' };
-        const sel = (Array.isArray(S.icsPrayers) && S.icsPrayers.length) ? S.icsPrayers : ['fajr','dhuhr','asr','maghrib','isha'];
+        const names = isEn() ? PRAYER_NOTI_EN : PRAYER_NOTI_AR;
+        const sel = Array.isArray(S.icsPrayers) ? S.icsPrayers : ['fajr','dhuhr','maghrib'];
+        if (!sel.length) {
+          txt('ios-noti-stat', tr('جميع تنبيهات الصلوات مكتومة حالياً.', 'All prayer alerts are currently muted.'));
+          if (interactive) toast(tr('جميع تنبيهات الصلوات مكتومة', 'All prayer alerts are muted'));
+          return;
+        }
         const leadMin = Number.isFinite(Number(S.icsLead)) ? Math.max(0, Number(S.icsLead)) : 0;
         const snd = (S.iosSound && S.iosSound !== 'default') ? S.iosSound : undefined;
         const nowMs = Date.now();
@@ -6631,8 +6877,10 @@ self.addEventListener('fetch', e => {
             const dayShift = totalSec < 0 ? -1 : (totalSec >= 86400 ? 1 : 0);
             const at = new Date(d.getFullYear(), d.getMonth(), d.getDate() + dayShift, h, m, s);
             if (at.getTime() <= nowMs + 15000) continue;
-            const title = leadMin > 0 ? `اقترب وقت ${names[k]} (${S.cn})` : `حان وقت ${names[k]} — ${S.cn}`;
-            const body = leadMin > 0 ? `بقي ${leadMin} دقائق على أذان ${names[k]} (${fmtT(pr, k)})` : `دخل الآن وقت صلاة ${names[k]} (${fmtT(pr, k)})`;
+            const title = names[k];
+            const body = leadMin > 0
+              ? (isEn() ? `${leadMin} min until ${names[k]} (${fmtT(pr, k)})` : `بقي ${leadMin} دقائق على ${names[k]} (${fmtT(pr, k)})`)
+              : (isEn() ? 'Time to pray' : 'حي على الصلاة');
             const item = { id: nid++, title, body, schedule: { at, allowWhileIdle: true } };
             if (snd) item.sound = snd;
             notifications.push(item);
@@ -6641,29 +6889,33 @@ self.addEventListener('fetch', e => {
         try {
           if (notifications.length) await LN.schedule({ notifications });
           const daysCov = Math.max(1, Math.floor(notifications.length / Math.max(1, sel.length)));
-          txt('ios-noti-stat', `مجدول تلقائياً: ${notifications.length} تنبيهاً (~${daysCov} يوماً قادماً) ✓`);
-          if (interactive) toast(`تمت جدولة ${notifications.length} تنبيهاً للأذان بنجاح ✓`);
+          txt('ios-noti-stat', isEn()
+            ? `Auto-scheduled: ${notifications.length} alerts (~${daysCov} days ahead) ✓`
+            : `مجدول تلقائياً: ${notifications.length} تنبيهاً (~${daysCov} يوماً قادماً) ✓`);
+          if (interactive) toast(isEn()
+            ? `Scheduled ${notifications.length} Adhan alerts ✓`
+            : `تمت جدولة ${notifications.length} تنبيهاً للأذان بنجاح ✓`);
         } catch (err) {
-          txt('ios-noti-stat', 'تعذر جدولة التنبيهات — تأكد من إذن الإشعارات.');
+          txt('ios-noti-stat', tr('تعذر جدولة التنبيهات — تأكد من إذن الإشعارات.', 'Failed to schedule alerts — check notification permissions.'));
         }
       },
       async testIn5Sec() {
         const LN = this.plugin('LocalNotifications');
         if (!LN) return;
         const granted = await this.ensurePermission();
-        if (!granted) { toast('يرجى السماح بالإشعارات من إعدادات الآيفون'); return; }
+        if (!granted) { toast(tr('يرجى السماح بالإشعارات من إعدادات الآيفون', 'Please allow notifications in iPhone Settings')); return; }
         const snd = (S.iosSound && S.iosSound !== 'default') ? S.iosSound : undefined;
         const item = {
           id: 1099,
-          title: `تجربة أذان الأهلة — ${S.cn}`,
-          body: 'إذا سمعت الصوت وظهر هذا التنبيه فإشعارات الأذان تعمل بنجاح ✓',
+          title: isEn() ? 'Fajr Prayer' : 'صلاة الفجر',
+          body: isEn() ? 'Time to pray' : 'حي على الصلاة',
           schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
         };
         if (snd) item.sound = snd;
         try {
           await LN.schedule({ notifications: [item] });
-          toast('أقفل الشاشة الآن — سيصلك إشعار التجربة خلال ٥ ثوانٍ');
-        } catch (e) { toast('تعذر إرسال إشعار التجربة'); }
+          toast(tr('أقفل الشاشة الآن — سيصلك إشعار التجربة خلال ٥ ثوانٍ', 'Lock your screen now — test alert arrives in 5s'));
+        } catch (e) { toast(tr('تعذر إرسال إشعار التجربة', 'Failed to send test alert')); }
       },
       scheduleDebounced() {
         if (!this.isNative()) return;
