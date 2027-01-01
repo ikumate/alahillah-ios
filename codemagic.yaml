@@ -1,9 +1,14 @@
 workflows:
-  ios-unsigned-test:
-    name: Alahillah iOS Build (Test)
+  ios-testflight:
+    name: Alahillah iOS (TestFlight)
     max_build_duration: 30
     instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: alahillah_apple
     environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.miqat.alahillah
       node: 20
       xcode: 26.0
       cocoapods: default
@@ -18,7 +23,7 @@ workflows:
           if [ -f "resources/icon.png" ]; then
             npx @capacitor/assets generate --ios --iconBackgroundColor '#112b26' --splashBackgroundColor '#112b26' || true
           fi
-      - name: Configure Info.plist permissions & languages (ar/en)
+      - name: Configure Info.plist permissions, languages & compliance
         script: |
           PLIST="ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'يُستخدم موقعك الجغرافي لحساب أوقات الصلاة واتجاه القبلة وإمكانية رؤية الهلال لمدينتك بدقة.'" "$PLIST" 2>/dev/null || \
@@ -31,6 +36,8 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string 'ar'" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:1 string 'en'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST" 2>/dev/null || \
+          /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST"
       - name: Convert and bundle Adhan audio (auto-trim 29.9s)
         script: |
           set -e
@@ -74,43 +81,37 @@ workflows:
             '
             echo "Adhan audio trimmed to 29.9s and bundled as adhan.caf"
           fi
-      - name: Update iOS Deployment Target to 15.0 & Sync
+      - name: Update iOS Deployment Target, Version & Sync
         script: |
           if [ -f "ios/App/Podfile" ]; then
             sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/g" ios/App/Podfile
           fi
           npx cap sync ios
-      - name: Build unsigned iOS app & package .ipa
+          ruby -e '
+            require "xcodeproj"
+            proj = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+            target = proj.targets.first
+            target.build_configurations.each do |cfg|
+              cfg.build_settings["PRODUCT_BUNDLE_IDENTIFIER"] = "com.miqat.alahillah"
+              cfg.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0"
+              cfg.build_settings["MARKETING_VERSION"] = "3.23.0"
+              cfg.build_settings["CURRENT_PROJECT_VERSION"] = ENV["BUILD_NUMBER"] || "1"
+            end
+            proj.save
+          '
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build signed .ipa for TestFlight
         script: |
           set -e
           if [ -d "ios/App/App.xcworkspace" ]; then
-            BUILD_TARGET="-workspace ios/App/App.xcworkspace"
+            xcode-project build-ipa --workspace "ios/App/App.xcworkspace" --scheme "App"
           else
-            BUILD_TARGET="-project ios/App/App.xcodeproj"
+            xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
           fi
-
-          xcodebuild \
-            $BUILD_TARGET \
-            -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
-            MARKETING_VERSION=3.23.0 \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
-          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
-          if [ -z "$APP_PATH" ]; then
-            echo "Error: .app bundle not found!"
-            exit 1
-          fi
-
-          rm -rf Payload Alahillah-v3.23.0-unsigned.ipa
-          mkdir -p Payload
-          cp -r "$APP_PATH" Payload/
-          zip -qry Alahillah-v3.23.0-unsigned.ipa Payload
     artifacts:
-      - Alahillah-v3.23.0-unsigned.ipa
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
