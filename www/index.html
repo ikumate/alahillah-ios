@@ -4126,9 +4126,9 @@ const SHARED_HORIZONS = [
       ['.bnav .nb[data-t="ahillah"] span:last-child', 'Crescent'],
       ['.bnav .nb[data-t="calendar"] span:last-child', 'Calendar'],
       ['.bnav .nb[data-t="qibla"] span:last-child', 'Qibla'],
-      ['#p-today .today-grp details.acc:nth-child(1) summary .row-g > div > span:first-child', 'Virtue Times & Night Prayer'],
+      ['#p-today .today-grp details.acc:nth-child(1) summary div > span:first-child', 'Virtue Times & Night Prayer'],
       ['#p-today .today-grp details.acc:nth-child(1) .acc-sub', 'End of virtue times, fasting duration & last third'],
-      ['#deeds-acc summary .row-g > div > span:first-child', 'Daily Deeds & Occasions'],
+      ['#deeds-acc summary div > span:first-child', 'Daily Deeds & Occasions'],
       ['#btn-ast-banner div > div:first-child', 'Astronomical Conditions'],
       ['#p-today .row > span[style*="0.84rem"]', "Today's Prayer Times"],
       ['#st-imsak-btn > span', 'Imsak ⓘ'],
@@ -5869,8 +5869,9 @@ const SHARED_HORIZONS = [
       if (!compOn) return;
       window.removeEventListener('deviceorientationabsolute', onOrient, true);
       window.removeEventListener('deviceorientation', onOrient, true);
-      compOn = false; hasAbsOrient = false;
+      compOn = false; hasAbsOrient = false; compSmooth = null; compDialAng = 0; relWarnShown = false;
       txt('q-stat', 'وضع الاتجاه الثابت');
+      if ($('q-align-guide')) $('q-align-guide').classList.add('hidden');
       if ($('c-dial')) $('c-dial').style.transform = 'rotate(0deg)';
       if ($('c-ring')) $('c-ring').classList.remove('ok');
       const bc = $('btn-comp');
@@ -6319,20 +6320,63 @@ const SHARED_HORIZONS = [
       }
     });
 
-    // Live Qibla Compass (prefers absolute/true heading to prevent relative-sensor jitter)
-    let hasAbsOrient = false;
+    // Live Qibla Compass (3D tilt + screen orientation + circular smoothing + relative-sensor warning)
+    let hasAbsOrient = false, compSmooth = null, compDialAng = 0, relWarnShown = false;
+    function calcAndroidHeading(e) {
+      if (typeof e.alpha !== 'number' || isNaN(e.alpha)) return null;
+      const b = typeof e.beta === 'number' ? e.beta : 0;
+      const g = typeof e.gamma === 'number' ? e.gamma : 0;
+      let hd;
+      if (Math.abs(b) > 65) {
+        // Phone held upright: project -Z (back of phone) onto horizontal plane
+        const cX = dc(b), sX = ds(b), cY = dc(g), sY = ds(g), cZ = dc(e.alpha), sZ = ds(e.alpha);
+        const Vx = -cZ * sY - sZ * sX * cY;
+        const Vy = -sZ * sY + cZ * sX * cY;
+        hd = fxA(Math.atan2(Vx, Vy) * R2D);
+      } else {
+        // Phone held flat or tilted in hand: project +Y (top of phone) onto horizontal plane
+        const cX = dc(b), cZ = dc(e.alpha), sZ = ds(e.alpha);
+        hd = fxA(Math.atan2(-sZ * cX, cZ * cX) * R2D);
+      }
+      const scrAng = (screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0);
+      return fxA(hd + scrAng);
+    }
     function onOrient(e) {
       const isWebkit = typeof e.webkitCompassHeading === 'number';
       const isAbs = isWebkit || e.absolute === true || e.type === 'deviceorientationabsolute';
-      if (isAbs) hasAbsOrient = true;
-      else if (hasAbsOrient) return;
-      let hd = isWebkit ? e.webkitCompassHeading : (typeof e.alpha === 'number' ? 360 - e.alpha : null);
+      if (isAbs) {
+        hasAbsOrient = true;
+        if (relWarnShown && $('q-align-guide')) { $('q-align-guide').classList.add('hidden'); relWarnShown = false; }
+      } else if (hasAbsOrient) {
+        return;
+      }
+      let hd = isWebkit ? e.webkitCompassHeading : calcAndroidHeading(e);
       if (hd === null || isNaN(hd)) return;
-      const adj = fxA(hd + S.qcal + (S.wmmAuto ? wmmDeclNow : 0));
-      if ($('c-dial')) $('c-dial').style.transform = `rotate(${(-adj).toFixed(1)}deg)`;
-      const diff = Math.abs(((adj - qBearing + 540) % 360) - 180);
-      $('c-ring').classList.toggle('ok', diff <= 5);
-      txt('q-stat', diff <= 5 ? 'أنت متجه نحو القبلة ✓' : `البوصلة الحية (${Math.round(adj)}°)`);
+      const target = fxA(hd + S.qcal + (S.wmmAuto ? wmmDeclNow : 0));
+      // Circular low-pass filter to remove sensor jitter without 0°/360° jumps
+      if (compSmooth === null) {
+        compSmooth = target;
+        compDialAng = -target;
+      } else {
+        const step = (((target - compSmooth) % 360) + 540) % 360 - 180;
+        compSmooth = fxA(compSmooth + step * 0.25);
+        const dialStep = (((-compSmooth - compDialAng) % 360) + 540) % 360 - 180;
+        compDialAng += dialStep;
+      }
+      if ($('c-dial')) $('c-dial').style.transform = `rotate(${compDialAng.toFixed(1)}deg)`;
+      const diff = Math.abs(((compSmooth - qBearing + 540) % 360) - 180);
+      $('c-ring').classList.toggle('ok', isAbs && diff <= 5);
+      if (!isAbs) {
+        txt('q-stat', `قراءة نسبية (${Math.round(compSmooth)}°) — غير دقيقة`);
+        if (!relWarnShown && $('q-align-guide')) {
+          $('q-align-guide').textContent = 'تنبيه: هذا المتصفح لا يرسل الشمال الحقيقي — افتح الرابط في Google Chrome أو استخدم زر «محاذاة مع الشمس».';
+          $('q-align-guide').classList.remove('hidden');
+          relWarnShown = true;
+        }
+      } else {
+        txt('q-stat', diff <= 5 ? 'أنت متجه نحو القبلة ✓' : `البوصلة الحية (${Math.round(compSmooth)}°)`);
+      }
     }
     on('btn-wmm-load', 'click', () => { if ($('wmm-file')) $('wmm-file').click(); });
     on('wmm-file', 'change', e => {
