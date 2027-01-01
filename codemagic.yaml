@@ -18,7 +18,7 @@ workflows:
           if [ -f "resources/icon.png" ]; then
             npx @capacitor/assets generate --ios --iconBackgroundColor '#112b26' --splashBackgroundColor '#112b26' || true
           fi
-      - name: Configure Arabic Info.plist permissions
+      - name: Configure Info.plist permissions & languages (ar/en)
         script: |
           PLIST="ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'يُستخدم موقعك الجغرافي لحساب أوقات الصلاة واتجاه القبلة وإمكانية رؤية الهلال لمدينتك بدقة.'" "$PLIST" 2>/dev/null || \
@@ -27,7 +27,11 @@ workflows:
           /usr/libexec/PlistBuddy -c "Set :NSMotionUsageDescription 'يُستخدم مستشعر الحركة والبوصلة لتحديد اتجاه القبلة بدقة.'" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleDevelopmentRegion string 'ar'" "$PLIST" 2>/dev/null || \
           /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion 'ar'" "$PLIST"
-      - name: Convert and bundle Adhan audio (auto-trim 29s)
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string 'ar'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:1 string 'en'" "$PLIST"
+      - name: Convert and bundle Adhan audio (auto-trim 29.9s)
         script: |
           set -e
           SRC=""
@@ -54,7 +58,7 @@ workflows:
 
           if [ -n "$SRC" ]; then
             afconvert -f WAVE -d LEI16@44100 -c 1 "$SRC" tmp_full.wav
-            python3 -c "import wave; r=wave.open('tmp_full.wav','rb'); p=r.getparams(); d=r.readframes(min(r.getnframes(),29*p.framerate)); r.close(); w=wave.open('tmp_29s.wav','wb'); w.setparams(p); w.writeframes(d); w.close()"
+            python3 -c "import wave; r=wave.open('tmp_full.wav','rb'); p=r.getparams(); d=r.readframes(min(r.getnframes(),int(29.9*p.framerate))); r.close(); w=wave.open('tmp_29s.wav','wb'); w.setparams(p); w.writeframes(d); w.close()"
             afconvert -f caff -d LEI16@44100 -c 1 tmp_29s.wav "ios/App/App/adhan.caf"
             rm -f tmp_full.wav tmp_29s.wav tmp_adhan.mp3 tmp_adhan.m4a
             ruby -e '
@@ -68,7 +72,7 @@ workflows:
                 proj.save
               end
             '
-            echo "Adhan audio trimmed to 29s and bundled as adhan.caf"
+            echo "Adhan audio trimmed to 29.9s and bundled as adhan.caf"
           fi
       - name: Update iOS Deployment Target to 15.0 & Sync
         script: |
@@ -92,6 +96,7 @@ workflows:
             -sdk iphoneos \
             -derivedDataPath build \
             IPHONEOS_DEPLOYMENT_TARGET=15.0 \
+            MARKETING_VERSION=3.23.0 \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -103,9 +108,9 @@ workflows:
             exit 1
           fi
 
-          rm -rf Payload Alahillah-v3.22.2-unsigned.ipa
+          rm -rf Payload Alahillah-v3.23.0-unsigned.ipa
           mkdir -p Payload
           cp -r "$APP_PATH" Payload/
-          zip -qry Alahillah-v3.22.2-unsigned.ipa Payload
+          zip -qry Alahillah-v3.23.0-unsigned.ipa Payload
     artifacts:
-      - Alahillah-v3.22.2-unsigned.ipa
+      - Alahillah-v3.23.0-unsigned.ipa
