@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.23.0" />
+  <link rel="manifest" href="./manifest.json?v=3.23.1" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1284,7 +1284,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.23.0</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.23.1</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -3734,10 +3734,6 @@ const SHARED_HORIZONS = [
         astEvTab = b.dataset.aev;
         renderTodayAstroMonth();
       }));
-      containerEl.querySelectorAll('[data-istm]').forEach(b => b.addEventListener('click', () => {
-        istAstMode = b.dataset.istm;
-        renderIstAstroMonth();
-      }));
       containerEl.querySelectorAll('[data-istnav]').forEach(b => b.addEventListener('click', () => {
         istOff += parseInt(b.dataset.istnav, 10) || 0;
         astSelDay = 0;
@@ -5867,9 +5863,10 @@ const SHARED_HORIZONS = [
     // 9. INTERACTIONS
     function stopCompass() {
       if (!compOn) return;
+      clearTimeout(compTmr);
       window.removeEventListener('deviceorientationabsolute', onOrient, true);
       window.removeEventListener('deviceorientation', onOrient, true);
-      compOn = false; hasAbsOrient = false; compSmooth = null; compDialAng = 0; relWarnShown = false;
+      compOn = false; hasAbsOrient = false; compGotData = false; compSmooth = null; compDialAng = 0; relWarnShown = false;
       txt('q-stat', 'وضع الاتجاه الثابت');
       if ($('q-align-guide')) $('q-align-guide').classList.add('hidden');
       if ($('c-dial')) $('c-dial').style.transform = 'rotate(0deg)';
@@ -6126,7 +6123,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.23.0', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.23.1', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6321,7 +6318,7 @@ const SHARED_HORIZONS = [
     });
 
     // Live Qibla Compass (3D tilt + screen orientation + circular smoothing + relative-sensor warning)
-    let hasAbsOrient = false, compSmooth = null, compDialAng = 0, relWarnShown = false;
+    let hasAbsOrient = false, compGotData = false, compTmr = null, compSmooth = null, compDialAng = 0, relWarnShown = false;
     function calcAndroidHeading(e) {
       if (typeof e.alpha !== 'number' || isNaN(e.alpha)) return null;
       const b = typeof e.beta === 'number' ? e.beta : 0;
@@ -6353,6 +6350,7 @@ const SHARED_HORIZONS = [
       }
       let hd = isWebkit ? e.webkitCompassHeading : calcAndroidHeading(e);
       if (hd === null || isNaN(hd)) return;
+      if (!compGotData) { compGotData = true; clearTimeout(compTmr); }
       const target = fxA(hd + S.qcal + (S.wmmAuto ? wmmDeclNow : 0));
       // Circular low-pass filter to remove sensor jitter without 0°/360° jumps
       if (compSmooth === null) {
@@ -6414,12 +6412,23 @@ const SHARED_HORIZONS = [
         if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
           if (await DeviceOrientationEvent.requestPermission() !== 'granted') { toast('لم يُمنح إذن البوصلة'); return; }
         }
+        compGotData = false;
         window.addEventListener('deviceorientationabsolute', onOrient, true);
         window.addEventListener('deviceorientation', onOrient, true);
         compOn = true;
         const bc = $('btn-comp');
         if (bc) { bc.textContent = 'إيقاف البوصلة الحية'; bc.className = 'btn b-err b-full'; bc.style.fontSize = '0.78rem'; bc.style.padding = '0 10px'; }
         toast('تم تفعيل البوصلة الحية');
+        clearTimeout(compTmr);
+        compTmr = setTimeout(() => {
+          if (compOn && !compGotData) {
+            txt('q-stat', 'لم يستجب حساس البوصلة');
+            if ($('q-align-guide')) {
+              $('q-align-guide').textContent = 'تنبيه: هذا المتصفح أو الجهاز لا يرسل بيانات البوصلة — جرّب Google Chrome أو استخدم زر «محاذاة مع الشمس».';
+              $('q-align-guide').classList.remove('hidden');
+            }
+          }
+        }, 2500);
       } catch (e) { toast('تعذر الوصول للبوصلة'); }
     });
     const setQCal = v => { S.qcal = Math.max(-180, Math.min(180, parseInt(v, 10) || 0)); $('q-cal-in').value = S.qcal; txt('q-cal-badge', (S.qcal > 0 ? '+' : '') + S.qcal + '°'); saveS(); };
@@ -6688,7 +6697,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.23.0';
+      const sw = `const CACHE = 'alahillah-v3.23.1';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -6768,7 +6777,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})`,
         jurist: (JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur,
-        version: 'v3.23.0'
+        version: 'v3.23.1'
       };
       if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', 'جاري إرسال ملاحظتك...');
@@ -6915,11 +6924,7 @@ self.addEventListener('fetch', e => {
           for (const k of sel) {
             if (notifications.length >= 60) break;
             const totalSec = pr.secs[k] - leadMin * 60;
-            const h = Math.floor(((totalSec % 86400) + 86400) % 86400 / 3600);
-            const m = Math.floor((((totalSec % 86400) + 86400) % 86400 % 3600) / 60);
-            const s = Math.floor(((totalSec % 86400) + 86400) % 86400 % 60);
-            const dayShift = totalSec < 0 ? -1 : (totalSec >= 86400 ? 1 : 0);
-            const at = new Date(d.getFullYear(), d.getMonth(), d.getDate() + dayShift, h, m, s);
+            const at = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + (totalSec - pr.tz * 3600) * 1000);
             if (at.getTime() <= nowMs + 15000) continue;
             const title = names[k];
             const body = leadMin > 0
@@ -6973,7 +6978,7 @@ self.addEventListener('fetch', e => {
         on('ios-noti-snd', 'change', e => { S.iosSound = e.target.value; saveS(); this.scheduleAll(true); });
         on('btn-ios-test', 'click', () => { this.haptic(); this.testIn5Sec(); });
         on('btn-ios-sync', 'click', () => { this.haptic(); this.scheduleAll(true); });
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) this.scheduleDebounced(); });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stopCompass(); else this.scheduleDebounced(); });
         try {
           const AppPlg = this.plugin('App');
           if (AppPlg && AppPlg.addListener) AppPlg.addListener('appStateChange', st => { if (st && st.isActive) this.scheduleDebounced(); });
