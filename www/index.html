@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.24.2" />
+  <link rel="manifest" href="./manifest.json?v=3.24.4" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1140,7 +1140,7 @@
                   <input id="s-elev" type="number" min="0" max="5000" step="10" value="0" class="anum" />
                   <button id="el-p" type="button" class="astep">+50</button>
                 </div>
-                <p class="sub">يُصحّح انخفاض الأفق في الشروق والغروب وأفق الاستهلال (2.12′×√م) — يُترك 0 م للمدن الساحلية والهضاب المستوية، ويُدخل فقط للقمم أو الأبراج المطلة على أفق منخفض.</p>
+                <p class="sub">يُصحّح انخفاض الأفق في الشروق والغروب وأفق الاستهلال (1.76′×√م) — يُترك 0 م للمدن الساحلية والهضاب المستوية، ويُدخل فقط للقمم أو الأبراج المطلة على أفق منخفض.</p>
               </div>
               <div class="abox">
                 <div class="trow" style="padding:0;">
@@ -1309,9 +1309,9 @@
           <summary><span>عن المنهجية الفلكية والتنبيه الشرعي</span><span class="chev">▾</span></summary>
           <div class="acc-body stack-sm">
             <ul class="meth-list">
-              <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (2.12′×√م وفق <em>Explanatory Supplement</em>) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب، ورفع (ceil) للفجر الصادق والمغرب والعشاء، وتقريب عادي (round) للظهر والعصر ومنتصف الليل.</li>
+              <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (1.76′×√م مع الانكسار الجوي القياسي) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب، ورفع (ceil) للفجر الصادق والمغرب والعشاء، وتقريب عادي (round) للظهر والعصر ومنتصف الليل.</li>
               <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الخالص بحدّ دانجون (6.4°)، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
-              <li><strong>الكسوف والخسوف والكواكب:</strong> محرك طوبوسنتري موحّد للملخص اليومي وراصد ١٠ سنوات (بموضع الشمس <em>VSOP87D</em> المختصر وجدول القمر <em>Meeus Ch. 47</em> وبمرشح عرض 1.70°)، مع قاعدة <em>دانجون (Danjon 1951)</em> لظل الأرض، وحساب التغطية المساحية الفعلية لكسوف الشمس (<em>Obscuration %</em>) تحليلياً إلى جانب القدر ومدة الطور الكلي/الحلقي، وخيار إخفاء الخسوفات شبه الظلية؛ وتُحسب الكواكب الخمسة بإحداثيات الأرض <em>VSOP87D</em> وتصحيح زمن الضوء (<em>Light-Time</em>) والمبادرة التربيعية، مع تضمين نموذج المجال المغناطيسي العالمي الرسمي <em>NOAA WMM-2025</em> (٢٠٢٥–٢٠٣٠م) بالكامل داخل التطبيق لحساب الانحراف المغناطيسي للقبلة دون إنترنت وإمكانية تحديثه لاحقاً بملف <em>WMM.COF</em>.</li>
+              <li><strong>الكسوف والخسوف والكواكب:</strong> محرك طوبوسنتري موحّد للملخص اليومي وراصد ١٠ سنوات (بموضع الشمس <em>VSOP87D</em> المختصر وجدول القمر <em>Meeus Ch. 47</em> وبمرشح عرض 1.70°)، مع قاعدة <em>دانجون (Danjon 1951)</em> لظل الأرض، وحساب التغطية المساحية الفعلية لكسوف الشمس (<em>Obscuration %</em>) تحليلياً إلى جانب القدر ومدة الطور الكلي/الحلقي، وخيار إخفاء الخسوفات شبه الظلية؛ وتُحسب الكواكب الخمسة بعناصر مدارية كبلرية مع إحداثيات الأرض <em>VSOP87D</em> وتصحيح زمن الضوء (<em>Light-Time</em>) والمبادرة التربيعية (بدقة تقارب 1–4 دقائق قوسية للمشتري وزحل)، مع تضمين نموذج المجال المغناطيسي العالمي الرسمي <em>NOAA WMM-2025</em> (٢٠٢٥–٢٠٣٠م) بالكامل داخل التطبيق لحساب الانحراف المغناطيسي للقبلة دون إنترنت وإمكانية تحديثه لاحقاً بملف <em>WMM.COF</em>.</li>
               <li><strong>تنبيه شرعي:</strong> نتائج الاستهلال حسابات فلكية استرشادية لا تغني عن الثبوت الشرعي أو إعلان المرجع الديني، وخيارا «الاتحاد العالمي» و«الولادة الفلكية والمكث (أم القرى)» هما سياستان حسابيتان ليستا حكماً شرعياً؛ ويمكنك تثبيت عدّة أي شهر يدوياً من تبويب «الأهلة».</li>
             </ul>
           </div>
@@ -1325,6 +1325,10 @@
           </div>
           <textarea id="fb-msg" class="inp" rows="3" maxlength="2000" style="min-height:84px;resize:vertical;line-height:1.55;background:var(--card);" placeholder="اكتب ملاحظتك أو اقتراحك هنا..."></textarea>
           <input id="fb-contact" type="text" class="inp" maxlength="120" style="background:var(--card);" placeholder="الاسم أو وسيلة تواصل (اختياري)" />
+          <label class="row-g sub" style="cursor:pointer;gap:7px;padding:2px 2px 0;color:var(--text);">
+            <input id="fb-inc-meta" type="checkbox" style="width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;" />
+            <span id="fb-meta-lbl">إرفاق المدينة ومبنى الاستهلال لتسهيل المراجعة (اختياري)</span>
+          </label>
           <p id="fb-stat" class="sub hidden"></p>
           <button id="btn-fb-send" type="button" class="btn b-pri b-full">إرسال الملاحظة</button>
         </div>
@@ -1336,7 +1340,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.2</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.4</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -1797,7 +1801,7 @@
       }
       return s / 86400;
     }
-    const dipDeg = elev => (2.12 / 60) * Math.sqrt(Math.max(0, Number(elev) || 0));
+    const dipDeg = elev => (1.76 / 60) * Math.sqrt(Math.max(0, Number(elev) || 0));
     const gmstDeg = jd => {
       const d = jd - 2451545, T = d / 36525;
       return fxA(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - T * T * T / 38710000);
@@ -2228,16 +2232,18 @@ const SHARED_HORIZONS = [
         }
       }
 
-      let V = -10, bestJD = NaN, arcvB = arcv, wB = 0, altB = alt, eloB = elo;
+      let V = -10, bestJD = NaN, arcvB = arcv, arcvBG = arcv, wB = 0, altB = alt, eloB = elo;
       if (alt > 0 && lag > 0) {
         // Yallop (1997) / Odeh (2006) Best Time: T_best = T_sunset + (4/9) * Lag
         bestJD = jS + (4 / 9) * lag / 1440;
         const mb = moonPos(bestJD), tmb = topoMoon(mb, bestJD, la, ln, elM);
         altB = tmb.alt;
-        const HsB = fxA(tmb.lst - mb.s.ra);
+        const HsB = fxA(tmb.lst - mb.s.ra), HmBG = fxA(tmb.lst - mb.ra);
         const sAltBG = das(ds(la) * ds(mb.s.decl) + dc(la) * dc(mb.s.decl) * dc(HsB)), sAltB = sAltBG - (0.0024428 / mb.s.R) * dc(sAltBG);
+        const mAltBG = das(ds(la) * ds(mb.decl) + dc(la) * dc(mb.decl) * dc(HmBG));
         const dAzB = ((tmb.az - azFromN(HsB, mb.s.decl, la) + 540) % 360) - 180;
         arcvB = altB - sAltB;
+        arcvBG = mAltBG - sAltBG;
         eloB = dac(ds(altB) * ds(sAltB) + dc(altB) * dc(sAltB) * dc(dAzB));
         wB = tmb.sdT * (1 - dc(eloB)) * 60;
         V = arcvB - (-0.1018 * wB * wB * wB + 0.7319 * wB * wB - 6.3226 * wB + 7.1651);
@@ -2245,13 +2251,13 @@ const SHARED_HORIZONS = [
         wB = tm.sdT * (1 - dc(elo)) * 60;
         V = arcv - (-0.1018 * wB * wB * wB + 0.7319 * wB * wB - 6.3226 * wB + 7.1651);
       }
-      // Pure Odeh (2006) classification with physical Danjon limit (ARCL >= 6.4 deg), no artificial age cutoff
+      // Pure Odeh (2006) classification (topocentric ARCV & W) with physical Danjon limit (ARCL >= 6.4 deg)
       const z = (alt <= 0 || lag <= 0 || eloB < 6.4) ? 'D' : V >= 5.65 ? 'A' : V >= 2.0 ? 'B' : V >= -0.96 ? 'C' : 'D';
-      // Yallop (1997) q-test at best time: q = (ARCV - (11.8371 - 6.3226*W + 0.7319*W^2 - 0.1018*W^3)) / 10
+      // Pure Yallop (1997, NAO Tech Note 69) q-test: geocentric ARCV (arcvBG) & topocentric width W' (wB)
       const q = (alt > 0 && lag > 0)
-        ? (arcvB - (11.8371 - 6.3226 * wB + 0.7319 * wB * wB - 0.1018 * wB * wB * wB)) / 10
+        ? (arcvBG - (11.8371 - 6.3226 * wB + 0.7319 * wB * wB - 0.1018 * wB * wB * wB)) / 10
         : -1;
-      const yz = (alt <= 0 || lag <= 0 || eloB < 6.4 || q <= -0.293) ? 'F'
+      const yz = (alt <= 0 || lag <= 0 || q <= -0.293) ? 'F'
         : q > 0.216 ? 'A' : q > -0.014 ? 'B' : q > -0.160 ? 'C' : q > -0.232 ? 'D' : 'E';
       return { age, alt, elo, eloB, lag, ill, V, z, q, yz, sAz, mAz, dAz, jS, bestJD, arcvB, wB, altB };
     }
@@ -4205,6 +4211,7 @@ const SHARED_HORIZONS = [
       ['#onb-mod .ttl', 'Welcome to Alahillah'],
       ['#fb-card .ttl', 'Feedback & Contact'],
       ['#fb-card .sub', 'Share your feedback or suggestions'],
+      ['#fb-meta-lbl', 'Include my city & crescent method (optional)'],
       ['#ics-chips [data-ipr="fajr"]', 'Fajr'],
       ['#ics-chips [data-ipr="dhuhr"]', 'Dhuhr'],
       ['#ics-chips [data-ipr="asr"]', 'Asr'],
@@ -4822,16 +4829,21 @@ const SHARED_HORIZONS = [
       const key = `${S.la.toFixed(2)},${S.ln.toFixed(2)}|${eveIso}`;
       if (force) wxCache.delete(key);
       box.innerHTML = '<div class="sub" style="text-align:center;font-weight:700;">جاري جلب حالة السماء والغبار من محطة Open-Meteo...</div>';
-      const la = S.la.toFixed(4), ln = S.ln.toFixed(4);
+      const la = S.la.toFixed(2), ln = S.ln.toFixed(2);
       const pr = calcPrayers(fc.eveG, S);
       const ssHr = Math.max(0, Math.min(23, Math.round(pr.mins.sunset / 60)));
       const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${ln}&hourly=cloud_cover,cloud_cover_low,relative_humidity_2m,visibility,temperature_2m&start_date=${eveIso}&end_date=${eveIso}&timezone=auto`;
       const aUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${la}&longitude=${ln}&hourly=aerosol_optical_depth,dust&start_date=${eveIso}&end_date=${eveIso}&timezone=auto`;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tmo = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+      const fOpt = ctrl ? { signal: ctrl.signal } : {};
       try {
-        const [wRes, aRes] = await Promise.all([
-          fetch(wUrl).then(r => r.ok ? r.json() : null),
-          fetch(aUrl).then(r => r.ok ? r.json() : null).catch(() => null)
+        const [wHttp, aRes] = await Promise.all([
+          fetch(wUrl, fOpt),
+          fetch(aUrl, fOpt).then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
+        if (wHttp.status === 400) throw new Error('OUT_OF_RANGE');
+        const wRes = wHttp.ok ? await wHttp.json() : null;
         if (!wRes || !wRes.hourly || !wRes.hourly.cloud_cover) throw new Error('No weather data');
         const idx = Math.min(ssHr, wRes.hourly.cloud_cover.length - 1);
         const cc = wRes.hourly.cloud_cover[idx];
@@ -4859,9 +4871,16 @@ const SHARED_HORIZONS = [
         wxCache.set(key, { lv, verdict, bits, ssMins: pr.mins.sunset });
         renderIstWeather(fc);
       } catch (e) {
-        box.innerHTML = `<div class="wx-row"><span class="sub">تعذر الاتصال بمحطة Open-Meteo حالياً.</span><button type="button" class="chip" data-wx-fetch="1">إعادة المحاولة</button></div>`;
+        const msg = e && e.message === 'OUT_OF_RANGE'
+          ? 'هذا التاريخ خارج نطاق توقعات الطقس المتاح حالياً (أكثر من ١٦ يوماً).'
+          : (e && e.name === 'AbortError'
+              ? 'انتهت مهلة الاتصال بمحطة الطقس (٨ ثوانٍ).'
+              : 'تعذر الاتصال بمحطة Open-Meteo حالياً.');
+        box.innerHTML = `<div class="wx-row"><span class="sub">${msg}</span><button type="button" class="chip" data-wx-fetch="1">إعادة المحاولة</button></div>`;
         const rf = box.querySelector('[data-wx-fetch]');
         if (rf) rf.addEventListener('click', () => fetchIstWeather(fc, true));
+      } finally {
+        if (tmo) clearTimeout(tmo);
       }
     }
 
@@ -6261,7 +6280,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.2', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.4', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6844,9 +6863,11 @@ const SHARED_HORIZONS = [
       if (!navigator.onLine) { toast('يلزم الاتصال بالإنترنت لجلب الحرارة والضغط'); return; }
       const btn = $('btn-atm-wx');
       if (btn) { btn.disabled = true; btn.textContent = 'جاري جلب الطقس الحالي...'; }
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tmo = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
       try {
-        const u = `https://api.open-meteo.com/v1/forecast?latitude=${S.la.toFixed(4)}&longitude=${S.ln.toFixed(4)}&current=temperature_2m,surface_pressure`;
-        const r = await fetch(u).then(x => x.ok ? x.json() : null);
+        const u = `https://api.open-meteo.com/v1/forecast?latitude=${S.la.toFixed(2)}&longitude=${S.ln.toFixed(2)}&current=temperature_2m,surface_pressure`;
+        const r = await fetch(u, ctrl ? { signal: ctrl.signal } : {}).then(x => x.ok ? x.json() : null);
         if (!r || !r.current || !Number.isFinite(r.current.temperature_2m)) throw new Error('no data');
         S.atmTemp = Math.round(r.current.temperature_2m);
         if (Number.isFinite(r.current.surface_pressure)) S.atmPres = Math.round(r.current.surface_pressure);
@@ -6854,8 +6875,9 @@ const SHARED_HORIZONS = [
         pCache.clear(); hsCache.clear(); astCache.clear(); mAstCache.clear(); saveS(); renderAll();
         toast(`تم التحديث: ${S.atmTemp}°م · ${S.atmPres} مليبار ← انكسار ${(horizRefDeg(S) * 60).toFixed(1)}′`);
       } catch (err) {
-        toast('تعذر جلب الحرارة والضغط حالياً');
+        toast(err && err.name === 'AbortError' ? 'انتهت مهلة الاتصال بمحطة الطقس' : 'تعذر جلب الحرارة والضغط حالياً');
       } finally {
+        if (tmo) clearTimeout(tmo);
         if (btn) { btn.disabled = false; btn.textContent = 'جلب حرارة وضغط مدينتك الآن (Open-Meteo)'; }
       }
     });
@@ -6987,7 +7009,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.24.2';
+      const sw = `const CACHE = 'alahillah-v3.24.4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7061,16 +7083,17 @@ self.addEventListener('fetch', e => {
       const message = (msgEl ? msgEl.value : '').trim();
       if (!message) { toast('يرجى كتابة الملاحظة أولاً'); if (msgEl) msgEl.focus(); return; }
       if (!navigator.onLine) { toast('يلزم الاتصال بالإنترنت لإرسال الملاحظة'); return; }
+      const incMeta = Boolean($('fb-inc-meta') && $('fb-inc-meta').checked);
       const payload = {
         type: 'ملاحظة',
         message,
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
-        city: `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})`,
-        jurist: (JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur,
-        version: 'v3.24.2'
+        city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
+        jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
+        version: 'v3.24.4'
       };
-      if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
-      if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', 'جاري إرسال ملاحظتك...');
+      if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
+      if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
       try {
         await fetch(FB_URL, {
           method: 'POST',
@@ -7080,8 +7103,8 @@ self.addEventListener('fetch', e => {
         });
         if (msgEl) msgEl.value = '';
         if ($('fb-contact')) $('fb-contact').value = '';
-        txt('fb-stat', 'تم إرسال ملاحظتك بنجاح — شكراً لتواصلك ✓');
-        toast('تم إرسال الملاحظة بنجاح');
+        txt('fb-stat', tr('تم إرسال الطلب — شكراً لتواصلك', 'Request sent — thank you'));
+        toast(tr('تم إرسال الطلب', 'Request sent'));
       } catch (err) {
         txt('fb-stat', 'تعذر الإرسال حالياً، يرجى المحاولة لاحقاً.');
         toast('تعذر إرسال الملاحظة');
