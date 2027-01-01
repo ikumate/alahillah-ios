@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.24.4" />
+  <link rel="manifest" href="./manifest.json?v=3.24.5" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1025,7 +1025,7 @@
             <div class="trow" style="padding:0;">
               <div>
                 <div style="font-size:0.84rem;font-weight:800;color:var(--gold-dark);">إشعارات الأذان التلقائية (الآيفون)</div>
-                <div class="sub">تنبيهات محلية تعمل دون إنترنت والتطبيق مغلق (حتى ١٢ يوماً قادماً)</div>
+                <div class="sub">تنبيهات محلية تعمل دون إنترنت والتطبيق مغلق (حتى ٦٠ تنبيهاً قادماً وفق حد iOS)</div>
               </div>
               <label class="sw"><input id="ios-noti-en" type="checkbox" checked /><span></span></label>
             </div>
@@ -1146,7 +1146,7 @@
                 <div class="trow" style="padding:0;">
                   <div>
                     <strong style="font-size:0.8rem;">تصحيح الانكسار الجوي (حرارة وضغط)</strong>
-                    <div class="sub">القياسي 34′ (10°م / 1010 هكتوباسكال) · اختياري للشروق والغروب</div>
+                    <div class="sub">القياسي 34′ (10°م / 1010 هكتوباسكال) · يُطبّق على اليوم الحالي فقط</div>
                   </div>
                   <div class="row-g">
                     <span id="atm-ref-lbl" class="pill p-gold tab" dir="ltr">34.0′</span>
@@ -1156,7 +1156,7 @@
                 <div id="atm-box" class="stack-sm hidden" style="padding-top:4px;">
                   <div class="g2">
                     <label class="sub">الحرارة (°م)<input id="s-atm-t" type="number" step="1" min="-30" max="60" value="10" class="inp" dir="ltr" style="margin-top:3px;" /></label>
-                    <label class="sub">الضغط (مليبار)<input id="s-atm-p" type="number" step="1" min="700" max="1080" value="1010" class="inp" dir="ltr" style="margin-top:3px;" /></label>
+                    <label class="sub">الضغط (هكتوباسكال)<input id="s-atm-p" type="number" step="1" min="700" max="1080" value="1010" class="inp" dir="ltr" style="margin-top:3px;" /></label>
                   </div>
                   <button id="btn-atm-wx" type="button" class="btn b-gold b-sm b-full">جلب حرارة وضغط مدينتك الآن (Open-Meteo)</button>
                 </div>
@@ -1309,8 +1309,8 @@
           <summary><span>عن المنهجية الفلكية والتنبيه الشرعي</span><span class="chev">▾</span></summary>
           <div class="acc-body stack-sm">
             <ul class="meth-list">
-              <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (1.76′×√م مع الانكسار الجوي القياسي) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب، ورفع (ceil) للفجر الصادق والمغرب والعشاء، وتقريب عادي (round) للظهر والعصر ومنتصف الليل.</li>
-              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الخالص بحدّ دانجون (6.4°)، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
+              <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (1.76′×√م مع الانكسار الجوي القياسي) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب ومنتصف الليل، ورفع (ceil) للفجر الصادق والظهر والمغرب والعشاء، وتقريب عادي (round) للعصر.</li>
+              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الطوبوسنتري الخالص بحدّ دانجون (6.4°)، ومعيار <em>يالوب (Yallop 1997)</em> بقوس الرؤية الجيوسنتري وعرض الهلال الطوبوسنتري، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
               <li><strong>الكسوف والخسوف والكواكب:</strong> محرك طوبوسنتري موحّد للملخص اليومي وراصد ١٠ سنوات (بموضع الشمس <em>VSOP87D</em> المختصر وجدول القمر <em>Meeus Ch. 47</em> وبمرشح عرض 1.70°)، مع قاعدة <em>دانجون (Danjon 1951)</em> لظل الأرض، وحساب التغطية المساحية الفعلية لكسوف الشمس (<em>Obscuration %</em>) تحليلياً إلى جانب القدر ومدة الطور الكلي/الحلقي، وخيار إخفاء الخسوفات شبه الظلية؛ وتُحسب الكواكب الخمسة بعناصر مدارية كبلرية مع إحداثيات الأرض <em>VSOP87D</em> وتصحيح زمن الضوء (<em>Light-Time</em>) والمبادرة التربيعية (بدقة تقارب 1–4 دقائق قوسية للمشتري وزحل)، مع تضمين نموذج المجال المغناطيسي العالمي الرسمي <em>NOAA WMM-2025</em> (٢٠٢٥–٢٠٣٠م) بالكامل داخل التطبيق لحساب الانحراف المغناطيسي للقبلة دون إنترنت وإمكانية تحديثه لاحقاً بملف <em>WMM.COF</em>.</li>
               <li><strong>تنبيه شرعي:</strong> نتائج الاستهلال حسابات فلكية استرشادية لا تغني عن الثبوت الشرعي أو إعلان المرجع الديني، وخيارا «الاتحاد العالمي» و«الولادة الفلكية والمكث (أم القرى)» هما سياستان حسابيتان ليستا حكماً شرعياً؛ ويمكنك تثبيت عدّة أي شهر يدوياً من تبويب «الأهلة».</li>
             </ul>
@@ -1340,7 +1340,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.4</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.5</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -1953,7 +1953,8 @@
       const hl = cfg.highLat || 'seventh', mm = effMidMode(cfg);
       const isRamUQ = (cfg.isMin === 90 && typeof isMakkahRamadan === 'function' && isMakkahRamadan(dtObj));
       const effIsMin = isRamUQ ? 120 : (cfg.isMin || 0);
-      const elev = Math.max(0, Number(cfg.elev) || 0), hr = horizRefDeg(cfg), srBase = hr + dipDeg(elev);
+      const isRefToday = Boolean(typeof cNow !== 'undefined' && cNow && y === cNow.y && m === cNow.m && d === cNow.d);
+      const elev = Math.max(0, Number(cfg.elev) || 0), hr = isRefToday ? horizRefDeg(cfg) : HORIZ_REF, srBase = hr + dipDeg(elev);
       const k = `${y}-${m}-${d}|${cfg.la.toFixed(3)},${cfg.ln.toFixed(3)},${elev},${hr.toFixed(5)},${tz}|${cfg.fa}|${cfg.ma}|${cfg.ia}|${cfg.ip}|${cfg.is}|${effIsMin}|${hl}|${mm}|${o.fajr||0},${o.sunrise||0},${o.dhuhr||0},${o.asr||0},${o.maghrib||0},${o.isha||0}`;
       if (pCache.has(k)) return pCache.get(k);
       const jd0 = jdOf(y, m, d);
@@ -1999,7 +2000,7 @@
         fajr: Math.ceil(fxH(add(fa, 'fajr')) * 60),
         fajrEnd: Math.floor(fxH(sr - 15 / 60) * 60),
         sunrise: Math.floor(fxH(add(sr, 'sunrise')) * 60),
-        dhuhr: Math.round(fxH(add(dhuhr, 'dhuhr')) * 60),
+        dhuhr: Math.ceil(fxH(add(dhuhr, 'dhuhr')) * 60),
         nafDhuhr: Math.round(fxH(nDh) * 60),
         dhuhrEnd: Math.round(fxH(fDh) * 60),
         asr: Math.round(fxH(add(fDh, 'asr')) * 60),
@@ -2009,7 +2010,7 @@
         maghribEnd: Math.round(fxH(ss + 53 / 60) * 60),
         isha: Math.ceil(add(is, 'isha') * 60),
         ishaEnd: Math.round(fxH(ss + shNight / 3) * 60),
-        midnight: Math.round(fxH(ss + midNight / 2) * 60),
+        midnight: Math.floor(fxH(ss + midNight / 2) * 60),
         laylStart: Math.round(fxH(ss + shNight * 2 / 3) * 60)
       };
       const secs = {
@@ -2017,7 +2018,7 @@
         fajr: Math.ceil(fxH(add(fa, 'fajr')) * 3600),
         fajrEnd: Math.floor(fxH(sr - 15 / 60) * 3600),
         sunrise: Math.floor(fxH(add(sr, 'sunrise')) * 3600),
-        dhuhr: Math.round(fxH(add(dhuhr, 'dhuhr')) * 3600),
+        dhuhr: Math.ceil(fxH(add(dhuhr, 'dhuhr')) * 3600),
         nafDhuhr: Math.round(fxH(nDh) * 3600),
         dhuhrEnd: Math.round(fxH(fDh) * 3600),
         asr: Math.round(fxH(add(fDh, 'asr')) * 3600),
@@ -2027,7 +2028,7 @@
         maghribEnd: Math.round(fxH(ss + 53 / 60) * 3600),
         isha: Math.ceil(add(is, 'isha') * 3600),
         ishaEnd: Math.round(fxH(ss + shNight / 3) * 3600),
-        midnight: Math.round(fxH(ss + midNight / 2) * 3600),
+        midnight: Math.floor(fxH(ss + midNight / 2) * 3600),
         laylStart: Math.round(fxH(ss + shNight * 2 / 3) * 3600)
       };
       const raw = {
@@ -5759,7 +5760,7 @@ const SHARED_HORIZONS = [
         const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
         const isIOS = /iP(hone|ad|od)/i.test(ua) || ((typeof navigator !== 'undefined' && navigator.platform === 'MacIntel') && (navigator.maxTouchPoints || 0) > 1);
         dh.textContent = isIOS
-          ? 'تلميح لجهازك (آيفون): بوصلة سفاري تصحّح الشمال الحقيقي تلقائياً في الغالب — أبقِ المفتاح مطفأً إلا إذا لاحظت فرقاً ثابتاً عند المقارنة بالشمس.'
+          ? 'جهازك (آيفون): يُطبَّق تصحيح الانحراف المغناطيسي (WMM-2025) تلقائياً على قراءة البوصلة — قارن دائماً بزر «محاذاة مع الشمس» للتأكد.'
           : 'تلميح لجهازك: بعض أجهزة أندرويد تقرأ الشمال المغناطيسي — جرّب تفعيل المفتاح إذا لاحظت فرقاً ثابتاً عند المقارنة بالشمس.';
       }
     }
@@ -6280,7 +6281,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.4', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.5', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6516,8 +6517,8 @@ const SHARED_HORIZONS = [
       let hd = isWebkit ? fxA(e.webkitCompassHeading + scrAng) : calcAndroidHeading(e);
       if (hd === null || isNaN(hd)) return;
       if (!compGotData) { compGotData = true; clearTimeout(compTmr); }
-      // On iOS, webkitCompassHeading is already True North; never double-apply WMM declination
-      const wmmCorr = (!isWebkit && S.wmmAuto) ? wmmDeclNow : 0;
+      // On iOS, webkitCompassHeading is Magnetic North per WebKit spec; auto-apply WMM-2025 declination once
+      const wmmCorr = (isWebkit || S.wmmAuto) ? wmmDeclNow : 0;
       const target = fxA(hd + S.qcal + wmmCorr);
       // Circular low-pass filter (snappier on iOS since Apple already fuses magnetometer+gyro)
       const alphaF = isWebkit ? 0.45 : 0.25;
@@ -6638,7 +6639,7 @@ const SHARED_HORIZONS = [
       const hd = isWebkit ? fxA(e.webkitCompassHeading + scrAng) : calcAndroidHeading(e);
       if (hd === null || isNaN(hd)) return;
       if (!istGotData) { istGotData = true; clearTimeout(istCompTmr); }
-      const wmmCorr = (!isWebkit && S.wmmAuto) ? wmmDeclNow : 0;
+      const wmmCorr = (isWebkit || S.wmmAuto) ? wmmDeclNow : 0;
       const target = fxA(hd + S.qcal + wmmCorr);
       const alphaF = isWebkit ? 0.45 : 0.25;
       if (istSmooth === null) istSmooth = target;
@@ -6873,7 +6874,7 @@ const SHARED_HORIZONS = [
         if (Number.isFinite(r.current.surface_pressure)) S.atmPres = Math.round(r.current.surface_pressure);
         S.atmRef = true;
         pCache.clear(); hsCache.clear(); astCache.clear(); mAstCache.clear(); saveS(); renderAll();
-        toast(`تم التحديث: ${S.atmTemp}°م · ${S.atmPres} مليبار ← انكسار ${(horizRefDeg(S) * 60).toFixed(1)}′`);
+        toast(`تم التحديث: ${S.atmTemp}°م · ${S.atmPres} هكتوباسكال ← انكسار ${(horizRefDeg(S) * 60).toFixed(1)}′`);
       } catch (err) {
         toast(err && err.name === 'AbortError' ? 'انتهت مهلة الاتصال بمحطة الطقس' : 'تعذر جلب الحرارة والضغط حالياً');
       } finally {
@@ -7009,7 +7010,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.24.4';
+      const sw = `const CACHE = 'alahillah-v3.24.5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7090,7 +7091,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
         jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
-        version: 'v3.24.4'
+        version: 'v3.24.5'
       };
       if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
@@ -7253,10 +7254,11 @@ self.addEventListener('fetch', e => {
         }
         try {
           if (notifications.length) await LN.schedule({ notifications });
-          const daysCov = Math.max(1, Math.floor(notifications.length / Math.max(1, sel.length)));
+          const lastAt = notifications.length ? notifications[notifications.length - 1].schedule.at : null;
+          const untilLbl = lastAt ? fmtGS(lastAt) : '';
           txt('ios-noti-stat', isEn()
-            ? `Auto-scheduled: ${notifications.length} alerts (~${daysCov} days ahead) ✓`
-            : `مجدول تلقائياً: ${notifications.length} تنبيهاً (~${daysCov} يوماً قادماً) ✓`);
+            ? `Auto-scheduled: ${notifications.length} alerts${untilLbl ? ` (until ${untilLbl})` : ''} ✓`
+            : `مجدول تلقائياً: ${notifications.length} تنبيهاً${untilLbl ? ` (حتى ${untilLbl})` : ''} ✓`);
           if (interactive) toast(isEn()
             ? `Scheduled ${notifications.length} Adhan alerts ✓`
             : `تمت جدولة ${notifications.length} تنبيهاً للأذان بنجاح ✓`);
