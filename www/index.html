@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.24.1" />
+  <link rel="manifest" href="./manifest.json?v=3.24.2" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -448,7 +448,6 @@
               <div id="nx-time" class="hero-time tab" style="margin-top:3px;">--:--</div>
               <div id="nx-cd-wrap" class="hero-cd"><span class="cd-dot" aria-hidden="true"></span><span id="nx-cd-lbl" style="opacity:0.82;">المتبقي</span><strong id="nx-cd" class="tab" dir="ltr">00:00:00</strong></div>
               <div id="nx-sub" class="hero-nx-sub tab hidden"></div>
-              <div id="nx-fadila" class="hero-fad tab hidden"></div>
             </div>
             <svg viewBox="0 0 180 86" width="136" aria-label="مسار الشمس" style="flex-shrink:0;">
               <line x1="12" y1="68" x2="168" y2="68" stroke="rgba(243,239,230,0.2)" stroke-dasharray="3 3"/>
@@ -481,9 +480,9 @@
             <summary>
               <div class="row-g" style="min-width:0;flex:1;gap:9px;">
                 <span class="row-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <div style="min-width:0;flex:1;"><span>أوقات الفضيلة وصلاة الليل</span><span class="acc-sub">نهاية أوقات الفضيلة ومدة الصيام والثلث الأخير</span></div>
+                <div style="min-width:0;flex:1;"><span id="fadila-ttl">أوقات الفضيلة وصلاة الليل</span><span class="acc-sub">نهاية أوقات الفضيلة ومدة الصيام والثلث الأخير</span></div>
               </div>
-              <span class="chev">▾</span>
+              <div class="row-g"><span id="fadila-badge" class="pill p-gold tab hidden"></span><span class="chev">▾</span></div>
             </summary>
             <div id="fadila-box" class="acc-body tab"></div>
           </details>
@@ -492,7 +491,7 @@
             <summary>
               <div class="row-g" style="min-width:0;flex:1;gap:9px;">
                 <span class="row-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-                <div style="min-width:0;flex:1;"><span>أعمال اليوم والمناسبات</span><span id="deeds-sub" class="acc-sub">--</span></div>
+                <div style="min-width:0;flex:1;"><span id="deeds-ttl">أعمال اليوم والمناسبات</span><span id="deeds-sub" class="acc-sub">--</span></div>
               </div>
               <div class="row-g"><span id="deeds-badge" class="pill p-gold">--</span><span class="chev">▾</span></div>
             </summary>
@@ -1337,7 +1336,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.1</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.2</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -4196,9 +4195,9 @@ const SHARED_HORIZONS = [
       ['.bnav .nb[data-t="ahillah"] span:last-child', 'Crescent'],
       ['.bnav .nb[data-t="calendar"] span:last-child', 'Calendar'],
       ['.bnav .nb[data-t="qibla"] span:last-child', 'Qibla'],
-      ['#p-today .today-grp details.acc:nth-child(1) summary div > span:first-child', 'Virtue Times & Night Prayer'],
+      ['#fadila-ttl', 'Virtue Times & Night Prayer'],
       ['#p-today .today-grp details.acc:nth-child(1) .acc-sub', 'End of virtue times, fasting duration & last third'],
-      ['#deeds-acc summary div > span:first-child', 'Daily Deeds & Occasions'],
+      ['#deeds-ttl', 'Daily Deeds & Occasions'],
       ['#btn-ast-banner div > div:first-child', 'Astronomical Conditions'],
       ['#p-today .row > span[style*="0.84rem"]', "Today's Prayer Times"],
       ['#st-imsak-btn > span', 'Imsak ⓘ'],
@@ -4229,7 +4228,7 @@ const SHARED_HORIZONS = [
       document.title = en ? 'Alahillah — Prayer Times & Crescent' : 'الأهلة — أوقات الصلاة والاستهلال';
       for (const [sel, enTxt] of EN_STATIC) {
         const el = document.querySelector(sel);
-        if (!el) continue;
+        if (!el || el.querySelector('svg')) continue;
         if (el.dataset.ar === undefined) el.dataset.ar = el.textContent;
         el.textContent = en ? enTxt : el.dataset.ar;
       }
@@ -4353,21 +4352,21 @@ const SHARED_HORIZONS = [
           subEl.classList.add('hidden');
         }
       }
-      const fadEl = $('nx-fadila');
+      const fadEl = $('fadila-badge');
       if (fadEl) {
         const ns0 = cNow.sec, sc = t.secs;
         let fLbl = '', fRem = 0;
-        if (ns0 >= sc.fajr && ns0 < sc.fajrEnd) { fLbl = tr('فضيلة الفجر','Fajr Virtue'); fRem = sc.fajrEnd - ns0; }
-        else if (ns0 >= sc.dhuhr && ns0 < sc.dhuhrEnd) { fLbl = tr('فضيلة الظهر','Dhuhr Virtue'); fRem = sc.dhuhrEnd - ns0; }
-        else if (ns0 >= sc.asr && ns0 < sc.asrEnd) { fLbl = tr('فضيلة العصر','Asr Virtue'); fRem = sc.asrEnd - ns0; }
-        else if (ns0 >= sc.maghrib && ns0 < sc.maghribEnd) { fLbl = tr('فضيلة المغرب','Maghrib Virtue'); fRem = sc.maghribEnd - ns0; }
-        else if (ns0 >= sc.isha && ns0 < sc.ishaEnd) { fLbl = tr('فضيلة العشاء','Isha Virtue'); fRem = sc.ishaEnd - ns0; }
+        if (ns0 >= sc.fajr && ns0 < sc.fajrEnd) { fLbl = tr('الفجر','Fajr'); fRem = sc.fajrEnd - ns0; }
+        else if (ns0 >= sc.dhuhr && ns0 < sc.dhuhrEnd) { fLbl = tr('الظهر','Dhuhr'); fRem = sc.dhuhrEnd - ns0; }
+        else if (ns0 >= sc.asr && ns0 < sc.asrEnd) { fLbl = tr('العصر','Asr'); fRem = sc.asrEnd - ns0; }
+        else if (ns0 >= sc.maghrib && ns0 < sc.maghribEnd) { fLbl = tr('المغرب','Maghrib'); fRem = sc.maghribEnd - ns0; }
+        else if (ns0 >= sc.isha && ns0 < sc.ishaEnd) { fLbl = tr('العشاء','Isha'); fRem = sc.ishaEnd - ns0; }
         else if ((sc.laylStart < sc.fajr && ns0 >= sc.laylStart && ns0 < sc.fajr) || (sc.laylStart > sc.fajr && (ns0 >= sc.laylStart || ns0 < sc.fajr))) {
-          fLbl = tr('فضيلة صلاة الليل','Night Prayer Virtue');
+          fLbl = tr('صلاة الليل','Night');
           fRem = (sc.fajr - ns0 + 86400) % 86400;
         }
-        if (fLbl && fRem > 0) {
-          fadEl.textContent = isEn() ? `${fLbl} · ${fmtCD(fRem)} left` : `${fLbl} · متبقي ${fmtCD(fRem)}`;
+        if (isToday && fLbl && fRem > 0) {
+          fadEl.textContent = `${fLbl} · ${fmtDur(Math.ceil(fRem / 60))}`;
           fadEl.classList.remove('hidden');
         } else {
           fadEl.classList.add('hidden');
@@ -6262,7 +6261,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.1', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.2', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6988,7 +6987,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.24.1';
+      const sw = `const CACHE = 'alahillah-v3.24.2';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7068,7 +7067,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})`,
         jurist: (JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur,
-        version: 'v3.24.1'
+        version: 'v3.24.2'
       };
       if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', 'جاري إرسال ملاحظتك...');
