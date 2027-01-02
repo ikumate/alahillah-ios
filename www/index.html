@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.24.5" />
+  <link rel="manifest" href="./manifest.json?v=3.25.1" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -106,6 +106,7 @@
     .h-arr:active { transform: scale(0.92); background: rgba(243,239,230,0.22); }
     .sky-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0b1e1a; }
     .sky-box svg { display: block; width: 100%; height: auto; }
+    .sky-sim { padding: 8px 10px; border-radius: 12px; background: var(--soft); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .vmap-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--soft); }
     .vmap-cv { display: block; width: 100%; height: auto; }
     .meth-list { margin: 0; padding: 0 16px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
@@ -557,6 +558,15 @@
               <svg id="ist-sky-svg" viewBox="0 0 320 154" aria-label="مخطط أفق الغروب وموقع الهلال"></svg>
             </div>
             <p id="ist-sky-cap" class="sub" style="text-align:center;font-weight:700;color:var(--gold-dark);">--</p>
+            <div id="sky-sim-ctrl" class="sky-sim hidden">
+              <div id="sky-sim-mode" style="font-size:0.7rem;font-weight:700;color:var(--muted);text-align:center;padding-bottom:3px;border-bottom:1px dashed var(--border);">--</div>
+              <div class="row" style="font-size:0.72rem;font-weight:700;">
+                <span id="sky-sim-t" class="tab" style="color:var(--gold-dark);">--</span>
+                <span id="sky-sim-phase" style="color:var(--muted);">--</span>
+              </div>
+              <input id="sky-sim-rng" class="zw-rng" type="range" min="0" max="60" step="1" value="0" dir="ltr" aria-label="الشريط الزمني لمحاكي الشفق" />
+              <div id="sky-sim-chips" class="cat-strip" style="justify-content:center;padding:0;"></div>
+            </div>
             <div class="stack-sm">
               <button id="btn-ist-comp" type="button" class="btn b-pri b-sm b-full">توجيه حي نحو الهلال بالبوصلة</button>
               <div id="ist-comp-box" class="cres-live tab hidden">
@@ -1310,7 +1320,7 @@
           <div class="acc-body stack-sm">
             <ul class="meth-list">
               <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (1.76′×√م مع الانكسار الجوي القياسي) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب ومنتصف الليل، ورفع (ceil) للفجر الصادق والظهر والمغرب والعشاء، وتقريب عادي (round) للعصر.</li>
-              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الطوبوسنتري الخالص بحدّ دانجون (6.4°)، ومعيار <em>يالوب (Yallop 1997)</em> بقوس الرؤية الجيوسنتري وعرض الهلال الطوبوسنتري، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
+              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الطوبوسنتري الخالص بحدّ دانجون (6.4°)، ومعيار <em>يالوب (Yallop 1997)</em> بقوس الرؤية الجيوسنتري وعرض الهلال الطوبوسنتري، مع محاكي شفق تفاعلي من الغروب حتى غروب القمر، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
               <li><strong>الكسوف والخسوف والكواكب:</strong> محرك طوبوسنتري موحّد للملخص اليومي وراصد ١٠ سنوات (بموضع الشمس <em>VSOP87D</em> المختصر وجدول القمر <em>Meeus Ch. 47</em> وبمرشح عرض 1.70°)، مع قاعدة <em>دانجون (Danjon 1951)</em> لظل الأرض، وحساب التغطية المساحية الفعلية لكسوف الشمس (<em>Obscuration %</em>) تحليلياً إلى جانب القدر ومدة الطور الكلي/الحلقي، وخيار إخفاء الخسوفات شبه الظلية؛ وتُحسب الكواكب الخمسة بعناصر مدارية كبلرية مع إحداثيات الأرض <em>VSOP87D</em> وتصحيح زمن الضوء (<em>Light-Time</em>) والمبادرة التربيعية (بدقة تقارب 1–4 دقائق قوسية للمشتري وزحل)، مع تضمين نموذج المجال المغناطيسي العالمي الرسمي <em>NOAA WMM-2025</em> (٢٠٢٥–٢٠٣٠م) بالكامل داخل التطبيق لحساب الانحراف المغناطيسي للقبلة دون إنترنت وإمكانية تحديثه لاحقاً بملف <em>WMM.COF</em>.</li>
               <li><strong>تنبيه شرعي:</strong> نتائج الاستهلال حسابات فلكية استرشادية لا تغني عن الثبوت الشرعي أو إعلان المرجع الديني، وخيارا «الاتحاد العالمي» و«الولادة الفلكية والمكث (أم القرى)» هما سياستان حسابيتان ليستا حكماً شرعياً؛ ويمكنك تثبيت عدّة أي شهر يدوياً من تبويب «الأهلة».</li>
             </ul>
@@ -1340,7 +1350,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.24.5</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.25.1</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -2197,7 +2207,7 @@ const SHARED_HORIZONS = [
     function evalCrescent(jd0, la, ln, cJD, elev) {
       const elM = Math.max(0, Number(elev) || 0), dip = dipDeg(elM);
       const jS = sunsetJD(jd0, la, ln, elM), age = (jS - cJD) * 24;
-      if (age <= 0) return { age, alt: -5, elo: 0, eloB: 0, lag: -20, ill: 0, V: -10, z: 'D', q: -1, yz: 'F', sAz: 270, mAz: 270, dAz: 0, jS, bestJD: NaN, arcvB: 0, wB: 0, altB: -5 };
+      if (age <= 0) return { age, alt: -5, elo: 0, eloB: 0, lag: -20, ill: 0, V: -10, z: 'D', q: -1, yz: 'F', sAz: 270, mAz: 270, dAz: 0, jS, bestJD: NaN, arcvB: 0, wB: 0, altB: -5, la, ln, elM };
       const m = moonPos(jS), tm = topoMoon(m, jS, la, ln, elM);
       const alt = tm.alt, mAz = tm.az;
       const Hs = fxA(tm.lst - m.s.ra);
@@ -2260,7 +2270,7 @@ const SHARED_HORIZONS = [
         : -1;
       const yz = (alt <= 0 || lag <= 0 || q <= -0.293) ? 'F'
         : q > 0.216 ? 'A' : q > -0.014 ? 'B' : q > -0.160 ? 'C' : q > -0.232 ? 'D' : 'E';
-      return { age, alt, elo, eloB, lag, ill, V, z, q, yz, sAz, mAz, dAz, jS, bestJD, arcvB, wB, altB };
+      return { age, alt, elo, eloB, lag, ill, V, z, q, yz, sAz, mAz, dAz, jS, bestJD, arcvB, wB, altB, la, ln, elM };
     }
     function jurVis(jd0, la, ln, cJD, jId) {
       const jur = JURISTS[jId] || JURISTS.sistani;
@@ -2427,7 +2437,7 @@ const SHARED_HORIZONS = [
     let cNow = nowCity(S.z, S.tz);
     let selD = new Date(cNow.y, cNow.m - 1, cNow.d), isToday = true, lastK = cNow.key, lastNxK = '';
     let mDate = new Date(cNow.y, cNow.m - 1, 1), istOff = 0, vmapDayOff = 0, vmapShowOv = false, vmapCrit = 'odeh', hSchOff = 0, yrOff = 0, occYrOff = 0, occFilt = 'all', astView = 'mon', astMonOff = 0, astCat = 'general', astSelDay = 0, astEvTab = 'occ', istAstMode = 'cal';
-    let qBearing = 242, qTargetId = 'kaaba', compOn = false, skyAlign = '', curMoonPhase = null, zwLon = null, zwJD = null, zwDrag = false, istCompOn = false, istCompEv = null, convMode = 'g2h', convTargetDate = null;
+    let qBearing = 242, qTargetId = 'kaaba', compOn = false, skyAlign = '', curMoonPhase = null, zwLon = null, zwJD = null, zwDrag = false, istCompOn = false, istCompEv = null, skySimEv = null, skySimTz = 3, skySimMin = 0, skySimKey = '', skySimAim = null, convMode = 'g2h', convTargetDate = null;
 
     function getHijri(dObj, jOv) {
       const j = jOv || S.jur, jd = jdOf(dObj.getFullYear(), dObj.getMonth() + 1, dObj.getDate()) + S.hoff;
@@ -4540,19 +4550,84 @@ const SHARED_HORIZONS = [
       tick();
     }
 
-    function renderSkyChart(ev) {
+    function evalSkyAt(ev, dtMin) {
+      const j = ev.jS + dtMin / 1440;
+      const la = Number.isFinite(ev.la) ? ev.la : S.la;
+      const ln = Number.isFinite(ev.ln) ? ev.ln : S.ln;
+      const elM = Number.isFinite(ev.elM) ? ev.elM : (S.elev || 0);
+      const mb = moonPos(j), tmb = topoMoon(mb, j, la, ln, elM);
+      const Hs = fxA(tmb.lst - mb.s.ra);
+      const sAltG = das(ds(la) * ds(mb.s.decl) + dc(la) * dc(mb.s.decl) * dc(Hs));
+      const sAlt = sAltG - (0.0024428 / mb.s.R) * dc(sAltG);
+      const sAz = azFromN(Hs, mb.s.decl, la);
+      const dAz = ((tmb.az - (ev.sAz || sAz) + 540) % 360) - 180;
+      const sDAz = ((sAz - (ev.sAz || sAz) + 540) % 360) - 180;
+      return { j, dtMin, alt: tmb.alt, mAz: tmb.az, sAlt, sAz, dAz, sDAz, arcv: tmb.alt - sAlt };
+    }
+    function mixRgb(c1, c2, t) {
+      const f = Math.max(0, Math.min(1, t));
+      return `rgb(${Math.round(c1[0]+(c2[0]-c1[0])*f)},${Math.round(c1[1]+(c2[1]-c1[1])*f)},${Math.round(c1[2]+(c2[2]-c1[2])*f)})`;
+    }
+    function twilightPalette(sAlt) {
+      const dep = Math.max(0, -sAlt);
+      let top, mid, hor, glow;
+      if (dep <= 5) {
+        const t = dep / 5;
+        top = mixRgb([16, 44, 38], [8, 22, 22], t);
+        mid = mixRgb([34, 72, 60], [16, 39, 36], t);
+        hor = mixRgb([124, 86, 38], [60, 48, 30], t);
+        glow = 0.62 - 0.30 * t;
+      } else {
+        const t = Math.min(1, (dep - 5) / 7);
+        top = mixRgb([8, 22, 22], [4, 11, 12], t);
+        mid = mixRgb([16, 39, 36], [9, 20, 22], t);
+        hor = mixRgb([60, 48, 30], [16, 28, 27], t);
+        glow = 0.32 - 0.26 * t;
+      }
+      const phase = dep < 0.8 ? 'لحظة الغروب'
+        : dep < 6.0 ? 'الشفق المدني'
+        : dep < 12.0 ? 'الشفق البحري'
+        : 'ظلام فلكي';
+      return { top, mid, hor, glow: glow.toFixed(2), phase };
+    }
+    function renderSkyFrame(ev, dtMin, tz) {
       const svg = $('ist-sky-svg');
       if (!svg) return;
       const W = 320, H = 154, horY = 124, sunX = 160, pxPerDegX = 7.2, pxPerDegY = 5.4;
-      const alt = Number.isFinite(ev.alt) ? ev.alt : -5;
-      const dAz = Number.isFinite(ev.dAz) ? ev.dAz : 0;
-      const clampedAz = Math.max(-18, Math.min(18, dAz));
-      const clampedAlt = Math.max(-3.5, Math.min(19.5, alt));
+      const canSim = Boolean(ev && ev.age > 0 && ev.alt > 0 && ev.lag > 0);
+      const tCur = canSim ? Math.max(0, Math.min(ev.lag, Number(dtMin) || 0)) : 0;
+      const pt = canSim ? evalSkyAt(ev, tCur) : { alt: Number.isFinite(ev.alt) ? ev.alt : -5, mAz: ev.mAz || 270, sAlt: -0.8, sAz: ev.sAz || 270, dAz: Number.isFinite(ev.dAz) ? ev.dAz : 0, sDAz: 0, arcv: 0, j: ev.jS };
+      const pal = twilightPalette(pt.sAlt);
+
+      // Update live compass target if user is aiming at crescent
+      skySimAim = canSim ? { mAz: pt.mAz, alt: pt.alt } : null;
+
+      // Build Moon descent trajectory path from sunset (0) to moonset (lag)
+      let trajPath = '', bestMark = '';
+      if (canSim) {
+        const pts = [], steps = 8;
+        for (let i = 0; i <= steps; i++) {
+          const ti = (ev.lag * i) / steps;
+          const p = evalSkyAt(ev, ti);
+          const px = sunX + Math.max(-18, Math.min(18, p.dAz)) * pxPerDegX;
+          const py = horY - Math.max(-3.5, Math.min(19.5, p.alt)) * pxPerDegY;
+          pts.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+        }
+        trajPath = `<path d="${pts.join(' ')}" fill="none" stroke="rgba(243,239,230,0.22)" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>`;
+        const bPt = evalSkyAt(ev, (4 / 9) * ev.lag);
+        const bx = sunX + Math.max(-18, Math.min(18, bPt.dAz)) * pxPerDegX;
+        const by = horY - Math.max(-3.5, Math.min(19.5, bPt.alt)) * pxPerDegY;
+        bestMark = `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.6" fill="#d8b770" opacity="0.85"/>`;
+      }
+
+      const clampedAz = Math.max(-18, Math.min(18, pt.dAz));
+      const clampedAlt = Math.max(-3.5, Math.min(19.5, pt.alt));
       const mx = sunX + clampedAz * pxPerDegX;
       const my = horY - clampedAlt * pxPerDegY;
-      const visible = alt > 0 && ev.age > 0;
-      // Rotate crescent so its lit convex limb faces directly toward the Sun at (sunX, horY + 4)
-      const angToSun = Math.atan2((horY + 4) - my, sunX - mx) * R2D;
+      const sx = sunX + Math.max(-18, Math.min(18, pt.sDAz)) * pxPerDegX;
+      const sy = horY - Math.max(-14, Math.min(2, pt.sAlt)) * pxPerDegY;
+      const visible = pt.alt > -0.6 && ev.age > 0;
+      const angToSun = Math.atan2(sy - my, sx - mx) * R2D;
       const gridLines = [5, 10, 15].map(g => {
         const gy = horY - g * pxPerDegY;
         return `<line x1="18" y1="${gy.toFixed(1)}" x2="302" y2="${gy.toFixed(1)}" stroke="rgba(243,239,230,0.09)" stroke-dasharray="3 3"/><text x="14" y="${(gy+3).toFixed(1)}" fill="rgba(243,239,230,0.45)" font-size="8" text-anchor="end">${g}°</text>`;
@@ -4562,46 +4637,149 @@ const SHARED_HORIZONS = [
         return `<line x1="${tx.toFixed(1)}" y1="${horY}" x2="${tx.toFixed(1)}" y2="${horY+4}" stroke="rgba(243,239,230,0.3)"/>`;
       }).join('');
       const guidePath = visible
-        ? `<line x1="${sunX}" y1="${horY}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="rgba(216,183,112,0.35)" stroke-dasharray="3 3" stroke-width="1"/>`
+        ? `<line x1="${sunX}" y1="${horY}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="rgba(216,183,112,0.32)" stroke-dasharray="3 3" stroke-width="1"/>`
         : '';
-      // Crescent SVG drawn centered at (0,0) with lit convex edge facing +X (0 deg), then rotated by angToSun
-      const moonGlyph = ev.age > 0
-        ? `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${angToSun.toFixed(1)})" opacity="${visible ? '1' : '0.38'}">
-             <circle cx="0" cy="0" r="10" fill="${visible ? 'rgba(243,239,230,0.12)' : 'none'}"/>
+      const zCode = ev.z || 'D';
+      const isNaked = zCode === 'A' || zCode === 'B';
+      const isOptOnly = zCode === 'C';
+      let moonGlyph = '';
+      if (ev.age > 0) {
+        if (visible && isNaked) {
+          const op = zCode === 'A' ? '1' : '0.82';
+          moonGlyph = `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${angToSun.toFixed(1)})" opacity="${op}">
+             <circle cx="0" cy="0" r="10" fill="rgba(243,239,230,${zCode === 'A' ? '0.16' : '0.09'})"/>
              <path d="M 0 -7 A 7 7 0 0 1 0 7 A 5.2 7 0 0 0 0 -7 Z" fill="#f3efe6" stroke="#d8b770" stroke-width="0.6"/>
-           </g>`
-        : '';
+           </g>`;
+        } else if (visible && isOptOnly) {
+          moonGlyph = `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)})">
+             <circle cx="0" cy="0" r="10.5" fill="none" stroke="#d8b770" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.8"/>
+             <g transform="rotate(${angToSun.toFixed(1)})" opacity="0.48">
+               <path d="M 0 -6 A 6 6 0 0 1 0 6 A 4.8 6 0 0 0 0 -6 Z" fill="#f3efe6"/>
+             </g>
+           </g>`;
+        } else {
+          moonGlyph = `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)})" opacity="0.34">
+             <circle cx="0" cy="0" r="8" fill="none" stroke="#f3efe6" stroke-width="0.8" stroke-dasharray="2 2.5"/>
+             <circle cx="0" cy="0" r="2" fill="#f3efe6"/>
+           </g>`;
+        }
+      }
+      let skyBadge = '';
+      if (canSim) {
+        const bTxt = zCode === 'A' ? 'مرئي بالعين المجردة (A)'
+          : (zCode === 'B' ? 'محتمل بالعين المجردة في صفاء تام (B)'
+          : (zCode === 'C' ? 'غير مرئي بالعين · موضع للأجهزة البصرية فقط (C)'
+          : 'غير مرئي بالعين ولا بالتلسكوب · مسار هندسي (D)'));
+        const bCol = zCode === 'A' ? '#6fe3a8' : (zCode === 'B' ? '#f0cc75' : (zCode === 'C' ? '#f0b26a' : '#e89696'));
+        const bW = zCode === 'A' ? 142 : (zCode === 'B' ? 186 : (zCode === 'C' ? 214 : 218));
+        skyBadge = `<rect x="${((W - bW) / 2).toFixed(1)}" y="7" width="${bW}" height="18" rx="9" fill="rgba(9,25,21,0.72)" stroke="${bCol}" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="${W / 2}" y="19" fill="${bCol}" font-size="8.4" font-weight="700" text-anchor="middle">${bTxt}</text>`;
+      }
+      const sunDot = pt.sAlt > -4.5 ? `<circle cx="${sx.toFixed(1)}" cy="${Math.min(horY + 6, sy).toFixed(1)}" r="6" fill="#d8b770" opacity="${Math.max(0.15, 0.85 + pt.sAlt * 0.16).toFixed(2)}"/>` : '';
       svg.innerHTML = `<defs>
           <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#091915"/><stop offset="68%" stop-color="#14302a"/><stop offset="100%" stop-color="#3c3420"/>
+            <stop offset="0%" stop-color="${pal.top}"/><stop offset="68%" stop-color="${pal.mid}"/><stop offset="100%" stop-color="${pal.hor}"/>
           </linearGradient>
-          <radialGradient id="sunGlow" cx="50%" cy="100%" r="48%">
-            <stop offset="0%" stop-color="rgba(216,183,112,0.52)"/><stop offset="100%" stop-color="rgba(216,183,112,0)"/>
+          <radialGradient id="sunGlow" cx="${((sx / W) * 100).toFixed(0)}%" cy="100%" r="48%">
+            <stop offset="0%" stop-color="rgba(216,183,112,${pal.glow})"/><stop offset="100%" stop-color="rgba(216,183,112,0)"/>
           </radialGradient>
         </defs>
         <rect x="0" y="0" width="${W}" height="${horY}" fill="url(#skyG)"/>
         <rect x="0" y="54" width="${W}" height="${horY-54}" fill="url(#sunGlow)"/>
         <rect x="0" y="${horY}" width="${W}" height="${H-horY}" fill="#0a1613"/>
         ${gridLines}
+        ${trajPath}
+        ${bestMark}
         <line x1="0" y1="${horY}" x2="${W}" y2="${horY}" stroke="rgba(216,183,112,0.65)" stroke-width="1.2"/>
         ${azTicks}
-        <circle cx="${sunX}" cy="${horY+4}" r="6.5" fill="#d8b770" opacity="0.85"/>
+        ${sunDot}
         <rect x="0" y="${horY+1}" width="${W}" height="12" fill="#0a1613" opacity="0.65"/>
         ${guidePath}
         ${moonGlyph}
+        ${skyBadge}
         <text x="52" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">يسار (جنوب)</text>
-        <text x="${sunX}" y="${horY+18}" fill="#d8b770" font-size="9" font-weight="700" text-anchor="middle">الشمس (${Math.round(ev.sAz || 270)}°)</text>
+        <text x="${sunX}" y="${horY+18}" fill="#d8b770" font-size="9" font-weight="700" text-anchor="middle">الغروب (${Math.round(ev.sAz || 270)}°)</text>
         <text x="268" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">يمين (شمال)</text>`;
+
       if (ev.age <= 0) {
         txt('ist-sky-cap', 'لم يولد الهلال بعد عند غروب الشمس (قبل الاقتران)');
-      } else if (alt <= 0) {
+      } else if (ev.alt <= 0 || ev.lag <= 0) {
         txt('ist-sky-cap', 'القمر تحت الأفق عند الغروب — غاب قبل الشمس');
       } else {
-        const dirLbl = Math.abs(dAz) < 0.8 ? 'فوق الشمس مباشرةً' : `${Math.abs(dAz).toFixed(1)}° ${dAz > 0 ? 'يمين الشمس (شمالاً)' : 'يسار الشمس (جنوباً)'}`;
-        txt('ist-sky-cap', `ارتفاع ${alt.toFixed(1)}° · ${dirLbl} · سمت القمر ${Math.round(ev.mAz)}°`);
+        const dirLbl = Math.abs(pt.dAz) < 0.8 ? 'فوق نقطة الغروب' : `${Math.abs(pt.dAz).toFixed(1)}° ${pt.dAz > 0 ? 'يمين الغروب (شمالاً)' : 'يسار الغروب (جنوباً)'}`;
+        const arcvBit = (S.uiMode || 'simple') === 'research' ? ` · ARCV ${pt.arcv.toFixed(1)}°` : '';
+        txt('ist-sky-cap', `ارتفاع ${Math.max(0, pt.alt).toFixed(1)}° · ${dirLbl} · سمت ${Math.round(pt.mAz)}°${arcvBit}`);
+        const bestMin = Math.round((4 / 9) * ev.lag);
+        const dtRound = Math.round(tCur);
+        const timeStr = fmtJDTime(pt.j, tz);
+        const tagStr = dtRound === 0 ? 'لحظة الغروب'
+          : (Math.abs(dtRound - bestMin) <= 1 ? `أفضل وقت للرصد (+${dtRound} د)`
+          : (dtRound >= Math.round(ev.lag) ? `غروب القمر (+${dtRound} د)` : `بعد الغروب بـ ${dtRound} د`));
+        txt('sky-sim-t', `${timeStr} · ${tagStr}`);
+        txt('sky-sim-phase', `${pal.phase} (الشمس ${pt.sAlt.toFixed(1)}°)`);
+        const chBox = $('sky-sim-chips');
+        if (chBox) {
+          chBox.querySelectorAll('[data-simmin]').forEach(b => {
+            const bm = Number(b.dataset.simmin);
+            b.classList.toggle('active', Math.abs(bm - dtRound) <= 0);
+          });
+        }
       }
     }
-
+    function renderSkyChart(ev, tz, simKey) {
+      skySimEv = ev;
+      skySimTz = Number.isFinite(tz) ? tz : S.tz;
+      const ctrl = $('sky-sim-ctrl'), rng = $('sky-sim-rng'), chBox = $('sky-sim-chips');
+      const isSimpSky = (S.uiMode || 'simple') === 'simple';
+      const canSim = Boolean(ev && ev.age > 0 && ev.alt > 0 && ev.lag >= 2);
+      const showCtrl = canSim && !(isSimpSky && ev.z === 'D');
+      if (ctrl) ctrl.classList.toggle('hidden', !showCtrl);
+      const mEl = $('sky-sim-mode');
+      if (mEl && showCtrl) {
+        mEl.textContent = ev.z === 'A'
+          ? 'محاكي الرؤية بالعين المجردة — حرّك الشريط لمتابعة تلاشي الشفق ووضوح الهلال'
+          : (ev.z === 'B'
+              ? 'محاكي الرؤية بالعين المجردة (صفاء تام) — يوضح تغيّر الشفق حتى غروب القمر'
+              : (ev.z === 'C'
+                  ? 'غير مرئي بالعين المجردة — محاكي موضع القمر للرصد بالمنظار أو التلسكوب'
+                  : 'مسار هندسي لموضع القمر فقط — لا يُرى بالعين المجردة ولا بالتلسكوب'));
+      }
+      if (!canSim) {
+        skySimMin = 0;
+        renderSkyFrame(ev, 0, skySimTz);
+        return;
+      }
+      const maxMin = Math.max(2, Math.round(ev.lag));
+      const bestMin = Math.max(1, Math.min(maxMin, Math.round((4 / 9) * ev.lag)));
+      if (simKey && simKey !== skySimKey) {
+        skySimKey = simKey;
+        skySimMin = bestMin; // Open directly at Best Time by default
+      } else {
+        skySimMin = Math.max(0, Math.min(maxMin, skySimMin));
+      }
+      if (rng) {
+        rng.min = '0';
+        rng.max = String(maxMin);
+        rng.value = String(skySimMin);
+      }
+      if (chBox) {
+        const stops = [{ m: 0, lbl: 'الغروب' }];
+        if (maxMin >= 14 && Math.abs(10 - bestMin) >= 3) stops.push({ m: 10, lbl: '+10 د' });
+        if (maxMin >= 24 && Math.abs(20 - bestMin) >= 3) stops.push({ m: 20, lbl: '+20 د' });
+        stops.push({ m: bestMin, lbl: 'أفضل وقت ★', best: true });
+        stops.push({ m: maxMin, lbl: 'غروب القمر' });
+        stops.sort((a, b) => a.m - b.m);
+        chBox.innerHTML = stops.map(st =>
+          `<button type="button" class="chip${st.m === skySimMin ? ' active' : ''}" data-simmin="${st.m}"${st.best ? ' style="border-color:var(--gold);"' : ''}>${st.lbl}</button>`
+        ).join('');
+        chBox.querySelectorAll('[data-simmin]').forEach(b => b.addEventListener('click', () => {
+          skySimMin = Number(b.dataset.simmin) || 0;
+          if (rng) rng.value = String(skySimMin);
+          renderSkyFrame(skySimEv, skySimMin, skySimTz);
+        }));
+      }
+      renderSkyFrame(ev, skySimMin, skySimTz);
+    }
     function viewIstMonth() {
       const base = getHijri(selD), k = ymToK(base.y, base.m) + istOff, ym = kToYM(k);
       return { y: ym.y, m: ym.m, mn: H_MON[ym.m], k, key: `${S.jur}|${ym.y}-${String(ym.m).padStart(2,'0')}` };
@@ -4645,8 +4823,9 @@ const SHARED_HORIZONS = [
             ? `موقع التقييم: ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span>`
             : `موقع التقييم: ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span> · ${fc.observer.shared ? (fc.observer.ovM ? `تداخل ليل ${fmtDur(fc.observer.ovM)} ✓` : 'ليل مشترك ✓') : 'خارج الليل المشترك ✕'}`)
         : `موقع التقييم: ${S.cn} — الأفق المحلي${S.elev > 0 ? ' · ارتفاع ' + S.elev + ' م' : ''}`);
-      renderSkyChart(fc.ev);
-      const cHr = fxH((fc.cJD - Math.floor(fc.cJD - 0.5) - 0.5) * 24 + tzOff(fc.eveG, S.z, S.tz));
+      const evTz0 = tzOff(fc.eveG, S.z, S.tz);
+      renderSkyChart(fc.ev, evTz0, `${vh.key}|${S.la.toFixed(2)},${S.ln.toFixed(2)}|${fc.observer ? fc.observer.n : 'loc'}`);
+      const cHr = fxH((fc.cJD - Math.floor(fc.cJD - 0.5) - 0.5) * 24 + evTz0);
       txt('im-conj', fmtM(Math.round(cHr * 60)));
       txt('im-age', fc.ev.age > 0 ? `${Math.floor(fc.ev.age)} س` : 'قبل الاقتران');
       txt('im-lag', fc.ev.lag > 0 ? `${Math.round(fc.ev.lag)} د` : 'غاب قبله');
@@ -4655,14 +4834,21 @@ const SHARED_HORIZONS = [
       txt('im-best', Number.isFinite(fc.ev.bestJD) ? fmtJDTime(fc.ev.bestJD, evTz) : 'غير متاح');
       txt('im-arcv', Number.isFinite(fc.ev.bestJD) ? `${fc.ev.arcvB.toFixed(1)}°` : '--');
       txt('im-width', (Number.isFinite(fc.ev.bestJD) && fc.ev.wB > 0) ? `${fc.ev.wB.toFixed(2)}'` : '--');
-      const yalLabels = { A:'سهولة (A)', B:'صفاء تام (B)', C:'قد يحتاج منظاراً (C)', D:'منظار فقط (D)', E:'غير مرئي بالتلسكوب (E)', F:'دون حدّ دانجون (F)' };
+      const yalLabels = { A:'سهولة (A)', B:'صفاء تام (B)', C:'قد يحتاج منظاراً (C)', D:'منظار فقط (D)', E:'غير مرئي بالتلسكوب (E)', F:'غير مرئي وفق المعيار (F)' };
       txt('im-yallop', (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) ? `q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} · ${yalLabels[fc.ev.yz] || fc.ev.yz}` : 'غير متاح (F)');
       istCompEv = fc.localEv || fc.ev;
       const icBtn = $('btn-ist-comp');
       if (icBtn) {
-        const canAim = Boolean(istCompEv && istCompEv.age > 0 && istCompEv.alt > 0);
+        const canAim = Boolean(istCompEv && istCompEv.age > 0 && istCompEv.alt > 0 && istCompEv.z !== 'D');
         icBtn.classList.toggle('hidden', !canAim);
         if (!canAim && istCompOn) stopIstCompass();
+        if (canAim && !istCompOn) {
+          const isOptBtn = istCompEv.z === 'C';
+          icBtn.textContent = isOptBtn
+            ? tr('توجيه المنظار/التلسكوب نحو الهلال', 'Aim Binoculars/Telescope at Crescent')
+            : tr('توجيه حي نحو الهلال بالبوصلة', 'Live Crescent Finder');
+          icBtn.className = isOptBtn ? 'btn b-gold b-sm b-full' : 'btn b-pri b-sm b-full';
+        }
       }
       const odehMap = {
         A: '<i class="sdot ok"></i>النطاق A (عودة): الرؤية بالعين المجردة ممكنة بوضوح بإذن الله.',
@@ -4693,7 +4879,7 @@ const SHARED_HORIZONS = [
         odehLines.push(`<div style="color:var(--muted);">سبب الاعتماد: اشتراك في الليل${fc.observer.scopeLbl ? ' ضمن ' + fc.observer.scopeLbl : ''} مع <strong>${fc.observer.n}</strong> لمدة ${fmtDur(fc.observer.ovM)}${fc.observer.localOk ? '' : ' (الرؤية المحلية غير متوقعة)'}.</div>`);
       }
       if (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) {
-        const yShort = { A:'سهل بالعين المجردة', B:'صفاء تام', C:'قد يحتاج منظاراً', D:'منظار فقط', E:'صعب بالتلسكوب', F:'دون حدّ دانجون' };
+        const yShort = { A:'سهل بالعين المجردة', B:'صفاء تام', C:'قد يحتاج منظاراً', D:'منظار فقط', E:'صعب بالتلسكوب', F:'غير مرئي وفق المعيار' };
         odehLines.push(`<div class="adv-only" style="color:var(--muted);">معيار يالوب (Yallop 1997): <strong dir="ltr">q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} (${fc.ev.yz})</strong> — ${yShort[fc.ev.yz] || ''}.</div>`);
       }
       const ob = $('ist-odeh-box');
@@ -6281,7 +6467,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.24.5', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.25.1', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6623,7 +6809,13 @@ const SHARED_HORIZONS = [
       istCompOn = false; istAbs = false; istSmooth = null; istGotData = false;
       if ($('ist-comp-box')) { $('ist-comp-box').classList.add('hidden'); $('ist-comp-box').classList.remove('hit'); }
       const b = $('btn-ist-comp');
-      if (b) { b.textContent = tr('توجيه حي نحو الهلال بالبوصلة', 'Live Crescent Finder'); b.className = 'btn b-pri b-sm b-full'; }
+      if (b) {
+        const isOptBtn = Boolean(istCompEv && istCompEv.z === 'C');
+        b.textContent = isOptBtn
+          ? tr('توجيه المنظار/التلسكوب نحو الهلال', 'Aim Binoculars/Telescope at Crescent')
+          : tr('توجيه حي نحو الهلال بالبوصلة', 'Live Crescent Finder');
+        b.className = isOptBtn ? 'btn b-gold b-sm b-full' : 'btn b-pri b-sm b-full';
+      }
     }
     function onIstOrient(e) {
       if (!istCompOn || !istCompEv) return;
@@ -6644,7 +6836,7 @@ const SHARED_HORIZONS = [
       const alphaF = isWebkit ? 0.45 : 0.25;
       if (istSmooth === null) istSmooth = target;
       else istSmooth = fxA(istSmooth + ((((target - istSmooth) % 360) + 540) % 360 - 180) * alphaF);
-      const mAz = istCompEv.mAz || 270, mAlt = istCompEv.alt || 0;
+      const mAz = (skySimAim && Number.isFinite(skySimAim.mAz)) ? skySimAim.mAz : (istCompEv.mAz || 270), mAlt = (skySimAim && Number.isFinite(skySimAim.alt)) ? skySimAim.alt : (istCompEv.alt || 0);
       const diff = (((mAz - istSmooth) % 360) + 540) % 360 - 180;
       const aDiff = Math.abs(diff), hit = isAbs && aDiff <= 4;
       const box = $('ist-comp-box'), dot = $('ist-comp-dot');
@@ -6659,6 +6851,10 @@ const SHARED_HORIZONS = [
       }
       txt('ist-comp-meta', `اتجاه هاتفك: ${Math.round(istSmooth)}° · سمت الهلال: ${Math.round(mAz)}° · يمين/يسار الشمس: ${istCompEv.dAz >= 0 ? '+' : ''}${(istCompEv.dAz || 0).toFixed(1)}°`);
     }
+    on('sky-sim-rng', 'input', e => {
+      skySimMin = Number(e.target.value) || 0;
+      if (skySimEv) renderSkyFrame(skySimEv, skySimMin, skySimTz);
+    });
     on('btn-ist-comp', 'click', async () => {
       if (istCompOn) { stopIstCompass(); toast('تم إيقاف التوجيه الحي للهلال'); return; }
       if (!istCompEv || istCompEv.age <= 0 || istCompEv.alt <= 0) { toast('القمر تحت الأفق عند الغروب في هذا الشهر'); return; }
@@ -7010,7 +7206,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.24.5';
+      const sw = `const CACHE = 'alahillah-v3.25.1';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7091,7 +7287,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
         jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
-        version: 'v3.24.5'
+        version: 'v3.25.1'
       };
       if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
