@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.26.1" />
+  <link rel="manifest" href="./manifest.json?v=3.27.5" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -635,10 +635,10 @@
               <button id="btn-copy-log" type="button" class="btn b-soft b-sm b-full">نسخ السجل التفصيلي للشهر</button>
               <details id="ist-perf-acc" class="abox" style="padding:10px 11px;margin-top:2px;">
                 <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--gold-dark);">
-                  <span>ملخص الأداء التاريخي للمحرك (اختبار رجعي)</span>
+                  <span id="ist-perf-ttl">ملخص الأداء التاريخي للمحرك (اختبار رجعي)</span>
                   <span style="color:var(--faint);">▾</span>
                 </summary>
-                <div class="stack-sm" style="margin-top:8px;">
+                <div id="ist-perf-body" class="stack-sm" style="margin-top:8px;">
                   <div class="ast-group">
                     <div class="ast-row ok">
                       <div class="ast-top"><span class="ast-tag">مكتب السيد السيستاني (١٤٣٧–١٤٤٨ هـ)</span><span class="pill p-ok" style="font-size:0.65rem;">30 / 30</span></div>
@@ -650,7 +650,7 @@
                     </div>
                     <div class="ast-row gold">
                       <div class="ast-top"><span class="ast-tag">النطاق الحدّي في سواحل الخليج</span><span class="pill p-gold" style="font-size:0.65rem;">3.5 ≤ V &lt; 5.65</span></div>
-                      <div class="ast-t" style="font-size:0.76rem;">أظهرت البيانات التاريخية والأرصاد الخليجية (٢٦ رصداً بالعين المجردة) أن حالات الاختلاف تقع في النطاق الحدّي B؛ لذا يوسم التطبيق هذه الشهور بشارة «غرة حدّية».</div>
+                      <div class="ast-t" style="font-size:0.76rem;">أظهرت البيانات التاريخية والأرصاد الخليجية (٢٦ رصداً بالعين المجردة) أن حالات الاختلاف تقع في النطاق الحدّي B؛ لذا يوسم التطبيق هذه الشهور بشارة «رؤية حدّية مساء ٢٩».</div>
                     </div>
                   </div>
                   <div class="sub" style="font-size:0.67rem;text-align:center;">تقييم رجعي على عيّنة تاريخية (٥٢ إعلاناً للأشهر الرئيسية)؛ ولا يضمن التطابق التام مستقبلاً لتأثر الرؤية بالجو والثبوت الشرعي.</div>
@@ -1374,7 +1374,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.26.1</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.27.5</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -2535,14 +2535,14 @@ const SHARED_HORIZONS = [
       const illPct = Math.round(ill * 100);
       const dLon = fxA(mp.lon - mp.s.lam);
       const waxing = dLon < 180;
-      const name = (dLon < 12 || dLon > 348) ? 'محاق'
-        : dLon < 78 ? 'هلال متزايد'
-        : dLon < 102 ? 'تربيع أول'
-        : dLon < 168 ? 'أحدب متزايد'
-        : dLon < 192 ? 'بدر'
-        : dLon < 258 ? 'أحدب متناقص'
-        : dLon < 282 ? 'تربيع أخير'
-        : 'هلال متناقص';
+      const name = (dLon < 12 || dLon > 348) ? tr('محاق', 'New Moon')
+        : dLon < 78 ? tr('هلال متزايد', 'Waxing Crescent')
+        : dLon < 102 ? tr('تربيع أول', 'First Quarter')
+        : dLon < 168 ? tr('أحدب متزايد', 'Waxing Gibbous')
+        : dLon < 192 ? tr('بدر', 'Full Moon')
+        : dLon < 258 ? tr('أحدب متناقص', 'Waning Gibbous')
+        : dLon < 282 ? tr('تربيع أخير', 'Last Quarter')
+        : tr('هلال متناقص', 'Waning Crescent');
       const rightLit = S.la >= 0 ? waxing : !waxing;
       let lit = '';
       if (ill >= 0.985) {
@@ -2851,7 +2851,7 @@ const SHARED_HORIZONS = [
       '11-11': [['مولد الإمام علي بن موسى الرضا (ع) سنة ١٤٨ هـ', 'ok', 'مولد مبارك', 'joy']],
       '11-13': [['وفاة آية الله العظمى السيد حسين البروجردي (قدس) ١٣٨٠ هـ · وفاة آية الله الشيخ حسين بن علي القديحي (قدس) ١٣٨٧ هـ', 'gold', 'علماء', 'scholar']],
       '11-14': [['وفاة العلامة الشيخ الميرزا محسن الفضلي سنة ١٤٠٩ هـ والد العلامة د/ عبدالهادي', 'gold', 'علماء', 'scholar']],
-      '11-15': [['ليلة النصف من ذي القعدة — يُستحب فيها الغسل + الصيام والإكثار من الدعاء (مفاتيح الجنان ص ٣٢٦)', 'ok', 'أعمال', 'act']],
+      '11-15': [['ليلة النصف من ذي القعدة — يُستحب فيها الغسل + الصيام والإكثار من الدعاء', 'ok', 'أعمال', 'act']],
       '11-16': [['صلح الحديبية في سنة ٦ هـ', 'gold', 'تاريخ', 'act']],
       '11-22': [['وفاة العلامة الشيخ أحمد بن زين الدين الأحسائي المشهور بالأوحد سنة ١٢٤١ هـ', 'gold', 'علماء', 'scholar']],
       '11-23': [['استشهاد الإمام علي بن موسى الرضا (ع) (على رواية)', 'gold', 'مناسبة', 'mourn']],
@@ -3046,16 +3046,16 @@ const SHARED_HORIZONS = [
       const dLon = fxA(mEff.lon - mEff.s.lam);
       const c2 = dc(2 * dLon), s2 = ds(2 * dLon);
       if (c2 >= 0.45) {
-        return { key: 'hamal', short: 'حَمَل', label: 'حَمَل (تيار قوي · مدّ عالٍ)', cls: 'p-gold' };
+        return { key: 'hamal', short: tr('حَمَل', 'Spring'), label: tr('حَمَل (تيار قوي · مدّ عالٍ)', 'Spring Tide (Strong current · High range)'), cls: 'p-gold' };
       }
       if (c2 <= -0.45) {
-        return { key: 'fasad', short: 'فَساد', label: 'فَساد (تيار هادئ · مدّ ضعيف)', cls: 'p-ok' };
+        return { key: 'fasad', short: tr('فَساد', 'Neap'), label: tr('فَساد (تيار هادئ · مدّ ضعيف)', 'Neap Tide (Calm current · Low range)'), cls: 'p-ok' };
       }
       const toHamal = s2 < 0;
       return {
         key: 'trans',
-        short: toHamal ? 'انتقالي ← حَمَل' : 'انتقالي ← فَساد',
-        label: toHamal ? 'انتقالي (يتجه نحو الحَمَل)' : 'انتقالي (يتجه نحو الفَساد)',
+        short: toHamal ? tr('انتقالي ← حَمَل', 'Trans. → Spring') : tr('انتقالي ← فَساد', 'Trans. → Neap'),
+        label: toHamal ? tr('انتقالي (يتجه نحو الحَمَل)', 'Transitional (building to Spring)') : tr('انتقالي (يتجه نحو الفَساد)', 'Transitional (easing to Neap)'),
         cls: 'p-pri'
       };
     }
@@ -3214,7 +3214,7 @@ const SHARED_HORIZONS = [
     function calcDayAstroFiqh(dObj, h) {
       const tz = tzOff(dObj, S.z, S.tz);
       const scM = S.scMode || 'trop';
-      const ck = `${toISO(dObj)}|${h.y}-${h.m}-${h.d}-${h.len}|${S.la.toFixed(1)},${S.ln.toFixed(1)},${S.elev||0}|${tz}|${scM}`;
+      const ck = `${toISO(dObj)}|${h.y}-${h.m}-${h.d}-${h.len}|${S.la.toFixed(1)},${S.ln.toFixed(1)},${S.elev||0}|${tz}|${scM}|${S.lang||'ar'}`;
       if (astCache.has(ck)) return astCache.get(ck);
 
       const jd0 = jdOf(dObj.getFullYear(), dObj.getMonth() + 1, dObj.getDate());
@@ -3360,7 +3360,7 @@ const SHARED_HORIZONS = [
       }
       const anw = calcAnwaa(dObj);
       if (anw.dayNum === 1) {
-        cosmic.push({ t: `دخول نجم ${anw.star} (${anw.common} — ${anw.season})`, sub: `${anw.desc} (${anw.len} يوماً)`, cls: 'gold', tag: 'طالع' });
+        cosmic.push({ t: isEn() ? `${anwStar(anw.star)} begins (${anwCommon(anw.common)} — ${anwSeason(anw.season)})` : `دخول نجم ${anw.star} (${anw.common} — ${anw.season})`, sub: isEn() ? `${anwDesc(anw.star, anw.desc)} (${anw.len} days)` : `${anw.desc} (${anw.len} يوماً)`, cls: 'gold', tag: 'طالع' });
       }
 
       // Visible planets summary
@@ -3427,23 +3427,33 @@ const SHARED_HORIZONS = [
       }
 
       // Smart astronomical summary badge & subtitle
-      let badge = 'أحوال عادية', badgeCls = 'p-pri';
-      if (eclipseToday) { badge = 'كسوف / خسوف'; badgeCls = 'p-err'; }
-      else if (kaabaZenithToday) { badge = 'تعامد الكعبة'; badgeCls = 'p-ok'; }
-      else if (scPrimary) { badge = 'القمر في العقرب'; badgeCls = 'p-err'; }
-      else if (scOther) { badge = scM === 'trop' ? 'عقرب نجمي (احتياط)' : 'عقرب فلكي (احتياط)'; badgeCls = 'p-gold'; }
-      else if (h.d >= h.len - 1) { badge = 'أيام المحاق'; badgeCls = 'p-err'; }
-      else if (cosmic.length) { badge = cosmic[0].tag === 'اقتران' ? 'اقتران كوكبي' : cosmic[0].tag; badgeCls = 'p-gold'; }
-      else if (hasNarrated) { badge = 'يوم مروي'; badgeCls = 'p-gold'; }
-      else if (h.d >= 13 && h.d <= 15) { badge = 'الأيام البيض'; badgeCls = 'p-ok'; }
-      else if (dow === 5) { badge = 'يوم الجمعة'; badgeCls = 'p-ok'; }
+      const enA = isEn();
+      const tagEnMap = { 'كسوف':'Solar Eclipse', 'خسوف':'Lunar Eclipse', 'طور':'Lunar Phase', 'فصل':'Season', 'تراثي':'Solar Event', 'تعامد الكعبة':'Kaaba Zenith', 'مدار':'Lunar Orbit', 'اقتران':'Conjunction', 'تقابل':'Opposition', 'استطالة':'Elongation', 'شهب':'Meteor Shower', 'طالع':'Star Season', 'فلكي':'Penumbral' };
+      let badge = enA ? 'Normal' : 'أحوال عادية', badgeCls = 'p-pri';
+      if (eclipseToday) { badge = enA ? 'Eclipse' : 'كسوف / خسوف'; badgeCls = 'p-err'; }
+      else if (kaabaZenithToday) { badge = enA ? 'Kaaba Zenith' : 'تعامد الكعبة'; badgeCls = 'p-ok'; }
+      else if (scPrimary) { badge = enA ? 'Moon in Scorpio' : 'القمر في العقرب'; badgeCls = 'p-err'; }
+      else if (scOther) { badge = scM === 'trop' ? (enA ? 'Sidereal Scorpio' : 'عقرب نجمي (احتياط)') : (enA ? 'Tropical Scorpio' : 'عقرب فلكي (احتياط)'); badgeCls = 'p-gold'; }
+      else if (h.d >= h.len - 1) { badge = enA ? 'Mahaq Days' : 'أيام المحاق'; badgeCls = 'p-err'; }
+      else if (cosmic.length) { badge = enA ? (tagEnMap[cosmic[0].tag] || 'Astro Event') : (cosmic[0].tag === 'اقتران' ? 'اقتران كوكبي' : cosmic[0].tag); badgeCls = 'p-gold'; }
+      else if (hasNarrated) { badge = enA ? 'Narrated Day' : 'يوم مروي'; badgeCls = 'p-gold'; }
+      else if (h.d >= 13 && h.d <= 15) { badge = enA ? 'White Days' : 'الأيام البيض'; badgeCls = 'p-ok'; }
+      else if (dow === 5) { badge = enA ? 'Friday' : 'يوم الجمعة'; badgeCls = 'p-ok'; }
 
-      const tropName = ZODIAC[Math.floor(mMid.lon / 30)];
-      const sidName  = ZODIAC[Math.floor(sLonM / 30)];
+      const tIdxA = Math.floor(mMid.lon / 30), sIdxA = Math.floor(sLonM / 30);
+      const tropName = enA ? zodiacName(tIdxA) : ZODIAC[tIdxA];
+      const sidName  = enA ? zodiacName(sIdxA) : ZODIAC[sIdxA];
       const subBits = [];
-      if ((eclipseToday || kaabaZenithToday) && cosmic.length) subBits.push(cosmic[0].t.split(' · ')[0]);
-      else subBits.push(`القمر: ${tropName}`);
-      subBits.push(`${anw.common} (${anw.star})`);
+      if (enA) {
+        if (eclipseToday) subBits.push('Eclipse Event');
+        else if (kaabaZenithToday) subBits.push('Sun Zenith over Kaaba');
+        else subBits.push(`Moon: ${tropName} (${Math.round(mMid.lon)}°)`);
+        subBits.push(`Sidereal: ${sidName}`);
+      } else {
+        if ((eclipseToday || kaabaZenithToday) && cosmic.length) subBits.push(cosmic[0].t.split(' · ')[0]);
+        else subBits.push(`القمر: ${tropName}`);
+        subBits.push(`${anw.common} (${anw.star})`);
+      }
 
       const tropSpanTxt = (tropSpan && Number.isFinite(tropSpan.enterJD) && Number.isFinite(tropSpan.exitJD))
         ? `${fmtJDLocal(tropSpan.enterJD, tz)} ← ${fmtJDLocal(tropSpan.exitJD, tz)}` : '';
@@ -3623,6 +3633,39 @@ const SHARED_HORIZONS = [
       if (inSc || otherSc || isNar7 || isLastWed || isMahaq || dow === 3 || dow === 6) return { lv: 'sad', lbl: 'صدقة', reason: otherSc ? otherScTxt : 'جائز مع الصدقة، والأفضل يوم الخميس أو الجمعة' };
       return { lv: 'good', lbl: 'جيد', reason: 'يوم جيد لتقليم الأظافر' };
     }
+    const _evalDayForCatAr = evalDayForCat;
+    function evalDayForCatEn(dayObj, hm, len, cat) {
+      const r = _evalDayForCatAr(dayObj, hm, len, cat);
+      if (!isEn()) return r;
+      const lblMap = {
+        'القمر في العقرب':'Moon in Scorpio', 'محاق':'Mahaq', 'يوم حزن':'Commemoration',
+        'عقرب نجمي / صدقة':'Sidereal Scorpio / Charity', 'عقرب فلكي / صدقة':'Tropical Scorpio / Charity',
+        'مروي / صدقة':'Narrated / Charity', 'يوم مبارك':'Blessed Day', 'يوم عادي':'Normal Day',
+        'يُجتنب':'Avoid', 'صدقة':'Charity', 'مميز':'Best', 'جيد':'Good',
+        'حَمَل':'Spring', 'فَساد':'Neap'
+      };
+      const enLbl = lblMap[r.lbl] || r.lbl;
+      const af = dayObj.af, d = dayObj.d, dow = dayObj.dow, scM = S.scMode || 'trop';
+      const inSc = scM === 'trop' ? af.inTropSc : (scM === 'sid' ? af.inSidSc : (af.inTropSc || af.inSidSc));
+      const otherSc = scM === 'trop' ? (!af.inTropSc && af.inSidSc) : (scM === 'sid' ? (!af.inSidSc && af.inTropSc) : false);
+      const reasons = [];
+      if (cat === 'sea') {
+        return { ...r, lbl: enLbl, reason: af.tide.label };
+      }
+      if (inSc) reasons.push(scM === 'trop' ? 'Moon in Tropical Scorpio (210°–240°)' : (scM === 'sid' ? 'Moon in Sidereal Scorpio (210°–240°)' : 'Moon in Scorpio'));
+      else if (otherSc) reasons.push(scM === 'trop' ? 'Outside Tropical Scorpio, inside Sidereal Scorpio (give charity for precaution)' : 'Outside Sidereal Scorpio, inside Tropical Scorpio (give charity for precaution)');
+      if (d >= len - 1) reasons.push('Mahaq days (last 2 days of lunar month)');
+      if (NAR_DAYS_SET.has(d)) reasons.push('One of the 7 narrated days of the month');
+      if (dow === 3 && (d + 7 > len)) reasons.push('Last Wednesday of the Hijri month');
+      if (!reasons.length) {
+        if (r.lv === 'best') reasons.push('Auspicious day free from Scorpio & Mahaq');
+        else if (r.lv === 'good') reasons.push('Suitable day free from Scorpio & Mahaq');
+        else if (r.lv === 'sad') reasons.push('Permissible with charity (Sadaqah)');
+        else if (r.lv === 'none' && cat === 'general') reasons.push('Normal day with no well-known cautions');
+        else reasons.push('Traditional caution applies — charity is recommended');
+      }
+      return { ...r, lbl: enLbl, reason: reasons.join(' · ') };
+    }
 
     function calcMonthAstroFiqh(hy, hm) {
       const k = ymToK(hy, hm), sJD = mStartJD(k, S.jur, S.la, S.ln), nJD = mStartJD(k + 1, S.jur, S.la, S.ln);
@@ -3679,11 +3722,12 @@ const SHARED_HORIZONS = [
       const catsList = isSimpCal ? AST_CATS.filter(([id]) => SIMPLE_AST_CATS.includes(id)) : AST_CATS;
       if (isSimpCal && !SIMPLE_AST_CATS.includes(astCat)) astCat = 'general';
       const cat = astCat || 'general';
+      const catEn = { general:'General', nikah:'Marriage', zifaf:'Wedding', haml:'Conception', sakan:'Moving', hair:'Haircut', hijama:'Cupping', nails:'Nails', sea:'Tides' };
       const catHtml = `<div class="cat-strip">${catsList.map(([id, lbl]) =>
-        `<button type="button" class="chip ${cat === id ? 'active' : ''}" data-acat="${id}" data-actx="${ctxKey}">${lbl}</button>`
+        `<button type="button" class="chip ${cat === id ? 'active' : ''}" data-acat="${id}" data-actx="${ctxKey}">${isEn() ? (catEn[id] || lbl) : lbl}</button>`
       ).join('')}</div>`;
 
-      const evals = ma.days.map(dayObj => ({ dayObj, ev: evalDayForCat(dayObj, ma.m, ma.len, cat) }));
+      const evals = ma.days.map(dayObj => ({ dayObj, ev: evalDayForCatEn(dayObj, ma.m, ma.len, cat) }));
 
       const hasShort30 = (ma.len === 29 && ma.day30Occs && ma.day30Occs.length > 0);
       let activeD = astSelDay;
@@ -3707,10 +3751,10 @@ const SHARED_HORIZONS = [
       }
 
       const legendHtml = cat === 'sea'
-        ? `<div class="cal-leg"><span><i class="lg-sq lg-warn"></i>حَمَل (قوي)</span><span><i class="lg-sq lg-best"></i>فَساد (هادئ)</span><span><i class="lg-sq lg-sad"></i>انتقالي</span></div>`
+        ? `<div class="cal-leg"><span><i class="lg-sq lg-warn"></i>${tr('حَمَل (قوي)', 'Spring (Strong)')}</span><span><i class="lg-sq lg-best"></i>${tr('فَساد (هادئ)', 'Neap (Calm)')}</span><span><i class="lg-sq lg-sad"></i>${tr('انتقالي', 'Transitional')}</span></div>`
         : (cat === 'general'
-          ? `<div class="cal-leg"><span><i class="lg-sq lg-best"></i>مبارك</span><span><i class="lg-sq lg-warn"></i>عقرب / محاق</span><span><i class="lg-sq lg-sad"></i>مروي</span><span><i class="lg-dot"></i>حدث فلكي</span></div>`
-          : `<div class="cal-leg"><span><i class="lg-sq lg-best"></i>مميز</span><span><i class="lg-sq lg-good"></i>جيد</span><span><i class="lg-sq lg-sad"></i>صدقة</span></div>`);
+          ? `<div class="cal-leg"><span><i class="lg-sq lg-best"></i>${tr('مبارك', 'Blessed')}</span><span><i class="lg-sq lg-warn"></i>${tr('عقرب / محاق', 'Scorpio / Mahaq')}</span><span><i class="lg-sq lg-sad"></i>${tr('مروي', 'Narrated')}</span><span><i class="lg-dot"></i>${tr('حدث فلكي', 'Astro Event')}</span></div>`
+          : `<div class="cal-leg"><span><i class="lg-sq lg-best"></i>${tr('مميز', 'Best')}</span><span><i class="lg-sq lg-good"></i>${tr('جيد', 'Good')}</span><span><i class="lg-sq lg-sad"></i>${tr('صدقة', 'Charity')}</span></div>`);
 
       let dirHtml = '';
       if (cat === 'sakan') {
@@ -3744,19 +3788,20 @@ const SHARED_HORIZONS = [
           const { dayObj, ev } = selItem;
           const bCls = ev.lv === 'best' ? 'p-ok' : (ev.lv === 'good' ? 'p-pri' : (ev.lv === 'sad' ? 'p-gold' : 'p-err'));
           const scLines = [];
-          if (dayObj.af.inTropSc && dayObj.af.tropSpanTxt) scLines.push(`العقرب الفلكي: ${dayObj.af.tropSpanTxt}`);
-          if (dayObj.af.inSidSc  && dayObj.af.sidSpanTxt)  scLines.push(`البرج النجمي: ${dayObj.af.sidSpanTxt}`);
+          const fmtSp = s => isEn() ? s.replace(' ← ', ' → ') : s;
+          if (dayObj.af.inTropSc && dayObj.af.tropSpanTxt) scLines.push(`${tr('العقرب الفلكي:', 'Tropical Scorpio:')} ${fmtSp(dayObj.af.tropSpanTxt)}`);
+          if (dayObj.af.inSidSc  && dayObj.af.sidSpanTxt)  scLines.push(`${tr('البرج النجمي:', 'Sidereal Scorpio:')} ${fmtSp(dayObj.af.sidSpanTxt)}`);
           const scSpanHtml = scLines.length ? `<div style="color:var(--err);font-weight:700;">⏱ ${scLines.join(' · ')}</div>` : '';
           const cosLine = dayObj.af.cosmic.length
             ? `<div style="color:var(--gold-dark);font-weight:700;">✦ ${dayObj.af.cosmic.map(c => c.t).join(' · ')}</div>`
             : '';
           detHtml = `<div class="day-focus">
-            <div class="row"><strong style="font-size:0.82rem;">${dayObj.d} ${ma.mn} · ${fmtGS(dayObj.dObj)}</strong><span class="pill ${bCls}">${ev.lbl}</span></div>
+            <div class="row"><strong style="font-size:0.82rem;">${dayObj.d} ${hMon(ma.m)} · ${fmtGS(dayObj.dObj)}</strong><span class="pill ${bCls}">${ev.lbl}</span></div>
             <div class="ast-d" style="color:var(--text);font-size:0.77rem;">${ev.reason}</div>
             <div class="day-focus-meta">
-              <div class="simple-only">القمر: ${dayObj.af.tropName} · الطالع: ${dayObj.af.anw.common} (${dayObj.af.anw.star})</div>
-              <div class="adv-only">القمر: ${dayObj.af.tropName} (فلكياً) · ${dayObj.af.sidName} (نجمياً) · ${dayObj.af.anw.common} (${dayObj.af.anw.star})</div>
-              <div class="adv-only">نزعة التيار القمري (فلكياً): <strong>${dayObj.af.tide.label}</strong></div>
+              <div class="simple-only">${tr('القمر:', 'Moon:')} ${dayObj.af.tropName} · ${tr('الطالع:', 'Star:')} ${anwCommon(dayObj.af.anw.common)} (${anwStar(dayObj.af.anw.star)})</div>
+              <div class="adv-only">${tr('القمر:', 'Moon:')} ${dayObj.af.tropName} (${tr('فلكياً', 'Tropical')}) · ${dayObj.af.sidName} (${tr('نجمياً', 'Sidereal')}) · ${anwCommon(dayObj.af.anw.common)} (${anwStar(dayObj.af.anw.star)})</div>
+              <div class="adv-only">${tr('نزعة التيار القمري (فلكياً):', 'Lunar Tide Trend:')} <strong>${dayObj.af.tide.label}</strong></div>
               ${scSpanHtml}
               ${cosLine}
             </div>
@@ -3765,17 +3810,17 @@ const SHARED_HORIZONS = [
       }
 
       const scM = S.scMode || 'trop';
-      const scBarHtml = cat === 'sea' ? '' : `<div class="sc-bar adv-only"><span>معيار العقرب:</span><div class="sc-pills">
-        <button type="button" class="${scM==='trop'?'active':''}" data-scm="trop">فلكي</button>
-        <button type="button" class="${scM==='sid'?'active':''}" data-scm="sid">نجمي</button>
-        <button type="button" class="${scM==='both'?'active':''}" data-scm="both">كلاهما</button>
+      const scBarHtml = cat === 'sea' ? '' : `<div class="sc-bar adv-only"><span>${tr('معيار العقرب:', 'Scorpio Mode:')}</span><div class="sc-pills">
+        <button type="button" class="${scM==='trop'?'active':''}" data-scm="trop">${tr('فلكي', 'Tropical')}</button>
+        <button type="button" class="${scM==='sid'?'active':''}" data-scm="sid">${tr('نجمي', 'Sidereal')}</button>
+        <button type="button" class="${scM==='both'?'active':''}" data-scm="both">${tr('كلاهما', 'Both')}</button>
       </div></div>`;
       const footTxt = cat === 'sea'
-        ? 'اضغط على أي يوم لمعرفة التفاصيل · تقدير فلكي عام لطور القمر وعمر المدّ في الخليج (~١٫٢ يوم) — لا يُعتمد عليه للإبحار أو الصيد، ولا يُغني عن نشرات الرياح والأرصاد المحلية.'
-        : 'اضغط على أي يوم لمعرفة التفاصيل · الكراهة لا تعني الحرمة، والصدقة والتوكل يدفعان النحوسة بإذن الله.';
+        ? tr('اضغط على أي يوم لمعرفة التفاصيل · تقدير فلكي عام لطور القمر وعمر المدّ في الخليج (~١٫٢ يوم) — لا يُعتمد عليه للإبحار أو الصيد، ولا يُغني عن نشرات الرياح والأرصاد المحلية.', 'Tap any day for details · General astronomical tide trend (~1.2d Gulf lag) — not for navigation or fishing; always check local marine forecasts.')
+        : tr('اضغط على أي يوم لمعرفة التفاصيل · الكراهة لا تعني الحرمة، والصدقة والتوكل يدفعان النحوسة بإذن الله.', 'Tap any day for details · Traditional caution does not imply prohibition; charity (Sadaqah) and reliance on God repel adversity.');
       return `${catHtml}
         <div class="cal-card">
-          <div class="cal-wk"><span>سبت</span><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span></div>
+          ${isEn() ? '<div class="cal-wk"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>' : '<div class="cal-wk"><span>سبت</span><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span></div>'}
           <div class="cal-grid">${cells}</div>
           ${legendHtml}
           ${scBarHtml}
@@ -3786,22 +3831,22 @@ const SHARED_HORIZONS = [
     }
 
     function renderMonthEventsHtml(ma, ctxKey) {
-      const fmtSpan = sp => `${fmtJDLocal(sp.enterJD, ma.tz)} ← ${fmtJDLocal(sp.exitJD, ma.tz)}`;
+      const fmtSpan = sp => `${fmtJDLocal(sp.enterJD, ma.tz)} ${isEn() ? '→' : '←'} ${fmtJDLocal(sp.exitJD, ma.tz)}`;
       const scRows = [];
       ma.tropSpans.forEach(sp => scRows.push(
-        `<div class="ast-row warn"><div class="ast-top"><span class="ast-tag">فلكياً · البرج الاعتدالي 210°–240°</span></div><div class="ast-t">${fmtSpan(sp)}</div></div>`
+        `<div class="ast-row warn"><div class="ast-top"><span class="ast-tag">${tr('فلكياً · البرج الاعتدالي 210°–240°', 'Tropical · 210°–240°')}</span></div><div class="ast-t">${fmtSpan(sp)}</div></div>`
       ));
       ma.sidSpans.forEach(sp => scRows.push(
-        `<div class="ast-row warn"><div class="ast-top"><span class="ast-tag">نجمياً · البرج النجمي 210°–240°</span></div><div class="ast-t">${fmtSpan(sp)}</div></div>`
+        `<div class="ast-row warn"><div class="ast-top"><span class="ast-tag">${tr('نجمياً · البرج النجمي 210°–240°', 'Sidereal · 210°–240°')}</span></div><div class="ast-t">${fmtSpan(sp)}</div></div>`
       ));
       const scBox = scRows.length
-        ? `<div class="ast-sec"><span>القمر في العقرب خلال ${ma.mn}</span></div><div class="ast-group">${scRows.join('')}</div>`
+        ? `<div class="ast-sec"><span>${isEn() ? `Moon in Scorpio during ${hMon(ma.m)}` : `القمر في العقرب خلال ${ma.mn}`}</span></div><div class="ast-group">${scRows.join('')}</div>`
         : '';
 
       const isCos = astEvTab === 'cos';
       const subSwitch = `<div class="seg" style="margin-top:2px;">
-        <button type="button" class="${!isCos ? 'active' : ''}" data-aev="occ" data-actx="${ctxKey}">المناسبات (${ma.occs.length + (ma.day30Occs ? ma.day30Occs.length : 0)})</button>
-        <button type="button" class="${isCos ? 'active' : ''}" data-aev="cos" data-actx="${ctxKey}">الاقترانات والفلك (${ma.cosmic.length})</button>
+        <button type="button" class="${!isCos ? 'active' : ''}" data-aev="occ" data-actx="${ctxKey}">${tr('المناسبات', 'Occasions')} (${ma.occs.length + (ma.day30Occs ? ma.day30Occs.length : 0)})</button>
+        <button type="button" class="${isCos ? 'active' : ''}" data-aev="cos" data-actx="${ctxKey}">${tr('الاقترانات والفلك', 'Conjunctions & Astro')} (${ma.cosmic.length})</button>
       </div>`;
 
       let listHtml = '';
@@ -3868,7 +3913,7 @@ const SHARED_HORIZONS = [
       if (isDay) return;
 
       const ma = calcMonthAstroFiqh(ym.y, ym.m);
-      txt('ast-m-ttl', `${ma.mn} ${ma.y} هـ (${ma.len} يوماً)`);
+      txt('ast-m-ttl', isEn() ? `${hMon(ma.m)} ${ma.y} AH (${ma.len} days)` : `${ma.mn} ${ma.y} هـ (${ma.len} يوماً)`);
       txt('ast-m-sub', `${fmtGS(ma.startG)} ← ${fmtGS(ma.endG)}`);
       keepCatScroll('astro-mon-box', () => {
         htm('astro-mon-box', isEv ? renderMonthEventsHtml(ma, 'today') : renderMonthCalendarHtml(ma, 'today'));
@@ -3883,161 +3928,161 @@ const SHARED_HORIZONS = [
         day: 'الأحد',
         dhikr: 'يا ذا الجلال والإكرام (١٠٠ مرة)',
         ziyara: 'زيارة أمير المؤمنين علي (ع) والصديقة فاطمة الزهراء (ع)',
-        dua: 'دعاء يوم الأحد (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'يوم التوسعة والبناء والغرس، ومساءً (ليلة الإثنين): الاستعداد لصيام يوم الإثنين وصلاة ليلة الإثنين (الوسائل / بحار الأنوار / مفاتيح الجنان).'
+        dua: 'دعاء يوم الأحد',
+        extra: 'يوم التوسعة والبناء والغرس، ومساءً (ليلة الإثنين): الاستعداد لصيام يوم الإثنين وصلاة ليلة الإثنين.'
       },
       {
         day: 'الإثنين',
         dhikr: 'يا قاضي الحاجات (١٠٠ مرة)',
         ziyara: 'زيارة الإمامين الحسن والحسين (ع)',
-        dua: 'دعاء يوم الإثنين (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'صيام يوم الإثنين، الصدقة، وطلب الحوائج (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).'
+        dua: 'دعاء يوم الإثنين',
+        extra: 'صيام يوم الإثنين، الصدقة، وطلب الحوائج.'
       },
       {
         day: 'الثلاثاء',
         dhikr: 'يا أرحم الراحمين (١٠٠ مرة)',
         ziyara: 'زيارة الأئمة السجاد والباقر والصادق (ع)',
-        dua: 'دعاء يوم الثلاثاء (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'مساءً (ليلة الأربعاء): قراءة «دعاء التوسل» (بحار الأنوار / مفاتيح الجنان).'
+        dua: 'دعاء يوم الثلاثاء',
+        extra: 'مساءً (ليلة الأربعاء): قراءة «دعاء التوسل».'
       },
       {
         day: 'الأربعاء',
         dhikr: 'يا حيّ يا قيّوم (١٠٠ مرة)',
         ziyara: 'زيارة الأئمة الكاظم والرضا والجواد والهادي (ع)',
-        dua: 'دعاء يوم الأربعاء (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'الاستغفار، الصدقة، قضاء حوائج المؤمنين، وتلاوة القرآن (الكافي / الوسائل / بحار الأنوار).'
+        dua: 'دعاء يوم الأربعاء',
+        extra: 'الاستغفار، الصدقة، قضاء حوائج المؤمنين، وتلاوة القرآن.'
       },
       {
         day: 'الخميس',
         dhikr: 'لا إله إلا الله الملك الحق المبين (١٠٠ مرة)',
         ziyara: 'زيارة الإمام الحسن العسكري (ع)',
-        dua: 'دعاء يوم الخميس · والاستغفار آخر النهار (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'صيام يوم الخميس (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى). ومساءً (ليلة الجمعة): «دعاء كميل» (مصباح المتهجد / بحار الأنوار)، «زيارة وارث» للإمام الحسين (ع)، قراءة سور يس والواقعة والكهف والإسراء والدخان، الإكثار من الصلاة على محمد وآل محمد، والاستغفار في الأسحار (الكافي / التهذيب / الوسائل / مفاتيح الجنان).'
+        dua: 'دعاء يوم الخميس · والاستغفار آخر النهار',
+        extra: 'صيام يوم الخميس. ومساءً (ليلة الجمعة): «دعاء كميل»، «زيارة وارث» للإمام الحسين (ع)، قراءة سور يس والواقعة والكهف والإسراء والدخان، الإكثار من الصلاة على محمد وآل محمد، والاستغفار في الأسحار.'
       },
       {
         day: 'الجمعة',
         dhikr: 'اللهم صلّ على محمد وآل محمد (١٠٠ مرة وأكثر)',
         ziyara: 'زيارة الإمام المهدي (عج) · وزيارة آل يس',
-        dua: 'دعاء يوم الجمعة · «دعاء الندبة» صباحاً · «دعاء السمات» و«دعاء العشرات» آخر النهار (التهذيب / مصباح المتهجد / بحار الأنوار / مفاتيح الجنان)',
-        extra: 'غسل الجمعة، «صلاة جعفر الطيار (ع)»، قراءة سورة الجمعة والمنافقون أو الكهف والصافات، الصدقة، تقليم الأظافر، وصلة الرحم (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).'
+        dua: 'دعاء يوم الجمعة · «دعاء الندبة» صباحاً · «دعاء السمات» و«دعاء العشرات» آخر النهار',
+        extra: 'غسل الجمعة، «صلاة جعفر الطيار (ع)»، قراءة سورة الجمعة والمنافقون أو الكهف والصافات، الصدقة، تقليم الأظافر، وصلة الرحم.'
       },
       {
         day: 'السبت',
         dhikr: 'يا ربّ العالمين (١٠٠ مرة)',
         ziyara: 'زيارة الرسول الأعظم محمد (ص)',
-        dua: 'دعاء يوم السبت (بحار الأنوار / مفاتيح الجنان)',
-        extra: 'تلاوة القرآن وحمد الله على نعمة الولاية والإسلام (بحار الأنوار / مفاتيح الجنان).'
+        dua: 'دعاء يوم السبت',
+        extra: 'تلاوة القرآن وحمد الله على نعمة الولاية والإسلام.'
       }
     ];
 
     const SPECIAL_DEEDS = {
       '1-1': [
-        { t: 'أعمال أول السنة الهجرية', sub: 'الصيام، صلاة أول الشهر، الدعاء المأثور لأول السنة، والصدقة (التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'أول السنة' }
+        { t: 'أعمال أول السنة الهجرية', sub: 'الصيام، صلاة أول الشهر، الدعاء المأثور لأول السنة، والصدقة.', cls: 'gold', tag: 'أول السنة' }
       ],
       '1-9': [
-        { t: 'أعمال تاسوعاء وليلة عاشوراء', sub: 'إحياء ليلة عاشوراء بالصلاة والدعاء والاستغفار وزيارة الإمام الحسين (ع) (إقبال الأعمال / كامل الزيارات / بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'تاسوعاء' }
+        { t: 'أعمال تاسوعاء وليلة عاشوراء', sub: 'إحياء ليلة عاشوراء بالصلاة والدعاء والاستغفار وزيارة الإمام الحسين (ع).', cls: 'warn', tag: 'تاسوعاء' }
       ],
       '1-10': [
-        { t: 'أعمال يوم عاشوراء', sub: 'الإمساك عن الطعام والشراب حتى العصر حزناً دون نية الصوم، «زيارة عاشوراء»، وترك التوسعة في المعاش مواساةً لأهل البيت (ع) (الكافي / التهذيب / الوسائل / كامل الزيارات / مفاتيح الجنان / العروة الوثقى).', cls: 'warn', tag: 'عاشوراء' }
+        { t: 'أعمال يوم عاشوراء', sub: 'الإمساك عن الطعام والشراب حتى العصر حزناً دون نية الصوم، «زيارة عاشوراء»، وترك التوسعة في المعاش مواساةً لأهل البيت (ع).', cls: 'warn', tag: 'عاشوراء' }
       ],
       '2-20': [
-        { t: 'أعمال يوم الأربعين', sub: 'قراءة «زيارة الأربعين» للإمام الحسين (ع) (التهذيب / مصباح المتهجد / الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'الأربعين' }
+        { t: 'أعمال يوم الأربعين', sub: 'قراءة «زيارة الأربعين» للإمام الحسين (ع).', cls: 'warn', tag: 'الأربعين' }
       ],
       '2-28': [
-        { t: 'أعمال يوم وفاة النبي الأعظم (ص)', sub: 'زيارة الرسول الأعظم (ص) عن بُعد، وزيارة الإمام الحسن المجتبى (ع)، وإقامة العزاء (الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'مناسبة' }
+        { t: 'أعمال يوم وفاة النبي الأعظم (ص)', sub: 'زيارة الرسول الأعظم (ص) عن بُعد، وزيارة الإمام الحسن المجتبى (ع)، وإقامة العزاء.', cls: 'warn', tag: 'مناسبة' }
       ],
       '3-1': [
-        { t: 'أعمال أول ربيع الأول', sub: 'الصيام شكراً لله على سلامة النبي (ص) ليلة المبيت، وزيارة النبي (ص) وأمير المؤمنين (ع) (إقبال الأعمال / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'أول الشهر' }
+        { t: 'أعمال أول ربيع الأول', sub: 'الصيام شكراً لله على سلامة النبي (ص) ليلة المبيت، وزيارة النبي (ص) وأمير المؤمنين (ع).', cls: 'ok', tag: 'أول الشهر' }
       ],
       '3-9': [
-        { t: 'أعمال التاسع من ربيع الأول', sub: 'إظهار الفرح والسرور، التوسعة على العيال، الصدقة، وحمد الله على نعمة الولاية (بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'يوم مبارك' }
+        { t: 'أعمال التاسع من ربيع الأول', sub: 'إظهار الفرح والسرور، التوسعة على العيال، الصدقة، وحمد الله على نعمة الولاية.', cls: 'ok', tag: 'يوم مبارك' }
       ],
       '3-17': [
-        { t: 'أعمال المولد النبوي الشريف ومولد الإمام الصادق (ع)', sub: 'الغسل، الصيام المؤكّد، زيارة النبي (ص) عن بُعد وزيارة أمير المؤمنين (ع)، صلاة يوم المولد، الصدقة، وإدخال السرور على المؤمنين (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'مولد مبارك' }
+        { t: 'أعمال المولد النبوي الشريف ومولد الإمام الصادق (ع)', sub: 'الغسل، الصيام المؤكّد، زيارة النبي (ص) عن بُعد وزيارة أمير المؤمنين (ع)، صلاة يوم المولد، الصدقة، وإدخال السرور على المؤمنين.', cls: 'ok', tag: 'مولد مبارك' }
       ],
       '5-13': [
-        { t: 'أعمال ذكرى شهادة الصديقة الزهراء (ع)', sub: 'زيارة السيدة فاطمة الزهراء (ع)، صلاة الاستغاثة بالبتول (ع)، وإقامة العزاء (بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'الفاطمية' }
+        { t: 'أعمال ذكرى شهادة الصديقة الزهراء (ع)', sub: 'زيارة السيدة فاطمة الزهراء (ع)، صلاة الاستغاثة بالبتول (ع)، وإقامة العزاء.', cls: 'warn', tag: 'الفاطمية' }
       ],
       '6-3': [
-        { t: 'أعمال يوم شهادة الصديقة الزهراء (ع)', sub: 'زيارة السيدة فاطمة الزهراء (ع)، صلاة الاستغاثة بها، الاستغفار، وإهداء ثواب القرآن لروحها الطاهرة (بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'الفاطمية' }
+        { t: 'أعمال يوم شهادة الصديقة الزهراء (ع)', sub: 'زيارة السيدة فاطمة الزهراء (ع)، صلاة الاستغاثة بها، الاستغفار، وإهداء ثواب القرآن لروحها الطاهرة.', cls: 'warn', tag: 'الفاطمية' }
       ],
       '6-20': [
-        { t: 'أعمال مولد الصديقة فاطمة الزهراء (ع)', sub: 'الصيام، الصدقة، زيارة الصديقة الزهراء (ع)، والبرّ بالوالدين وإدخال السرور على الأهل (بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'مولد مبارك' }
+        { t: 'أعمال مولد الصديقة فاطمة الزهراء (ع)', sub: 'الصيام، الصدقة، زيارة الصديقة الزهراء (ع)، والبرّ بالوالدين وإدخال السرور على الأهل.', cls: 'ok', tag: 'مولد مبارك' }
       ],
       '7-1': [
-        { t: 'أعمال أول شهر رجب ومولد الإمام الباقر (ع)', sub: 'الغسل، الصيام، زيارة الإمام الحسين (ع)، «صلاة سلمان»، والدعاء المأثور لأول رجب (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'أول رجب' }
+        { t: 'أعمال أول شهر رجب ومولد الإمام الباقر (ع)', sub: 'الغسل، الصيام، زيارة الإمام الحسين (ع)، «صلاة سلمان»، والدعاء المأثور لأول رجب.', cls: 'ok', tag: 'أول رجب' }
       ],
       '7-13': [
-        { t: 'أعمال مولد أمير المؤمنين علي (ع) وأول الأيام البيض', sub: 'الغسل، صيام أول الأيام البيض، صلاة ليلة ١٣، زيارة أمير المؤمنين (ع) والإمام الحسين (ع)، والصدقة (الكافي / الفقيه / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'الأيام البيض' }
+        { t: 'أعمال مولد أمير المؤمنين علي (ع) وأول الأيام البيض', sub: 'الغسل، صيام أول الأيام البيض، صلاة ليلة ١٣، زيارة أمير المؤمنين (ع) والإمام الحسين (ع)، والصدقة.', cls: 'ok', tag: 'الأيام البيض' }
       ],
       '7-14': [
-        { t: 'ثاني الأيام البيض من رجب', sub: 'الصيام، وصلاة ليلة ١٤ من الليالي البيض (الكافي / الفقيه / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'الأيام البيض' }
+        { t: 'ثاني الأيام البيض من رجب', sub: 'الصيام، وصلاة ليلة ١٤ من الليالي البيض.', cls: 'ok', tag: 'الأيام البيض' }
       ],
       '7-15': [
-        { t: 'أعمال النصف من رجب', sub: 'الغسل، الصيام، صلاة ليلة النصف، زيارة الإمام الحسين (ع)، وقراءة «دعاء أم داوود» بعد الظهرين (التهذيب / الوسائل / مصباح المتهجد / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'النصف من رجب' }
+        { t: 'أعمال النصف من رجب', sub: 'الغسل، الصيام، صلاة ليلة النصف، زيارة الإمام الحسين (ع)، وقراءة «دعاء أم داوود» بعد الظهرين.', cls: 'gold', tag: 'النصف من رجب' }
       ],
       '7-27': [
-        { t: 'أعمال يوم المبعث النبوي الشريف', sub: 'الغسل، الصيام المؤكّد، الإكثار من الصلاة على محمد وآل محمد، زيارة النبي (ص) وأمير المؤمنين (ع)، وصلاة يوم المبعث (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'المبعث' }
+        { t: 'أعمال يوم المبعث النبوي الشريف', sub: 'الغسل، الصيام المؤكّد، الإكثار من الصلاة على محمد وآل محمد، زيارة النبي (ص) وأمير المؤمنين (ع)، وصلاة يوم المبعث.', cls: 'ok', tag: 'المبعث' }
       ],
       '8-3': [
-        { t: 'أعمال مولد الإمام الحسين (ع)', sub: 'الصيام، زيارة الإمام الحسين (ع)، والدعاء المأثور ليوم ٣ شعبان (مصباح المتهجد / بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'مولد مبارك' }
+        { t: 'أعمال مولد الإمام الحسين (ع)', sub: 'الصيام، زيارة الإمام الحسين (ع)، والدعاء المأثور ليوم ٣ شعبان.', cls: 'ok', tag: 'مولد مبارك' }
       ],
       '8-15': [
-        { t: 'أعمال النصف من شعبان ومولد الإمام المهدي (عج)', sub: 'إحياء الليلة، الغسل، «دعاء كميل»، زيارة الإمام الحسين (ع)، زيارة الإمام المهدي (عج)، الدعاء بتعجيل الفرج، وصيام اليوم (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'النصف من شعبان' }
+        { t: 'أعمال النصف من شعبان ومولد الإمام المهدي (عج)', sub: 'إحياء الليلة، الغسل، «دعاء كميل»، زيارة الإمام الحسين (ع)، زيارة الإمام المهدي (عج)، الدعاء بتعجيل الفرج، وصيام اليوم.', cls: 'ok', tag: 'النصف من شعبان' }
       ],
       '9-1': [
-        { t: 'أعمال أول يوم من شهر رمضان', sub: 'الغسل، قراءة سورة الفتح، صلاة أول الشهر، والدعاء المأثور لأول يوم من رمضان (الكافي / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'أول رمضان' }
+        { t: 'أعمال أول يوم من شهر رمضان', sub: 'الغسل، قراءة سورة الفتح، صلاة أول الشهر، والدعاء المأثور لأول يوم من رمضان.', cls: 'ok', tag: 'أول رمضان' }
       ],
       '9-13': [
-        { t: 'أول الليالي البيض من شهر رمضان', sub: 'الغسل، صلاة ليلة ١٣، وقراءة «دعاء المجير» (الوسائل / البلد الأمين / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'الليالي البيض' }
+        { t: 'أول الليالي البيض من شهر رمضان', sub: 'الغسل، صلاة ليلة ١٣، وقراءة «دعاء المجير».', cls: 'ok', tag: 'الليالي البيض' }
       ],
       '9-14': [
-        { t: 'ثاني الليالي البيض من شهر رمضان', sub: 'صلاة ليلة ١٤، وقراءة «دعاء المجير» (البلد الأمين / بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'الليالي البيض' }
+        { t: 'ثاني الليالي البيض من شهر رمضان', sub: 'صلاة ليلة ١٤، وقراءة «دعاء المجير».', cls: 'ok', tag: 'الليالي البيض' }
       ],
       '9-15': [
-        { t: 'أعمال النصف من رمضان ومولد الإمام الحسن (ع)', sub: 'الغسل، صلاة ليلة النصف، «دعاء المجير»، زيارة الإمام الحسين (ع)، والصدقة (التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'النصف من رمضان' }
+        { t: 'أعمال النصف من رمضان ومولد الإمام الحسن (ع)', sub: 'الغسل، صلاة ليلة النصف، «دعاء المجير»، زيارة الإمام الحسين (ع)، والصدقة.', cls: 'ok', tag: 'النصف من رمضان' }
       ],
       '9-19': [
-        { t: 'أعمال ليلة القدر الأولى (١٩ رمضان)', sub: 'الغسل عند الغروب، صلاة ليلة القدر، نشر المصحف ورفعه، «دعاء الجوشن الكبير»، زيارة الإمام الحسين (ع)، «دعاء أبي حمزة الثمالي» في السحر، والاستغفار (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'ليلة القدر' }
+        { t: 'أعمال ليلة القدر الأولى (١٩ رمضان)', sub: 'الغسل عند الغروب، صلاة ليلة القدر، نشر المصحف ورفعه، «دعاء الجوشن الكبير»، زيارة الإمام الحسين (ع)، «دعاء أبي حمزة الثمالي» في السحر، والاستغفار.', cls: 'ok', tag: 'ليلة القدر' }
       ],
       '9-21': [
-        { t: 'أعمال ليلة القدر الثانية وشهادة أمير المؤمنين (ع)', sub: 'الغسل، صلاة ليلة القدر، «دعاء الجوشن الكبير»، رفع المصحف، زيارة أمير المؤمنين (ع) والإمام الحسين (ع)، «دعاء أبي حمزة الثمالي»، وأدعية العشر الأواخر (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'warn', tag: 'ليلة القدر' }
+        { t: 'أعمال ليلة القدر الثانية وشهادة أمير المؤمنين (ع)', sub: 'الغسل، صلاة ليلة القدر، «دعاء الجوشن الكبير»، رفع المصحف، زيارة أمير المؤمنين (ع) والإمام الحسين (ع)، «دعاء أبي حمزة الثمالي»، وأدعية العشر الأواخر.', cls: 'warn', tag: 'ليلة القدر' }
       ],
       '9-23': [
-        { t: 'أعمال ليلة القدر الكبرى (٢٣ رمضان)', sub: 'الغسل، صلاة ليلة القدر، قراءة سور العنكبوت والروم والدخان والقدر، «دعاء الجوشن الكبير»، رفع المصحف، زيارة الإمام الحسين (ع)، «دعاء أبي حمزة الثمالي»، ودعاء الفرج (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'ليلة القدر' }
+        { t: 'أعمال ليلة القدر الكبرى (٢٣ رمضان)', sub: 'الغسل، صلاة ليلة القدر، قراءة سور العنكبوت والروم والدخان والقدر، «دعاء الجوشن الكبير»، رفع المصحف، زيارة الإمام الحسين (ع)، «دعاء أبي حمزة الثمالي»، ودعاء الفرج.', cls: 'ok', tag: 'ليلة القدر' }
       ],
       '9-27': [
-        { t: 'ليلة السابع والعشرين من رمضان', sub: 'الغسل، الإحياء، تلاوة القرآن، والدعاء (التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'ليلة ٢٧' }
+        { t: 'ليلة السابع والعشرين من رمضان', sub: 'الغسل، الإحياء، تلاوة القرآن، والدعاء.', cls: 'gold', tag: 'ليلة ٢٧' }
       ],
       '10-1': [
-        { t: 'أعمال يوم عيد الفطر المبارك', sub: 'إخراج زكاة الفطرة قبل صلاة العيد، الغسل، التكبيرات عقب الفرائض، الإفطار قبل الصلاة، صلاة العيد، «دعاء الندبة»، وزيارة الإمام الحسين (ع) (الكافي / الفقيه / التهذيب / الوسائل / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'عيد الفطر' }
+        { t: 'أعمال يوم عيد الفطر المبارك', sub: 'إخراج زكاة الفطرة قبل صلاة العيد، الغسل، التكبيرات عقب الفرائض، الإفطار قبل الصلاة، صلاة العيد، «دعاء الندبة»، وزيارة الإمام الحسين (ع).', cls: 'ok', tag: 'عيد الفطر' }
       ],
       '11-11': [
-        { t: 'أعمال مولد الإمام الرضا (ع)', sub: 'زيارة الإمام الرضا (ع) عن بُعد، والصلاة الخاصة به، والإكثار من الصلاة على محمد وآل محمد (الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'مولد مبارك' }
+        { t: 'أعمال مولد الإمام الرضا (ع)', sub: 'زيارة الإمام الرضا (ع) عن بُعد، والصلاة الخاصة به، والإكثار من الصلاة على محمد وآل محمد.', cls: 'ok', tag: 'مولد مبارك' }
       ],
       '11-15': [
-        { t: 'أعمال النصف من ذي القعدة', sub: 'الغسل، الصيام، والإكثار من الدعاء والاستغفار والصدقة (إقبال الأعمال / بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'النصف من ذي القعدة' }
+        { t: 'أعمال النصف من ذي القعدة', sub: 'الغسل، الصيام، والإكثار من الدعاء والاستغفار والصدقة.', cls: 'ok', tag: 'النصف من ذي القعدة' }
       ],
       '11-25': [
-        { t: 'أعمال يوم دحو الأرض', sub: 'الغسل، الصيام المؤكّد، صلاة يوم دحو الأرض، الدعاء المأثور، وزيارة الإمام الرضا (ع) (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'دحو الأرض' }
+        { t: 'أعمال يوم دحو الأرض', sub: 'الغسل، الصيام المؤكّد، صلاة يوم دحو الأرض، الدعاء المأثور، وزيارة الإمام الرضا (ع).', cls: 'ok', tag: 'دحو الأرض' }
       ],
       '12-9': [
-        { t: 'أعمال يوم عرفة المبارك', sub: 'الغسل، الصيام لمن لا يُضعفه عن الدعاء، زيارة الإمام الحسين (ع)، «دعاء الإمام الحسين (ع) يوم عرفة»، و«دعاء الإمام السجاد (ع)» (الكافي / التهذيب / الوسائل / الصحيفة السجادية / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'يوم عرفة' }
+        { t: 'أعمال يوم عرفة المبارك', sub: 'الغسل، الصيام لمن لا يُضعفه عن الدعاء، زيارة الإمام الحسين (ع)، «دعاء الإمام الحسين (ع) يوم عرفة»، و«دعاء الإمام السجاد (ع)».', cls: 'ok', tag: 'يوم عرفة' }
       ],
       '12-10': [
-        { t: 'أعمال يوم عيد الأضحى المبارك', sub: 'الغسل، صلاة العيد، التكبيرات المأثورة عقب الفرائض، الأضحية لمن استطاع، «دعاء الندبة»، وزيارة الإمام الحسين (ع) (الكافي / الفقيه / التهذيب / الوسائل / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'عيد الأضحى' }
+        { t: 'أعمال يوم عيد الأضحى المبارك', sub: 'الغسل، صلاة العيد، التكبيرات المأثورة عقب الفرائض، الأضحية لمن استطاع، «دعاء الندبة»، وزيارة الإمام الحسين (ع).', cls: 'ok', tag: 'عيد الأضحى' }
       ],
       '12-11': [
-        { t: 'أيام التشريق — التكبيرات', sub: 'التكبيرات المأثورة عقب الصلوات الخمس في أيام التشريق (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).', cls: 'gold', tag: 'أيام التشريق' }
+        { t: 'أيام التشريق — التكبيرات', sub: 'التكبيرات المأثورة عقب الصلوات الخمس في أيام التشريق.', cls: 'gold', tag: 'أيام التشريق' }
       ],
       '12-12': [
-        { t: 'أيام التشريق — التكبيرات', sub: 'استمرار التكبيرات المأثورة عقب الصلوات الخمس (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).', cls: 'gold', tag: 'أيام التشريق' }
+        { t: 'أيام التشريق — التكبيرات', sub: 'استمرار التكبيرات المأثورة عقب الصلوات الخمس.', cls: 'gold', tag: 'أيام التشريق' }
       ],
       '12-18': [
-        { t: 'أعمال يوم عيد الغدير الأغر', sub: 'الغسل، الصيام المؤكّد، «زيارة أمين الله» لأمير المؤمنين (ع)، صلاة يوم الغدير، «دعاء الندبة»، التهنئة والمؤاخاة، وإطعام المؤمنين (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'عيد الغدير' }
+        { t: 'أعمال يوم عيد الغدير الأغر', sub: 'الغسل، الصيام المؤكّد، «زيارة أمين الله» لأمير المؤمنين (ع)، صلاة يوم الغدير، «دعاء الندبة»، التهنئة والمؤاخاة، وإطعام المؤمنين.', cls: 'ok', tag: 'عيد الغدير' }
       ],
       '12-24': [
-        { t: 'أعمال يوم المباهلة المبارك', sub: 'الغسل، الصيام، صلاة يوم المباهلة، «دعاء المباهلة»، الصدقة، وزيارة أمير المؤمنين (ع) (إقبال الأعمال / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'المباهلة' }
+        { t: 'أعمال يوم المباهلة المبارك', sub: 'الغسل، الصيام، صلاة يوم المباهلة، «دعاء المباهلة»، الصدقة، وزيارة أمير المؤمنين (ع).', cls: 'ok', tag: 'المباهلة' }
       ]
     };
 
@@ -4065,68 +4110,68 @@ const SHARED_HORIZONS = [
         const joy = dayOccs.find(o => o[1] === 'ok' && o[3] === 'joy');
         const mourn = dayOccs.find(o => o[1] === 'warn' && o[3] === 'mourn');
         if (mourn) {
-          special.push({ t: 'آداب ومواساة مناسبة اليوم', sub: 'قراءة الزيارة المأثورة لصاحب المناسبة، وإقامة العزاء والمواساة، وإهداء ثواب تلاوة القرآن (بحار الأنوار / مفاتيح الجنان).', cls: 'warn', tag: 'مواساة' });
+          special.push({ t: 'آداب ومواساة مناسبة اليوم', sub: 'قراءة الزيارة المأثورة لصاحب المناسبة، وإقامة العزاء والمواساة، وإهداء ثواب تلاوة القرآن.', cls: 'warn', tag: 'مواساة' });
         } else if (joy) {
-          special.push({ t: 'مستحبات مناسبة اليوم', sub: 'قراءة الزيارة المأثورة لصاحب المناسبة، الإكثار من الصلاة على محمد وآل محمد، الصدقة، وإدخال السرور على الأهل (بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'مستحب' });
+          special.push({ t: 'مستحبات مناسبة اليوم', sub: 'قراءة الزيارة المأثورة لصاحب المناسبة، الإكثار من الصلاة على محمد وآل محمد، الصدقة، وإدخال السرور على الأهل.', cls: 'ok', tag: 'مستحب' });
         }
       }
 
       // 2. Dynamic weekday-in-month & end-of-month occasions
       if (h.m === 7 && dow === 4 && h.d <= 7) {
-        special.push({ t: 'أعمال ليلة الرغائب (مساء اليوم)', sub: 'صيام هذا الخميس، وصلاة ليلة الرغائب بين المغرب والعشاء (إقبال الأعمال / بحار الأنوار / مفاتيح الجنان).', cls: 'ok', tag: 'ليلة الرغائب' });
+        special.push({ t: 'أعمال ليلة الرغائب (مساء اليوم)', sub: 'صيام هذا الخميس، وصلاة ليلة الرغائب بين المغرب والعشاء.', cls: 'ok', tag: 'ليلة الرغائب' });
       }
       if (h.m === 7 && h.d === h.len) {
-        special.push({ t: 'أعمال آخر يوم من شهر رجب', sub: 'الغسل، الصيام، وزيارة الإمام الحسين (ع) (الوسائل / إقبال الأعمال / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'آخر رجب' });
+        special.push({ t: 'أعمال آخر يوم من شهر رجب', sub: 'الغسل، الصيام، وزيارة الإمام الحسين (ع).', cls: 'gold', tag: 'آخر رجب' });
       }
       if (h.m === 8 && h.d >= h.len - 2) {
-        special.push({ t: 'أعمال الأيام الأخيرة من شعبان', sub: 'الصيام، الاستغفار، والدعاء المأثور لأواخر شعبان (الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'أواخر شعبان' });
+        special.push({ t: 'أعمال الأيام الأخيرة من شعبان', sub: 'الصيام، الاستغفار، والدعاء المأثور لأواخر شعبان.', cls: 'gold', tag: 'أواخر شعبان' });
       }
       if (h.m === 9 && h.d === h.len) {
-        special.push({ t: 'وداع شهر رمضان وليلة عيد الفطر', sub: 'دعاء وداع شهر رمضان، الغسل عند الغروب، إحياء ليلة العيد، زيارة الإمام الحسين (ع)، والتكبيرات المأثورة (الكافي / التهذيب / الوسائل / الصحيفة السجادية / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'وداع رمضان' });
+        special.push({ t: 'وداع شهر رمضان وليلة عيد الفطر', sub: 'دعاء وداع شهر رمضان، الغسل عند الغروب، إحياء ليلة العيد، زيارة الإمام الحسين (ع)، والتكبيرات المأثورة.', cls: 'gold', tag: 'وداع رمضان' });
       }
       if (h.m === 11 && dow === 0 && h.d <= 7) {
-        special.push({ t: 'صلاة التوبة (أول أحد من ذي القعدة)', sub: 'الغسل والوضوء وصلاة التوبة المروية في أول أحد من ذي القعدة (إقبال الأعمال / بحار الأنوار / مفاتيح الجنان).', cls: 'gold', tag: 'ذو القعدة' });
+        special.push({ t: 'صلاة التوبة (أول أحد من ذي القعدة)', sub: 'الغسل والوضوء وصلاة التوبة المروية في أول أحد من ذي القعدة.', cls: 'gold', tag: 'ذو القعدة' });
       }
 
       // 3. First day of every Hijri month
       if (h.d === 1 && h.m !== 1) {
-        special.push({ t: `أعمال أول شهر ${h.mn} ورؤية الهلال`, sub: 'صلاة أول الشهر، الدعاء عند رؤية الهلال، والصدقة لأمان الشهر (الكافي / الصحيفة السجادية / الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'gold', tag: 'أول الشهر' });
+        special.push({ t: `أعمال أول شهر ${h.mn} ورؤية الهلال`, sub: 'صلاة أول الشهر، الدعاء عند رؤية الهلال، والصدقة لأمان الشهر.', cls: 'gold', tag: 'أول الشهر' });
       }
 
       // 4. White days (13, 14, 15)
       if (h.d >= 13 && h.d <= 15 && h.m !== 9 && !(h.m === 12 && h.d === 13)) {
-        special.push({ t: `صيام الأيام البيض (${h.d} ${h.mn})`, sub: 'صيام الأيام البيض، أو ثلاثة أيام من الشهر: أول خميس وآخر خميس وأول أربعاء في العشر الأوسط (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).', cls: 'ok', tag: 'الأيام البيض' });
+        special.push({ t: `صيام الأيام البيض (${h.d} ${h.mn})`, sub: 'صيام الأيام البيض، أو ثلاثة أيام من الشهر: أول خميس وآخر خميس وأول أربعاء في العشر الأوسط.', cls: 'ok', tag: 'الأيام البيض' });
       }
 
       // 5. Blessed months general deeds
       if (h.m === 1 && h.d <= 10) {
-        special.push({ t: 'أعمال العشر الأوائل من محرم', sub: 'إظهار الحزن، «زيارة عاشوراء»، الإكثار من الدعاء والصلاة على النبي وآله، وصيام الأيام التسعة الأولى (التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'info', tag: 'شهر محرم' });
+        special.push({ t: 'أعمال العشر الأوائل من محرم', sub: 'إظهار الحزن، «زيارة عاشوراء»، الإكثار من الدعاء والصلاة على النبي وآله، وصيام الأيام التسعة الأولى.', cls: 'info', tag: 'شهر محرم' });
       } else if (h.m === 7) {
-        special.push({ t: 'الأعمال اليومية المشتركة لشهر رجب', sub: 'الصيام، الاستغفار، دعاء «يا من أرجوه لكل خير» و«خاب الوافدون» عقب الفرائض، و«الزيارة الرجبية» (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'info', tag: 'شهر رجب' });
+        special.push({ t: 'الأعمال اليومية المشتركة لشهر رجب', sub: 'الصيام، الاستغفار، دعاء «يا من أرجوه لكل خير» و«خاب الوافدون» عقب الفرائض، و«الزيارة الرجبية».', cls: 'info', tag: 'شهر رجب' });
       } else if (h.m === 8) {
-        special.push({ t: 'الأعمال اليومية المشتركة لشهر شعبان', sub: 'الصيام، الاستغفار، الصدقة، «الصلوات الشعبانية» عند الزوال، و«المناجاة الشعبانية» (الكافي / التهذيب / مصباح المتهجد / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'info', tag: 'شهر شعبان' });
+        special.push({ t: 'الأعمال اليومية المشتركة لشهر شعبان', sub: 'الصيام، الاستغفار، الصدقة، «الصلوات الشعبانية» عند الزوال، و«المناجاة الشعبانية».', cls: 'info', tag: 'شهر شعبان' });
       } else if (h.m === 9) {
-        special.push({ t: 'الأعمال اليومية المشتركة لشهر رمضان المبارك', sub: 'تلاوة القرآن الكريم، «دعاء أبي حمزة الثمالي» و«دعاء البهاء» في الأسحار، «دعاء الافتتاح» ليلاً، وأدعية ما بعد الفرائض ودعاء كل يوم (الكافي / التهذيب / مصباح المتهجد / الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'info', tag: 'شهر رمضان' });
+        special.push({ t: 'الأعمال اليومية المشتركة لشهر رمضان المبارك', sub: 'تلاوة القرآن الكريم، «دعاء أبي حمزة الثمالي» و«دعاء البهاء» في الأسحار، «دعاء الافتتاح» ليلاً، وأدعية ما بعد الفرائض ودعاء كل يوم.', cls: 'info', tag: 'شهر رمضان' });
         if (h.d >= 21) {
-          special.push({ t: 'أعمال العشر الأواخر من رمضان', sub: 'أدعية العشر الأواخر كل ليلة، الاعتكاف، والإكثار من الدعاء والتهجّد (الكافي / الفقيه / التهذيب / الوسائل / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'العشر الأواخر' });
+          special.push({ t: 'أعمال العشر الأواخر من رمضان', sub: 'أدعية العشر الأواخر كل ليلة، الاعتكاف، والإكثار من الدعاء والتهجّد.', cls: 'gold', tag: 'العشر الأواخر' });
         }
       } else if (h.m === 10 && h.d >= 2) {
-        special.push({ t: 'مستحبات شهر شوال', sub: 'صيام ستة أيام من شوال بعد عيد الفطر (الكافي / الفقيه / التهذيب / الوسائل / العروة الوثقى).', cls: 'info', tag: 'شهر شوال' });
+        special.push({ t: 'مستحبات شهر شوال', sub: 'صيام ستة أيام من شوال بعد عيد الفطر.', cls: 'info', tag: 'شهر شوال' });
       } else if (h.m === 12 && h.d <= 9) {
-        special.push({ t: 'أعمال العشر الأوائل من ذي الحجة', sub: 'صيام الأيام التسعة، صلاة ليالي العشر بين المغرب والعشاء، «التهليلات العشر»، وأدعية العشر المروية (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'info', tag: 'عشر ذي الحجة' });
+        special.push({ t: 'أعمال العشر الأوائل من ذي الحجة', sub: 'صيام الأيام التسعة، صلاة ليالي العشر بين المغرب والعشاء، «التهليلات العشر»، وأدعية العشر المروية.', cls: 'info', tag: 'عشر ذي الحجة' });
       }
 
       const weekday = [
-        { t: `الذكر اليومي: ${wk.dhikr}`, sub: 'مفاتيح الجنان', cls: 'gold', tag: 'ذكر اليوم' },
+        { t: `الذكر اليومي: ${wk.dhikr}`, sub: '', cls: 'gold', tag: 'ذكر اليوم' },
         { t: wk.ziyara, sub: wk.dua, cls: 'info', tag: 'الزيارة والأدعية' }
       ];
       if (wk.extra) weekday.push({ t: `مستحبات يوم ${wk.day} وليلته`, sub: wk.extra, cls: 'ok', tag: 'مستحب' });
 
       const daily = [
-        { t: 'أدعية الصباح والمساء', sub: '«دعاء الصباح»، «دعاء العهد» صباحاً، «دعاء العشرات» صباحاً ومساءً (وآكده عصر الجمعة)، الصدقة أول النهار، وتلاوة ٥٠ آية من القرآن (الكافي / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان).', cls: 'info', tag: 'صباحاً ومساءً' },
-        { t: 'تعقيبات الفرائض الخمس', sub: '«تسبيحة السيدة الزهراء (ع)»، «سجدة الشكر»، آية الكرسي، والتعقيب المختص بكل صلاة (الكافي / الفقيه / التهذيب / الوسائل / مفاتيح الجنان / العروة الوثقى).', cls: 'ok', tag: 'عقب الفرائض' },
-        { t: 'النوافل اليومية وصلاة الليل', sub: 'نافلة الصبح والظهرين والمغرب والوتيرة، وصلاة الليل ويعقبها «دعاء الحزين» (الكافي / الفقيه / التهذيب / الوسائل / مفاتيح الجنان / العروة الوثقى).', cls: 'gold', tag: 'نوافل وسحر' },
-        { t: 'أعمال ما قبل النوم', sub: 'الوضوء، «تسبيحة السيدة الزهراء (ع)»، آية الكرسي والتوحيد والمعوذتان، سورة الملك أو التكاثر، ومحاسبة النفس (الكافي / الفقيه / التهذيب / الوسائل / بحار الأنوار / مفاتيح الجنان / العروة الوثقى).', cls: 'info', tag: 'قبل النوم' }
+        { t: 'أدعية الصباح والمساء', sub: '«دعاء الصباح»، «دعاء العهد» صباحاً، «دعاء العشرات» صباحاً ومساءً (وآكده عصر الجمعة)، الصدقة أول النهار، وتلاوة ٥٠ آية من القرآن.', cls: 'info', tag: 'صباحاً ومساءً' },
+        { t: 'تعقيبات الفرائض الخمس', sub: '«تسبيحة السيدة الزهراء (ع)»، «سجدة الشكر»، آية الكرسي، والتعقيب المختص بكل صلاة.', cls: 'ok', tag: 'عقب الفرائض' },
+        { t: 'النوافل اليومية وصلاة الليل', sub: 'نافلة الصبح والظهرين والمغرب والوتيرة، وصلاة الليل ويعقبها «دعاء الحزين».', cls: 'gold', tag: 'نوافل وسحر' },
+        { t: 'أعمال ما قبل النوم', sub: 'الوضوء، «تسبيحة السيدة الزهراء (ع)»، آية الكرسي والتوحيد والمعوذتان، سورة الملك أو التكاثر، ومحاسبة النفس.', cls: 'info', tag: 'قبل النوم' }
       ];
 
       const subTitle = special.length
@@ -4144,6 +4189,21 @@ const SHARED_HORIZONS = [
         badgeCls = special[0].cls === 'warn' ? 'p-err' : (special[0].cls === 'ok' ? 'p-ok' : 'p-gold');
         subLine = `${subTitle} · ${wk.dhikr.split(' (')[0]}`;
       }
+      if (isEn()) {
+        const wdEn = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dow];
+        const mEn = hMon(h.m);
+        if (occasions.length) {
+          const firstOcc = occasions[0];
+          badge = firstOcc.cls === 'ok' ? 'Blessed Day' : (firstOcc.cls === 'warn' ? 'Commemoration' : (firstOcc.tag === 'علماء' ? 'Scholars' : mEn));
+          subLine = `${mEn} ${h.d} · ${wdEn} deeds & occasions`;
+        } else if (special.length) {
+          badge = mEn;
+          subLine = `Month of ${mEn} · ${wdEn} deeds`;
+        } else {
+          badge = wdEn;
+          subLine = `${wdEn} deeds & supplications · ${mEn}`;
+        }
+      }
 
       return { day: wk.day, mn: h.mn, occasions, day30Occs, special, weekday, daily, badge, badgeCls, subLine };
     }
@@ -4160,7 +4220,8 @@ const SHARED_HORIZONS = [
       }
       out += `<div class="ast-sec"><span>أعمال يوم ${dd.day} وليلته</span></div><div class="ast-group">${dd.weekday.map(mk).join('')}</div>`;
       out += `<div class="ast-sec"><span>الأعمال والأدعية اليومية</span></div><div class="ast-group">${dd.daily.map(mk).join('')}</div>`;
-      out += `<div class="ast-foot">المصادر: الكافي · من لا يحضره الفقيه · التهذيب · وسائل الشيعة · بحار الأنوار · مفاتيح الجنان · العروة الوثقى.</div>`;
+      if (isEn()) out = `<div class="sub" style="text-align:center;font-weight:700;color:var(--gold-dark);">Traditional Arabic religious deeds & occasions</div>` + out;
+      out += `<div class="ast-foot">${tr('المصادر: الكافي · من لا يحضره الفقيه · التهذيب · وسائل الشيعة · بحار الأنوار · مفاتيح الجنان · العروة الوثقى.', 'Sources: Al-Kafi · Al-Faqih · Al-Tahdhib · Wasa’il al-Shi’a · Bihar al-Anwar · Mafatih al-Jinan · Al-Urwa al-Wuthqa.')}</div>`;
       return out;
     }
 
@@ -4232,6 +4293,8 @@ const SHARED_HORIZONS = [
       ['#p-qibla .ttl', 'Qibla Direction'],
       ['#p-qibla .g2.tab .mbox:nth-child(1) span', 'Qibla Angle'],
       ['#p-qibla .g2.tab .mbox:nth-child(2) span', 'Distance to Kaaba'],
+      ['#q-stat', 'Static Direction'],
+      ['#btn-comp', 'Enable Live Compass'],
       ['.bnav .nb[data-t="today"] span:last-child', 'Today'],
       ['.bnav .nb[data-t="ahillah"] span:last-child', 'Crescent'],
       ['.bnav .nb[data-t="calendar"] span:last-child', 'Calendar'],
@@ -4275,7 +4338,7 @@ const SHARED_HORIZONS = [
         el.textContent = en ? enTxt : el.dataset.ar;
       }
       // Settings section titles & key labels
-      const setTtls = document.querySelectorAll('#pg-settings .card > .row > div > h2.ttl, #pg-settings .card > h2.ttl');
+      const setTtls = document.querySelectorAll('#pg-settings .card > .row > div > h2.ttl, #pg-settings .card > .row > h2.ttl, #pg-settings .card > h2.ttl');
       const setMap = [
         ['المدينة والموقع', 'City & Location'],
         ['اللغة / Language', 'Language'],
@@ -4312,6 +4375,293 @@ const SHARED_HORIZONS = [
       if (sndOpt1) sndOpt1.textContent = en ? 'Default iPhone Notification Sound' : 'نغمة إشعارات الآيفون الافتراضية';
       const tAdhan = $('btn-test-adhan');
       if (tAdhan && !AdhanPlayer.playing) tAdhan.textContent = en ? 'Test Adhan Sound' : 'تجربة صوت الأذان';
+      const audSt = $('aud-stat');
+      if (audSt && !AdhanPlayer.playing) audSt.textContent = en ? 'Tap the button to test the selected sound above.' : 'اضغط الزر لتجربة الصوت المختار أعلاه.';
+      if ($('qah-url')) $('qah-url').placeholder = en ? 'Or paste a direct audio URL (optional)' : 'أو الصق رابط صوتي مباشر (اختياري)';
+      if ($('cust-n')) $('cust-n').placeholder = en ? 'City name (e.g., Toronto)' : 'اسم المدينة (مثلاً: تورونتو)';
+      if ($('fc-note')) $('fc-note').placeholder = en ? 'Optional note (e.g., clear desert sky)' : 'ملاحظة اختيارية (مثلاً: برّ الفاضلي، صفاء ممتاز)';
+      // Translate additional UI labels, summaries, table headers, and select options
+      const extraSel = [
+        ['#v-ist .hero .h-nav div > div:first-child', 'Month Length Forecast'],
+        ['#v-ist .hero .row:nth-child(3) > div:last-child > div:first-child', 'Next Month Start'],
+        ['#ist-status-bar .ist-st-act', 'Lock ▾'],
+        ['#ist-metrics-acc summary > span:first-child', 'Detailed Astronomical Data'],
+        ['#ist-metrics .mbox:nth-child(1) span', 'Conjunction ⓘ'],
+        ['#ist-metrics .mbox:nth-child(2) span', 'Moon Age ⓘ'],
+        ['#ist-metrics .mbox:nth-child(3) span', 'Lag Time ⓘ'],
+        ['#ist-metrics .mbox:nth-child(4) span', 'Altitude ⓘ'],
+        ['#ist-metrics .mbox:nth-child(5) span', 'Elongation ⓘ'],
+        ['#ist-metrics .mbox:nth-child(6) span', 'Illumination ⓘ'],
+        ['#ist-metrics .mbox:nth-child(7) span', 'Best Time ⓘ'],
+        ['#ist-metrics .mbox:nth-child(8) span', 'ARCV ⓘ'],
+        ['#ist-metrics .mbox:nth-child(9) span', 'Crescent Width ⓘ'],
+        ['#ist-metrics .mbox:nth-child(10) span', 'Yallop Criterion (1997) ⓘ'],
+        ['#vmap-m-odeh', 'Odeh Criterion'],
+        ['#vmap-m-yal', 'Yallop Criterion'],
+        ['#ip-log .row > span:first-child', 'Forecast Reasoning & Details'],
+        ['#btn-copy-log', 'Copy Detailed Month Log'],
+        ['#ip-lock .row > span:first-child', 'Manually Lock Month Length'],
+        ['#yr-acc summary div > span:first-child', 'Hijri Year Month Starts (12 Months)'],
+        ['#yr-acc summary .acc-sub', 'Start date and length of each month per selected method'],
+        ['#occ-acc summary div > span:first-child', 'Religious Occasions Guide (Hijri Year)'],
+        ['#occ-acc summary .acc-sub', 'Births, commemorations & deeds synced with method'],
+        ['#occ-filts [data-ofilt="all"]', 'All'],
+        ['#occ-filts [data-ofilt="joy"]', 'Births & Eids'],
+        ['#occ-filts [data-ofilt="mourn"]', 'Commemorations'],
+        ['#occ-filts [data-ofilt="scholar"]', 'Scholars'],
+        ['#occ-filts [data-ofilt="act"]', 'History & Deeds'],
+        ['#vc-conv .ttl', 'Smart Date Converter'],
+        ['#vc-conv .pill', 'Hijri ⇄ Gregorian'],
+        ['#cv-m-g2h', 'Gregorian → Hijri'],
+        ['#cv-m-h2g', 'Hijri → Gregorian'],
+        ['#btn-cv-jump', 'View Prayer Times & Deeds for This Day'],
+        ['#ecl-acc summary .simple-only', 'Upcoming Solar & Lunar Eclipses'],
+        ['#ecl-acc summary .adv-only', 'Eclipse Tracker (10 Years)'],
+        ['#ecl-acc summary .acc-sub', 'Upcoming eclipses in your city with Salat al-Ayat alert'],
+        ['#ecl-acc .ast-sec .simple-only', 'Upcoming in Your City'],
+        ['#ecl-acc .ast-sec .adv-only', 'Upcoming Events (10 Years)'],
+        ['#ecl-acc .ast-foot', 'Astronomical calculations for the next 10 years (Jean Meeus) · Penumbral lunar eclipses are faint to the naked eye.'],
+        ['#anw-acc summary div > span:first-child', 'Anwaa & Lunar Mansions (28 Stars)'],
+        ['#anw-acc summary .acc-sub', 'Traditional seasonal stars across the year'],
+        ['#zw-acc summary div > span:first-child', 'Interactive Zodiac Wheel (Tropical & Sidereal)'],
+        ['#zw-acc summary .acc-sub', 'Compare Moon position & Scorpio overlap in both systems'],
+        ['#zw-presets [data-zw="live"]', 'Today'],
+        ['#p-qibla details summary > span:first-child', 'Manual Compass Calibration'],
+        ['#q-cal-rst', 'Reset 0°'],
+        ['#btn-wmm-apply', 'Apply to Calibration'],
+        ['#btn-wmm-load', 'Update WMM.COF'],
+        ['#btn-wmm-del', 'Restore Built-in'],
+        ['#set-adv-acc summary div > span:first-child', 'Advanced Settings'],
+        ['#set-adv-acc summary .acc-sub', 'Angles, minute offsets, coordinates, horizon scope & Khums'],
+        ['#set-cmp-acc summary > span:first-child', 'Compare 5 Astronomical Standards Today'],
+        ['#ics-cust-acc summary > span:first-child', 'Customize Prayers & Reminder Lead Time'],
+        ['#btn-rst-ang', 'Reset Default Angles'],
+        ['#btn-rst-off', 'Reset'],
+        ['#btn-bk-exp', 'Export Settings'],
+        ['#btn-bk-imp', 'Import Backup'],
+        ['#pg-settings details.acc:last-of-type summary > span:first-child', 'Astronomical Methodology & Religious Notice'],
+        ['#onb-mod .onb-hdr .sub', 'Quick 10-second setup — you can change everything later in Settings'],
+        ['#onb-um-desc', 'Clean daily summary with all astronomical tools ready on demand.'],
+        ['#city-mod .sub', 'For any city worldwide use GPS above, or pick from quick cities:'],
+        ['#ics-web-note', 'For reliable offline alerts when the app is closed, export this month\'s prayer times to your device calendar and enable calendar notifications.'],
+        ['#qahtan-box summary span:first-child', 'Choose Adhan file from device (works offline)'],
+        ['#btn-qah-file', 'Choose Audio File from Device'],
+        ['#btn-qah-del', 'Delete'],
+        ['#jur-policy-note', 'Note: This option is a computational astronomical policy, not an independent religious ruling.'],
+        ['#set-scmode-box p.sub', 'When selecting one system, the other is marked as “Charity” for precaution without blocking the month.'],
+        ['#set-cmp-acc p.sub', 'Alahillah (15.0°/4.5°) · Al-Fajr (15.5°/4.0°) · Lewa Qom (16.0°/4.0°) · Tehran (17.7°/4.5°) · Umm al-Qura (18.5°)'],
+        ['#m00', 'Sunset'],
+        ['#btn-atm-wx', 'Fetch Local Temp & Pressure (Open-Meteo)'],
+        ['#fcal-acc summary > span:first-child', 'Field Calibration (Fajr & Maghrib)'],
+        ['#fc-kind-fa', 'True Fajr'],
+        ['#fc-kind-ma', 'Maghrib (Redness)'],
+        ['#btn-fc-add', 'Save Observation'],
+        ['#btn-obs-apply', 'Apply Observer Site'],
+        ['#btn-kh-ics', 'Export Khums Reminder to Calendar (.ics)'],
+        ['#btn-cust-save', 'Save & Apply Custom City']
+      ];
+      for (const [sel, enTxt] of extraSel) {
+        const el = document.querySelector(sel);
+        if (!el || el.querySelector('svg')) continue;
+        if (el.dataset.ar === undefined) el.dataset.ar = el.textContent;
+        el.textContent = en ? enTxt : el.dataset.ar;
+      }
+      // Translate table headers
+      const thMap = {
+        'المبنى':'Method', 'غرة الحالي':'Current Start', 'العدّة':'Length', 'غرة القادم':'Next Start',
+        'الشهر':'Month', 'غرة الشهر':'Month Start', 'الصلاة':'Prayer',
+        'الأهلة':'Alahillah', 'الفجر':'Al-Fajr', 'لواء قم':'Lewa', 'طهران':'Tehran', 'أم القرى':'Umm al-Qura',
+        'الطالع':'Season', 'النجم':'Star', 'الطلوع':'Start', 'المدة':'Days', 'الإيضاح':'Notes'
+      };
+      document.querySelectorAll('th').forEach(th => {
+        if (th.dataset.ar === undefined) th.dataset.ar = th.textContent.trim();
+        if (thMap[th.dataset.ar]) th.textContent = en ? thMap[th.dataset.ar] : th.dataset.ar;
+      });
+      // Translate select options
+      const optMap = {
+        's-jur': {
+          sistani:'Ayatollah Sistani (Local Horizon · Naked Eye)',
+          old_world:'Old World Horizon · Naked Eye (Asia · Africa · Europe)',
+          khoei:'Ayatollah Khoei (Shared Night · Naked Eye)',
+          local_opt:'Local Horizon · Optical Aid (Telescope/Binoculars)',
+          shared_opt:'Shared Night · Optical Aid',
+          global_opt:'Global Horizon · Optical Aid (Computational Policy)',
+          makkah_conj:'Makkah Conjunction & Lag — Umm al-Qura (Computational)'
+        },
+        'onb-jur': {
+          sistani:'Ayatollah Sistani (Local · Naked Eye)',
+          old_world:'Old World Horizon · Naked Eye',
+          khoei:'Ayatollah Khoei (Shared Night · Naked Eye)',
+          local_opt:'Local Horizon · Optical Aid',
+          shared_opt:'Shared Night · Optical Aid',
+          global_opt:'Global Horizon · Optical Aid (Computational)',
+          makkah_conj:'Makkah Conjunction — Umm al-Qura (Computational)'
+        },
+        's-preset': {
+          alahillah:'Alahillah — Qatif & Eastern (15.0° / 4.5°)',
+          fajr:'Al-Fajr — Qatif Astronomy Soc. (15.5° / 4.0°)',
+          lewa:'Lewa Research Inst. — Qom (16.0° / 4.0°)',
+          tehran:'University of Tehran (17.7° / 4.5°)',
+          ummalqura:'Umm al-Qura — Makkah (18.5° / Sunset)',
+          custom:'Custom (Manual Angles)'
+        },
+        's-scmode': {
+          trop:'Tropical Zodiac 210°–240° (Standard in Calendars)',
+          sid:'Sidereal Zodiac 210°–240° (Lahiri Linear Approx.)',
+          both:'Both Combined (Full Precaution)'
+        },
+        's-highlat': {
+          seventh:'One-Seventh of Night (Default when twilight persists)',
+          nearest:'Nearest Normal Day (Last day with normal twilight)'
+        },
+        's-midmode': {
+          auto:'Auto per Selected Jurist (Default)',
+          fajr:'Sunset to True Fajr (Majority — Ayatollah Sistani)',
+          sunrise:'Sunset to Sunrise (Ayatollah Khoei)'
+        },
+        's-sis-scope': {
+          city:'Local City Horizon Only (Default)',
+          regional:'Nearby Regional Horizon (±2° Lat · ±5° Lon)'
+        },
+        'khoei-night-end': {
+          fajr:'Until True Fajr (Default)',
+          sunrise:'Until Sunrise',
+          midnight:'Until Islamic Midnight'
+        },
+        'khoei-observer-mode': {
+          auto:'Auto — Populated Horizons Sharing Night',
+          manual:'Test Custom Observer Coordinates'
+        },
+        's-ics-lead': {
+          '0':'At exact prayer time (0 min)',
+          '5':'5 minutes before Adhan',
+          '10':'10 minutes before Adhan',
+          '15':'15 minutes before Adhan',
+          '-1':'No alert (silent event)'
+        },
+        's-muazzin': {
+          qahtan:'Muhammad Baqir Qahtan (Built-in)',
+          custom_audio:'Custom Audio File from Device (MP3/M4A)',
+          chime:'Built-in Chime (Offline)'
+        },
+        'fc-sky': {
+          dark:'Dark Sky / Desert (Most Accurate)',
+          suburb:'City Outskirts (Light Pollution)',
+          haze:'Dust / Humidity / Light Clouds'
+        }
+      };
+      for (const [sid, map] of Object.entries(optMap)) {
+        const selEl = $(sid);
+        if (!selEl) continue;
+        Array.from(selEl.options).forEach(opt => {
+          if (opt.dataset.ar === undefined) opt.dataset.ar = opt.textContent;
+          if (map[opt.value]) opt.textContent = en ? map[opt.value] : opt.dataset.ar;
+        });
+      }
+      // Translate Historical Performance Summary inside #ip-log
+      const perfTtl = $('ist-perf-ttl'), perfBody = $('ist-perf-body');
+      if (perfTtl) {
+        if (perfTtl.dataset.ar === undefined) perfTtl.dataset.ar = perfTtl.textContent;
+        perfTtl.textContent = en ? 'Engine Historical Reliability (Backtest)' : perfTtl.dataset.ar;
+      }
+      if (perfBody) {
+        if (perfBody.dataset.ar === undefined) perfBody.dataset.ar = perfBody.innerHTML;
+        perfBody.innerHTML = en ? `
+          <div class="ast-group">
+            <div class="ast-row ok">
+              <div class="ast-top"><span class="ast-tag">Office of Ayatollah Sistani (1437–1448 AH)</span><span class="pill p-ok" style="font-size:0.65rem;">30 / 30</span></div>
+              <div class="ast-t" style="font-size:0.76rem;">Matched 30 major month starts (Ramadan, Shawwal, Dhu al-Hijjah, Muharram) in Qatif & Najaf using the calibrated local naked-eye threshold (V ≥ 4.5), up from 29/30 at 3.5.</div>
+            </div>
+            <div class="ast-row ok">
+              <div class="ast-top"><span class="ast-tag">Qatif & Dammam Crescent Council (1441–1448 AH)</span><span class="pill p-ok" style="font-size:0.65rem;">22 / 22</span></div>
+              <div class="ast-t" style="font-size:0.76rem;">Matched 22 naked-eye declarations (up from 20/22 at 3.5), plus 3/3 optical-aid divergent months (Shawwal 1441, Muharram 1444, Muharram 1445).</div>
+            </div>
+            <div class="ast-row gold">
+              <div class="ast-top"><span class="ast-tag">Gulf Coastal Borderline Range</span><span class="pill p-gold" style="font-size:0.65rem;">3.5 ≤ V &lt; 5.65</span></div>
+              <div class="ast-t" style="font-size:0.76rem;">Historical records and Gulf sighting logs (26 naked-eye observations) show discrepancies occur in borderline Zone B; the app flags these months as “Borderline on 29th Eve”.</div>
+            </div>
+          </div>
+          <div class="sub" style="font-size:0.67rem;text-align:center;">Historical backtest across 52 major declarations; future matches depend on local weather and religious confirmation.</div>
+        ` : perfBody.dataset.ar;
+      }
+      // Translate Settings methodology list in English
+      const methUl = document.querySelector('#pg-settings .meth-list');
+      if (methUl) {
+        if (methUl.dataset.ar === undefined) methUl.dataset.ar = methUl.innerHTML;
+        methUl.innerHTML = en ? `
+          <li><strong>Prayer Times & Precautionary Rounding:</strong> Calculated using truncated <em>VSOP87D</em> solar coordinates (Meeus Ch. 25), observed ΔT through 2026, seasonal solar semi-diameter, horizontal parallax, GAST, optional elevation dip (1.76′×√m), and optional atmospheric refraction (T/P). Full floating-point precision is used internally, with precautionary rounding at display: floor for Imsak, Sunrise, Sunset, and Midnight; ceil for Fajr, Dhuhr, Maghrib, and Isha; standard round for Asr.</li>
+          <li><strong>Crescent Sighting Engine:</strong> Computes conjunction and unified topocentric lunar coordinates via <em>Meeus Ch. 47</em> (60 longitude/distance & 60 latitude terms), numerical bisection for exact moonset lag, pure topocentric <em>Odeh (2006)</em> with Danjon limit (6.4°), and <em>Yallop (1997)</em>. Backtested against 50+ historical regional declarations over 11 years to calibrate borderline alerts, with an interactive twilight simulator and true night-overlap verification.</li>
+          <li><strong>Eclipses, Planets & Qibla:</strong> Unified topocentric eclipse engine (10-year tracker) with <em>Danjon (1951)</em> Earth shadow enlargement and analytic solar obscuration; 5 naked-eye planets with light-time correction; and embedded offline <em>NOAA WMM-2025</em> (2025–2030) magnetic declination model.</li>
+          <li><strong>Religious Notice:</strong> Crescent forecasts are astronomical guides and do not replace religious sighting verification or clerical announcements. You can manually lock any month length in the Crescent tab.</li>
+        ` : methUl.dataset.ar;
+      }
+      // Translate Settings labels inside cards
+      const lblPairs = [
+        ['مبنى الاستهلال والتاريخ الهجري', 'Crescent & Hijri Method'],
+        ['المعيار الفلكي لمواقيت الصلاة', 'Prayer Times Standard'],
+        ['معيار القمر في العقرب (لتقويم الشهر)', 'Moon in Scorpio Standard'],
+        ['إظهار الثواني في أوقات الصلاة', 'Show Seconds in Prayer Times'],
+        ['عرض الثواني لدقة التوقيت الحسابي، ولا يعني ضمان تحقق العلامة الشرعية في الثانية المعروضة.', 'Displays seconds for computational precision; does not guarantee visual sign entry at the exact second.'],
+        ['الصلوات المصدّرة', 'Exported Prayers'],
+        ['صوت الأذان عند التجربة', 'Test Adhan Sound'],
+        ['تطبيق «الأهلة»', 'Alahillah App'],
+        ['يعمل دون إنترنت مع تحديث تلقائي', 'Works offline with automatic updates'],
+        ['ضبط الزوايا الفلكية يدوياً (بدقة 0.1°)', 'Manual Astronomical Angles (0.1° precision)'],
+        ['الفجر الصادق', 'True Fajr'],
+        ['المغرب (زوال الحمرة)', 'Maghrib (Redness Disappearance)'],
+        ['الإمساك (الزاوية والاحتياط)', 'Imsak (Angle & Precaution)'],
+        ['دقائق الاحتياط', 'Precaution Minutes'],
+        ['العشاء', 'Isha'],
+        ['خطوط العرض العالية صيفاً (أوروبا / شمالاً)', 'High-Latitude Summer Method'],
+        ['الارتفاع النسبي عن الأفق المكشوف (متر)', 'Elevation Above Horizon (meters)'],
+        ['يُصحّح انخفاض الأفق في الشروق والغروب وأفق الاستهلال (1.76′×√م) — يُترك 0 م للمدن الساحلية والهضاب المستوية، ويُدخل فقط للقمم أو الأبراج المطلة على أفق منخفض.', 'Adjusts horizon dip for Sunrise, Sunset & Crescent (1.76′×√m) — keep 0 m for coastal cities and flat plateaus; enter only for peaks or high towers.'],
+        ['تصحيح الانكسار الجوي (حرارة وضغط)', 'Atmospheric Refraction (Temp & Pressure)'],
+        ['القياسي 34′ (10°م / 1010 هكتوباسكال) · يُطبّق على اليوم الحالي فقط', 'Standard 34′ (10°C / 1010 hPa) · Applied to today only'],
+        ['تعديل الدقائق اليدوي', 'Manual Minute Offsets'],
+        ['خيارات الاستهلال والتاريخ الهجري', 'Crescent & Hijri Options'],
+        ['حساب منتصف الليل الشرعي', 'Islamic Midnight Calculation'],
+        ['يُضبط تلقائياً على الفجر للسيد السيستاني وبقية المباني العامة (المشهور والأحوط)، وعلى الشروق للسيد الخوئي، مع إمكانية التخصيص هنا.', 'Auto-set to Fajr for Sistani & general methods, and Sunrise for Khoei, or customize here.'],
+        ['نطاق وحدة الأفق', 'Local Horizon Scope'],
+        ['الخيار الثاني تقريب جغرافي برمجي للبلاد المتقاربة في خط العرض والطول، وليس حداً فقهياً ثابتاً لوحدة الأفق.', 'The regional option is a geographic approximation for nearby latitudes/longitudes, not a fixed juristic boundary.'],
+        ['نهاية الليل في الاشتراك الليلي', 'Night End for Shared Night'],
+        ['موقع الرصد لمبنى الاشتراك في الليل', 'Shared-Night Observer Site'],
+        ['يتحقق التطبيق تلقائياً من الاشتراك في الليل مع مدينتك ومن تحقق الرؤية وفق المبنى المختار (عين مجردة أو مسلحة)، مع بقاء الرؤية المحلية في مدينتك معتبرة دائماً.', 'Automatically verifies night overlap with your city and sighting criteria; local sighting in your city always counts.'],
+        ['تعديل التاريخ الهجري يدوياً', 'Manual Hijri Date Offset'],
+        ['تذكير رأس السنة الخمسية', 'Khums Year Reminder'],
+        ['يظهر قبل الموعد بـ ١٤ يوماً', 'Appears 14 days before the due date'],
+        ['إدخال مدينة مخصصة (إحداثيات)', 'Custom City (Coordinates)'],
+        ['تعتمد المدينة المخصصة فرق UTC ثابتاً؛ يُعدَّل يدوياً عند دخول التوقيت الصيفي في الدول التي تطبقه.', 'Custom cities use a fixed UTC offset; adjust manually for Daylight Saving Time where applicable.'],
+        ['النسخ الاحتياطي واستعادة الإعدادات (JSON)', 'Backup & Restore Settings (JSON)'],
+        ['احفظ نسخة من مدينتك وزواياك وتثبيتات الشهور والسنة الخمسية لاستعادتها على أي جهاز.', 'Save a backup of your city, angles, month locks, and Khums settings to restore on any device.'],
+        ['ملفات التثبيت للويب (PWA — للمطور)', 'Web Install Files (PWA — Developer)']
+      ];
+      document.querySelectorAll('#pg-settings label, #pg-settings .trow div > div:first-child, #pg-settings strong, #pg-settings .sub, #pg-settings span').forEach(el => {
+        if (el.children.length > 0) return;
+        const t = el.textContent.trim();
+        if (el.dataset.ar === undefined) el.dataset.ar = t;
+        const hit = lblPairs.find(p => p[0] === el.dataset.ar);
+        if (hit) el.textContent = en ? hit[1] : hit[0];
+      });
+      const firstTextPairs = [
+        ['صوت إشعار الأذان', 'Adhan Notification Sound'],
+        ['وقت التنبيه المسبق في التقويم', 'Calendar Reminder Lead Time'],
+        ['الحرارة (°م)', 'Temp (°C)'],
+        ['الضغط (هكتوباسكال)', 'Pressure (hPa)'],
+        ['التاريخ', 'Date'],
+        ['خط العرض (جنوب سالب)', 'Latitude (South negative)'],
+        ['خط الطول (غرب سالب)', 'Longitude (West negative)'],
+        ['العرض', 'Lat'],
+        ['الطول', 'Lon']
+      ];
+      document.querySelectorAll('#pg-settings label').forEach(lb => {
+        const tn = lb.firstChild;
+        if (!tn || tn.nodeType !== 3) return;
+        const cur = tn.nodeValue.trim();
+        if (!cur) return;
+        if (lb.dataset.arLbl === undefined) lb.dataset.arLbl = cur;
+        const hit = firstTextPairs.find(p => p[0] === lb.dataset.arLbl);
+        if (hit) tn.nodeValue = en ? hit[1] : hit[0];
+      });
       if ($('lg-ar')) $('lg-ar').classList.toggle('active', !en);
       if ($('lg-en')) $('lg-en').classList.toggle('active', en);
       txt('lang-badge', en ? 'English' : 'العربية');
@@ -4543,18 +4893,18 @@ const SHARED_HORIZONS = [
       if (af.needsCharityNote) footBits.push('الكراهة لا تعني الحرمة، والصدقة والتوكل على الله وقراءة آية الكرسي والمعوذتين تدفع النحوسة بإذن الله.');
       htm('astro-box',
         `<div class="ast-meta">
-           <div class="ast-mcard ${(af.inTropSc && (S.scMode||'trop')!=='sid') ? 'warn' : ''}"><span>برج القمر</span><strong>${af.tropName}</strong><small class="adv-only">${af.tropDeg}° اعتدالي</small></div>
-           <div class="ast-mcard adv-only ${(af.inSidSc && (S.scMode||'trop')!=='trop') ? 'warn' : ''}"><span>البرج النجمي</span><strong>${af.sidName}</strong><small>${af.sidDeg}° نجمي</small></div>
-           <div class="ast-mcard"><span>الطالع (${af.anw.common})</span><strong>${af.anw.star}</strong><small>اليوم ${af.anw.dayNum} من ${af.anw.len}</small></div>
+           <div class="ast-mcard ${(af.inTropSc && (S.scMode||'trop')!=='sid') ? 'warn' : ''}"><span>${tr('برج القمر', 'Moon Sign')}</span><strong>${af.tropName}</strong><small class="adv-only">${af.tropDeg}° ${tr('اعتدالي', 'Tropical')}</small></div>
+           <div class="ast-mcard adv-only ${(af.inSidSc && (S.scMode||'trop')!=='trop') ? 'warn' : ''}"><span>${tr('البرج النجمي', 'Sidereal Sign')}</span><strong>${af.sidName}</strong><small>${af.sidDeg}° ${tr('نجمي', 'Sidereal')}</small></div>
+           <div class="ast-mcard"><span>${anwCommon(af.anw.common)}</span><strong>${anwStar(af.anw.star)}</strong><small>${isEn() ? `Day ${af.anw.dayNum} of ${af.anw.len}` : `اليوم ${af.anw.dayNum} من ${af.anw.len}`}</small></div>
          </div>
          <div class="ast-item adv-only" style="align-items:center;padding:8px 11px;">
-           <div><strong>نزعة التيار القمري (تقدير فلكي)</strong><small>${af.tide.label} · نزعة فلكية عامة لا تتنبأ بارتفاع المياه المحلي أو الإبحار</small></div>
+           <div><strong>${tr('نزعة التيار القمري (تقدير فلكي)', 'Lunar Tide Trend (Astronomical)')}</strong><small>${af.tide.label}</small></div>
            <span class="pill ${af.tide.cls}">${af.tide.short}</span>
          </div>
-         <button type="button" class="zw-link adv-only" data-open-zw="1"><span>معاينة موضع القمر على دائرة البروج (الفلكي والنجمي)</span><span>←</span></button>
-         <div class="ast-sec"><span>الأحوال الفلكية والشرعية لليوم</span></div>
+         <button type="button" class="zw-link adv-only" data-open-zw="1"><span>${tr('معاينة موضع القمر على دائرة البروج (الفلكي والنجمي)', 'View Moon on Interactive Zodiac Wheel')}</span><span>${isEn() ? '→' : '←'}</span></button>
+         <div class="ast-sec"><span>${tr('الأحوال الفلكية والشرعية لليوم', 'Astronomical & Traditional States')}</span></div>
          <div class="ast-group">${fiqhHtml}</div>
-         <div class="ast-sec"><span>الظواهر والأحداث الفلكية</span></div>
+         <div class="ast-sec"><span>${tr('الظواهر والأحداث الفلكية', 'Cosmic Events Today')}</span></div>
          <div class="ast-group">${cosmicHtml}</div>
          <div class="ast-foot">${footBits.join('<br>')}</div>`
       );
@@ -4608,10 +4958,10 @@ const SHARED_HORIZONS = [
         hor = mixRgb([60, 48, 30], [16, 28, 27], t);
         glow = 0.32 - 0.26 * t;
       }
-      const phase = dep < 0.8 ? 'لحظة الغروب'
-        : dep < 6.0 ? 'الشفق المدني'
-        : dep < 12.0 ? 'الشفق البحري'
-        : 'ظلام فلكي';
+      const phase = dep < 0.8 ? tr('لحظة الغروب', 'Sunset')
+        : dep < 6.0 ? tr('الشفق المدني', 'Civil Twilight')
+        : dep < 12.0 ? tr('الشفق البحري', 'Nautical Twilight')
+        : tr('ظلام فلكي', 'Astronomical Dark');
       return { top, mid, hor, glow: glow.toFixed(2), phase };
     }
     function renderSkyFrame(ev, dtMin, tz) {
@@ -4690,12 +5040,12 @@ const SHARED_HORIZONS = [
       }
       let skyBadge = '';
       if (canSim) {
-        const bTxt = zCode === 'A' ? 'مرئي بالعين المجردة (A)'
-          : (zCode === 'B' ? 'محتمل بالعين المجردة في صفاء تام (B)'
-          : (zCode === 'C' ? 'غير مرئي بالعين · موضع للأجهزة البصرية فقط (C)'
-          : 'غير مرئي بالعين ولا بالتلسكوب · مسار هندسي (D)'));
+        const bTxt = zCode === 'A' ? tr('مرئي بالعين المجردة (A)', 'Visible to Naked Eye (A)')
+          : (zCode === 'B' ? tr('محتمل بالعين المجردة في صفاء تام (B)', 'Possible Naked Eye in Clear Sky (B)')
+          : (zCode === 'C' ? tr('غير مرئي بالعين · موضع للأجهزة البصرية فقط (C)', 'Optical Aid Only — Not Naked Eye (C)')
+          : tr('غير مرئي بالعين ولا بالتلسكوب · مسار هندسي (D)', 'Not Visible · Geometric Path Only (D)')));
         const bCol = zCode === 'A' ? '#6fe3a8' : (zCode === 'B' ? '#f0cc75' : (zCode === 'C' ? '#f0b26a' : '#e89696'));
-        const bW = zCode === 'A' ? 142 : (zCode === 'B' ? 186 : (zCode === 'C' ? 214 : 218));
+        const bW = zCode === 'A' ? 148 : (zCode === 'B' ? 194 : (zCode === 'C' ? 218 : 222));
         skyBadge = `<rect x="${((W - bW) / 2).toFixed(1)}" y="7" width="${bW}" height="18" rx="9" fill="rgba(9,25,21,0.72)" stroke="${bCol}" stroke-opacity="0.55" stroke-width="0.8"/>
         <text x="${W / 2}" y="19" fill="${bCol}" font-size="8.4" font-weight="700" text-anchor="middle">${bTxt}</text>`;
       }
@@ -4721,26 +5071,30 @@ const SHARED_HORIZONS = [
         ${guidePath}
         ${moonGlyph}
         ${skyBadge}
-        <text x="52" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">يسار (جنوب)</text>
-        <text x="${sunX}" y="${horY+18}" fill="#d8b770" font-size="9" font-weight="700" text-anchor="middle">الغروب (${Math.round(ev.sAz || 270)}°)</text>
-        <text x="268" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">يمين (شمال)</text>`;
+        <text x="52" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">${tr('يسار (جنوب)', 'Left (S)')}</text>
+        <text x="${sunX}" y="${horY+18}" fill="#d8b770" font-size="9" font-weight="700" text-anchor="middle">${tr('الغروب', 'Sunset')} (${Math.round(ev.sAz || 270)}°)</text>
+        <text x="268" y="${horY+18}" fill="rgba(243,239,230,0.7)" font-size="8.8" text-anchor="middle">${tr('يمين (شمال)', 'Right (N)')}</text>`;
 
       if (ev.age <= 0) {
-        txt('ist-sky-cap', 'لم يولد الهلال بعد عند غروب الشمس (قبل الاقتران)');
+        txt('ist-sky-cap', tr('لم يولد الهلال بعد عند غروب الشمس (قبل الاقتران)', 'Crescent not yet born at sunset (before conjunction)'));
       } else if (ev.alt <= 0 || ev.lag <= 0) {
-        txt('ist-sky-cap', 'القمر تحت الأفق عند الغروب — غاب قبل الشمس');
+        txt('ist-sky-cap', tr('القمر تحت الأفق عند الغروب — غاب قبل الشمس', 'Moon below horizon at sunset — set before the Sun'));
       } else {
-        const dirLbl = Math.abs(pt.dAz) < 0.8 ? 'فوق نقطة الغروب' : `${Math.abs(pt.dAz).toFixed(1)}° ${pt.dAz > 0 ? 'يمين الغروب (شمالاً)' : 'يسار الغروب (جنوباً)'}`;
+        const dirLbl = Math.abs(pt.dAz) < 0.8
+          ? tr('فوق نقطة الغروب', 'Directly above sunset')
+          : `${Math.abs(pt.dAz).toFixed(1)}° ${pt.dAz > 0 ? tr('يمين الغروب (شمالاً)', 'right of sunset (N)') : tr('يسار الغروب (جنوباً)', 'left of sunset (S)')}`;
         const arcvBit = (S.uiMode || 'simple') === 'research' ? ` · ARCV ${pt.arcv.toFixed(1)}°` : '';
-        txt('ist-sky-cap', `ارتفاع ${Math.max(0, pt.alt).toFixed(1)}° · ${dirLbl} · سمت ${Math.round(pt.mAz)}°${arcvBit}`);
+        txt('ist-sky-cap', isEn()
+          ? `Alt ${Math.max(0, pt.alt).toFixed(1)}° · ${dirLbl} · Az ${Math.round(pt.mAz)}°${arcvBit}`
+          : `ارتفاع ${Math.max(0, pt.alt).toFixed(1)}° · ${dirLbl} · سمت ${Math.round(pt.mAz)}°${arcvBit}`);
         const bestMin = Math.round((4 / 9) * ev.lag);
         const dtRound = Math.round(tCur);
         const timeStr = fmtJDTime(pt.j, tz);
-        const tagStr = dtRound === 0 ? 'لحظة الغروب'
-          : (Math.abs(dtRound - bestMin) <= 1 ? `أفضل وقت للرصد (+${dtRound} د)`
-          : (dtRound >= Math.round(ev.lag) ? `غروب القمر (+${dtRound} د)` : `بعد الغروب بـ ${dtRound} د`));
+        const tagStr = dtRound === 0 ? tr('لحظة الغروب', 'At Sunset')
+          : (Math.abs(dtRound - bestMin) <= 1 ? tr(`أفضل وقت للرصد (+${dtRound} د)`, `Best Time (+${dtRound}m)`)
+          : (dtRound >= Math.round(ev.lag) ? tr(`غروب القمر (+${dtRound} د)`, `Moonset (+${dtRound}m)`) : tr(`بعد الغروب بـ ${dtRound} د`, `Sunset +${dtRound}m`)));
         txt('sky-sim-t', `${timeStr} · ${tagStr}`);
-        txt('sky-sim-phase', `${pal.phase} (الشمس ${pt.sAlt.toFixed(1)}°)`);
+        txt('sky-sim-phase', isEn() ? `${pal.phase} (Sun ${pt.sAlt.toFixed(1)}°)` : `${pal.phase} (الشمس ${pt.sAlt.toFixed(1)}°)`);
         const chBox = $('sky-sim-chips');
         if (chBox) {
           chBox.querySelectorAll('[data-simmin]').forEach(b => {
@@ -4761,12 +5115,12 @@ const SHARED_HORIZONS = [
       const mEl = $('sky-sim-mode');
       if (mEl && showCtrl) {
         mEl.textContent = ev.z === 'A'
-          ? 'محاكي الرؤية بالعين المجردة — حرّك الشريط لمتابعة تلاشي الشفق ووضوح الهلال'
+          ? tr('محاكي الرؤية بالعين المجردة — حرّك الشريط لمتابعة تلاشي الشفق ووضوح الهلال', 'Naked-Eye Simulator — drag to watch twilight fade and crescent contrast')
           : (ev.z === 'B'
-              ? 'محاكي الرؤية بالعين المجردة (صفاء تام) — يوضح تغيّر الشفق حتى غروب القمر'
+              ? tr('محاكي الرؤية بالعين المجردة (صفاء تام) — يوضح تغيّر الشفق حتى غروب القمر', 'Naked-Eye Simulator (Clear Sky) — shows twilight shift until moonset')
               : (ev.z === 'C'
-                  ? 'غير مرئي بالعين المجردة — محاكي موضع القمر للرصد بالمنظار أو التلسكوب'
-                  : 'مسار هندسي لموضع القمر فقط — لا يُرى بالعين المجردة ولا بالتلسكوب'));
+                  ? tr('غير مرئي بالعين المجردة — محاكي موضع القمر للرصد بالمنظار أو التلسكوب', 'Not Visible to Naked Eye — Moon position guide for binoculars/telescope')
+                  : tr('مسار هندسي لموضع القمر فقط — لا يُرى بالعين المجردة ولا بالتلسكوب', 'Geometric Path Only — not visible to naked eye or telescope')));
       }
       if (!canSim) {
         skySimMin = 0;
@@ -4787,11 +5141,11 @@ const SHARED_HORIZONS = [
         rng.value = String(skySimMin);
       }
       if (chBox) {
-        const stops = [{ m: 0, lbl: 'الغروب' }];
-        if (maxMin >= 14 && Math.abs(10 - bestMin) >= 3) stops.push({ m: 10, lbl: '+10 د' });
-        if (maxMin >= 24 && Math.abs(20 - bestMin) >= 3) stops.push({ m: 20, lbl: '+20 د' });
-        stops.push({ m: bestMin, lbl: 'أفضل وقت ★', best: true });
-        stops.push({ m: maxMin, lbl: 'غروب القمر' });
+        const stops = [{ m: 0, lbl: tr('الغروب', 'Sunset') }];
+        if (maxMin >= 14 && Math.abs(10 - bestMin) >= 3) stops.push({ m: 10, lbl: tr('+10 د', '+10m') });
+        if (maxMin >= 24 && Math.abs(20 - bestMin) >= 3) stops.push({ m: 20, lbl: tr('+20 د', '+20m') });
+        stops.push({ m: bestMin, lbl: tr('أفضل وقت ★', 'Best Time ★'), best: true });
+        stops.push({ m: maxMin, lbl: tr('غروب القمر', 'Moonset') });
         stops.sort((a, b) => a.m - b.m);
         chBox.innerHTML = stops.map(st =>
           `<button type="button" class="chip${st.m === skySimMin ? ' active' : ''}" data-simmin="${st.m}"${st.best ? ' style="border-color:var(--gold);"' : ''}>${st.lbl}</button>`
@@ -4818,9 +5172,13 @@ const SHARED_HORIZONS = [
 
     function renderAhillah() {
       const vh = viewIstMonth(), fc = forecast(vh.y, vh.m, S.jur), j = JURISTS[S.jur];
-      txt('ist-m', `${vh.mn} ${vh.y} هـ`); txt('ist-days', `${fc.days} يوماً`);
-      txt('ist-jur', `وفق مبنى ${j.n}`); txt('ist-start', `غرة ${vh.mn}: ${fmtGS(fc.curG)}`); txt('ist-next', `١ ${H_MON[fc.nxM]} · ${fmtGS(fc.nxG)}`);
-      txt('ist-eve', `مساء ٢٩: ${fmtGS(fc.eveG)}`);
+      const vhMn = hMon(vh.m), nxMn = hMon(fc.nxM);
+      txt('ist-m', isEn() ? `${vhMn} ${vh.y} AH` : `${vhMn} ${vh.y} هـ`);
+      txt('ist-days', isEn() ? `${fc.days} days` : `${fc.days} يوماً`);
+      txt('ist-jur', isEn() ? `Per ${jurName(S.jur)}` : `وفق مبنى ${j.n}`);
+      txt('ist-start', isEn() ? `1 ${vhMn}: ${fmtGS(fc.curG)}` : `غرة ${vhMn}: ${fmtGS(fc.curG)}`);
+      txt('ist-next', isEn() ? `1 ${nxMn} · ${fmtGS(fc.nxG)}` : `١ ${nxMn} · ${fmtGS(fc.nxG)}`);
+      txt('ist-eve', isEn() ? `29th Eve: ${fmtGS(fc.eveG)}` : `مساء ٢٩: ${fmtGS(fc.eveG)}`);
       const cThresh = j.opt ? -0.96 : (j.h === 'local' ? 4.5 : 5.65);
       const isConfBorderline = !fc.lk && (
         j.h === 'makkah'
@@ -4833,19 +5191,19 @@ const SHARED_HORIZONS = [
       const ibEl = $('ist-badge');
       if (ibEl) {
         if (fc.lk) {
-          ibEl.textContent = 'مثبّت يدوياً';
+          ibEl.textContent = tr('مثبّت يدوياً', 'Manually Locked');
           ibEl.style.background = 'rgba(100,166,227,0.28)';
           ibEl.style.color = '#e8f3fc';
         } else if (isConfBorderline) {
-          ibEl.textContent = 'رؤية حدّية مساء ٢٩';
+          ibEl.textContent = tr('رؤية حدّية مساء ٢٩', 'Borderline on 29th Eve');
           ibEl.style.background = 'rgba(224,138,60,0.32)';
           ibEl.style.color = '#ffe6c7';
         } else if (fc.astroOk) {
-          ibEl.textContent = 'رؤية واضحة مساء ٢٩';
+          ibEl.textContent = tr('رؤية واضحة مساء ٢٩', 'Clear Sighting on 29th Eve');
           ibEl.style.background = 'rgba(47,163,107,0.28)';
           ibEl.style.color = '#d5f7e6';
         } else {
-          ibEl.textContent = 'تعذّر الرؤية مساء ٢٩';
+          ibEl.textContent = tr('تعذّر الرؤية مساء ٢٩', 'Not Visible on 29th Eve');
           ibEl.style.background = 'rgba(243,239,230,0.16)';
           ibEl.style.color = '#e8dfd0';
         }
@@ -4854,8 +5212,8 @@ const SHARED_HORIZONS = [
       if (cnEl) {
         if (isConfBorderline) {
           cnEl.textContent = fc.astroOk
-            ? '⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يُكمل الشهر ٣٠ يوماً إذا تعذّرت الرؤية بسبب الغبار أو الغيوم.'
-            : '⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يثبت الشهر في ٢٩ يوماً إذا ساعد صفاء الأفق الاستثنائي.';
+            ? tr('⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يُكمل الشهر ٣٠ يوماً إذا تعذّرت الرؤية بسبب الغبار أو الغيوم.', '⚠️ Borderline: Crescent is near the visibility threshold; month may complete 30 days if dust or clouds obscure the horizon.')
+            : tr('⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يثبت الشهر في ٢٩ يوماً إذا ساعد صفاء الأفق الاستثنائي.', '⚠️ Borderline: Crescent is near the visibility threshold; sighting may still succeed on the 29th in exceptionally clear skies.');
           cnEl.classList.remove('hidden');
         } else {
           cnEl.classList.add('hidden');
@@ -4864,42 +5222,44 @@ const SHARED_HORIZONS = [
       const sb = $('ist-status-bar');
       if (sb) sb.classList.toggle('manual', Boolean(fc.lk));
       htm('ist-status-txt', fc.lk
-        ? `<i class="sdot pri"></i>مثبّت يدوياً بواسطة المستخدم (${fc.days} يوماً)`
-        : '<i class="sdot warn"></i>تنبؤ فلكي استرشادي — بانتظار الثبوت الشرعي');
+        ? `<i class="sdot pri"></i>${isEn() ? `Manually locked (${fc.days} days)` : `مثبّت يدوياً بواسطة المستخدم (${fc.days} يوماً)`}`
+        : `<i class="sdot warn"></i>${tr('تنبؤ فلكي استرشادي — بانتظار الثبوت الشرعي', 'Astronomical forecast — pending religious confirmation')}`);
       if ($('btn-ist-cur')) $('btn-ist-cur').classList.toggle('hidden', istOff === 0);
-      txt('ist-card-ttl', `معطيات هلال ${H_MON[fc.nxM]} — مساء ٢٩ ${vh.mn}`);
+      txt('ist-card-ttl', isEn() ? `${nxMn} Crescent — 29th Eve of ${vhMn}` : `معطيات هلال ${nxMn} — مساء ٢٩ ${vhMn}`);
       const isSimpIst = (S.uiMode || 'simple') === 'simple';
       const vEl = $('ist-v');
       if (vEl) {
         if (fc.ev.age <= 0) {
-          vEl.textContent = 'قبل الاقتران';
+          vEl.textContent = tr('قبل الاقتران', 'Pre-Conjunction');
           vEl.className = 'pill p-err tab';
         } else {
-          const zW = { A:'واضحة', B:'محتملة', C:'بمنظار', D:'غير متوقعة' };
+          const zW = isEn() ? { A:'Clear', B:'Possible', C:'Optical', D:'Not Visible' } : { A:'واضحة', B:'محتملة', C:'بمنظار', D:'غير متوقعة' };
           const zC = { A:'p-ok', B:'p-gold', C:'p-gold', D:'p-err' };
-          vEl.textContent = isSimpIst ? (zW[fc.ev.z] || 'غير متوقعة') : `${zW[fc.ev.z] || 'غير متوقعة'} · V=${fc.ev.V.toFixed(1)}`;
+          vEl.textContent = isSimpIst ? (zW[fc.ev.z] || zW.D) : `${zW[fc.ev.z] || zW.D} · V=${fc.ev.V.toFixed(1)}`;
           vEl.className = `pill ${zC[fc.ev.z] || 'p-err'} tab`;
         }
       }
-      txt('ist-m-sum', fc.ev.age <= 0 ? 'قبل الاقتران' : `${Math.floor(fc.ev.age)} س · ${fc.ev.lag > 0 ? Math.round(fc.ev.lag) + ' د' : 'غاب'} · ${fc.ev.alt.toFixed(1)}°`);
+      txt('ist-m-sum', fc.ev.age <= 0 ? tr('قبل الاقتران', 'Pre-Conj.') : (isEn() ? `${Math.floor(fc.ev.age)}h · ${fc.ev.lag > 0 ? Math.round(fc.ev.lag) + 'm' : 'Set'} · ${fc.ev.alt.toFixed(1)}°` : `${Math.floor(fc.ev.age)} س · ${fc.ev.lag > 0 ? Math.round(fc.ev.lag) + ' د' : 'غاب'} · ${fc.ev.alt.toFixed(1)}°`));
       htm('ist-observer', fc.observer
         ? ((fc.observer.mode === 'regional' || fc.observer.mode === 'global' || fc.observer.mode === 'makkah')
-            ? `موقع التقييم: ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span>`
-            : `موقع التقييم: ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span> · ${fc.observer.shared ? (fc.observer.ovM ? `تداخل ليل ${fmtDur(fc.observer.ovM)} ✓` : 'ليل مشترك ✓') : 'خارج الليل المشترك ✕'}`)
-        : `موقع التقييم: ${S.cn} — الأفق المحلي${S.elev > 0 ? ' · ارتفاع ' + S.elev + ' م' : ''}`);
+            ? `${tr('موقع التقييم:', 'Evaluation site:')} ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span>`
+            : `${tr('موقع التقييم:', 'Evaluation site:')} ${fc.observer.n} <span class="adv-only" dir="ltr">(${fc.observer.la.toFixed(1)}°, ${fc.observer.ln.toFixed(1)}°)</span> · ${fc.observer.shared ? (fc.observer.ovM ? `${tr('تداخل ليل', 'Night overlap')} ${fmtDur(fc.observer.ovM)} ✓` : tr('ليل مشترك ✓', 'Shared night ✓')) : tr('خارج الليل المشترك ✕', 'No night overlap ✕')}`)
+        : `${tr('موقع التقييم:', 'Evaluation site:')} ${cityName()} — ${tr('الأفق المحلي', 'Local Horizon')}${S.elev > 0 ? (isEn() ? ' · Elev ' + S.elev + 'm' : ' · ارتفاع ' + S.elev + ' م') : ''}`);
       const evTz0 = tzOff(fc.eveG, S.z, S.tz);
       renderSkyChart(fc.ev, evTz0, `${vh.key}|${S.la.toFixed(2)},${S.ln.toFixed(2)}|${fc.observer ? fc.observer.n : 'loc'}`);
       const cHr = fxH((fc.cJD - Math.floor(fc.cJD - 0.5) - 0.5) * 24 + evTz0);
       txt('im-conj', fmtM(Math.round(cHr * 60)));
-      txt('im-age', fc.ev.age > 0 ? `${Math.floor(fc.ev.age)} س` : 'قبل الاقتران');
-      txt('im-lag', fc.ev.lag > 0 ? `${Math.round(fc.ev.lag)} د` : 'غاب قبله');
+      txt('im-age', fc.ev.age > 0 ? (isEn() ? `${Math.floor(fc.ev.age)}h` : `${Math.floor(fc.ev.age)} س`) : tr('قبل الاقتران', 'Pre-Conj.'));
+      txt('im-lag', fc.ev.lag > 0 ? (isEn() ? `${Math.round(fc.ev.lag)}m` : `${Math.round(fc.ev.lag)} د`) : tr('غاب قبله', 'Set Before'));
       txt('im-alt', `${fc.ev.alt.toFixed(1)}°`); txt('im-elo', `${fc.ev.elo.toFixed(1)}°`); txt('im-ill', `${fc.ev.ill.toFixed(1)}%`);
       const evTz = tzOff(fc.eveG, S.z, S.tz);
-      txt('im-best', Number.isFinite(fc.ev.bestJD) ? fmtJDTime(fc.ev.bestJD, evTz) : 'غير متاح');
+      txt('im-best', Number.isFinite(fc.ev.bestJD) ? fmtJDTime(fc.ev.bestJD, evTz) : tr('غير متاح', 'N/A'));
       txt('im-arcv', Number.isFinite(fc.ev.bestJD) ? `${fc.ev.arcvB.toFixed(1)}°` : '--');
       txt('im-width', (Number.isFinite(fc.ev.bestJD) && fc.ev.wB > 0) ? `${fc.ev.wB.toFixed(2)}'` : '--');
-      const yalLabels = { A:'سهولة (A)', B:'صفاء تام (B)', C:'قد يحتاج منظاراً (C)', D:'منظار فقط (D)', E:'غير مرئي بالتلسكوب (E)', F:'غير مرئي وفق المعيار (F)' };
-      txt('im-yallop', (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) ? `q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} · ${yalLabels[fc.ev.yz] || fc.ev.yz}` : 'غير متاح (F)');
+      const yalLabels = isEn()
+        ? { A:'Easily Visible (A)', B:'Perfect Conditions (B)', C:'May Need Optical Aid (C)', D:'Optical Aid Only (D)', E:'Not Visible w/ Telescope (E)', F:'Not Visible (F)' }
+        : { A:'سهولة (A)', B:'صفاء تام (B)', C:'قد يحتاج منظاراً (C)', D:'منظار فقط (D)', E:'غير مرئي بالتلسكوب (E)', F:'غير مرئي وفق المعيار (F)' };
+      txt('im-yallop', (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) ? `q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} · ${yalLabels[fc.ev.yz] || fc.ev.yz}` : tr('غير متاح (F)', 'N/A (F)'));
       istCompEv = fc.localEv || fc.ev;
       const icBtn = $('btn-ist-comp');
       if (icBtn) {
@@ -4914,7 +5274,12 @@ const SHARED_HORIZONS = [
           icBtn.className = isOptBtn ? 'btn b-gold b-sm b-full' : 'btn b-pri b-sm b-full';
         }
       }
-      const odehMap = {
+      const odehMap = isEn() ? {
+        A: '<i class="sdot ok"></i>Zone A (Odeh): Clearly visible to the naked eye.',
+        B: '<i class="sdot gold"></i>Zone B (Odeh): Possible to the naked eye in very clear skies; may need optical aid.',
+        C: '<i class="sdot warn"></i>Zone C (Odeh): Visible only with optical aid (binoculars/telescope).',
+        D: '<i class="sdot err"></i>Zone D (Odeh): Not expected to be visible.'
+      } : {
         A: '<i class="sdot ok"></i>النطاق A (عودة): الرؤية بالعين المجردة ممكنة بوضوح بإذن الله.',
         B: '<i class="sdot gold"></i>النطاق B (عودة): الرؤية بالعين المجردة محتملة في صفاء تام، وقد تحتاج مساعدة بصرية.',
         C: '<i class="sdot warn"></i>النطاق C (عودة): الرؤية بالوسائل البصرية (تلسكوب/منظار) فقط وفق النموذج.',
@@ -4927,24 +5292,26 @@ const SHARED_HORIZONS = [
       const isDanjon = (fc.ev.alt > 0 && fc.ev.lag > 0 && fc.ev.eloB < 6.4);
       const odehLines = [`<div><strong>${odehMap[fc.ev.z] || odehMap.D}</strong></div>`];
       if (isDanjon) {
-        odehLines.push(`<div style="color:var(--muted);">ملاحظة فلكية: الاستطالة الطوبوسنترية (${fc.ev.eloB.toFixed(1)}°) دون حدّ دانجون المعتمد في بحث عودة (6.4°)، فيتعذر تشكّل هلال مرئي.</div>`);
+        odehLines.push(`<div style="color:var(--muted);">${isEn() ? `Astronomical note: Topocentric elongation (${fc.ev.eloB.toFixed(1)}°) is below Odeh’s Danjon limit (6.4°); no visible crescent can form.` : `ملاحظة فلكية: الاستطالة الطوبوسنترية (${fc.ev.eloB.toFixed(1)}°) دون حدّ دانجون المعتمد في بحث عودة (6.4°)، فيتعذر تشكّل هلال مرئي.`}</div>`);
       }
       if (isLowAge) {
         const ah = Math.floor(fc.ev.age), am = Math.round((fc.ev.age - ah) * 60);
-        odehLines.push(`<div style="color:var(--gold-dark);font-weight:700;">⏳ تنبيه عمر الهلال: عمره ${ah} س ${am} د — أصغر عمر موثق في سجل عودة بالعين المجردة ١٥ س ٣٣ د (وبالتلسكوب ١٣ س ١٤ د).</div>`);
+        odehLines.push(`<div style="color:var(--gold-dark);font-weight:700;">⏳ ${isEn() ? `Young Moon Alert: Age is ${ah}h ${am}m — youngest verified Odeh record is 15h 33m naked-eye (13h 14m telescopic).` : `تنبيه عمر الهلال: عمره ${ah} س ${am} د — أصغر عمر موثق في سجل عودة بالعين المجردة ١٥ س ٣٣ د (وبالتلسكوب ١٣ س ١٤ د).`}</div>`);
       }
       if (isNear) {
-        odehLines.push('<div style="color:var(--gold-dark);font-weight:700;">⚠️ مؤشر الحساسية: الهلال قريب من الحد الفاصل بين التصنيفين، وقد تتأثر النتيجة بظروف الأفق والصفاء الجوي.</div>');
+        odehLines.push(`<div style="color:var(--gold-dark);font-weight:700;">⚠️ ${tr('مؤشر الحساسية: الهلال قريب من الحد الفاصل بين التصنيفين، وقد تتأثر النتيجة بظروف الأفق والصفاء الجوي.', 'Sensitivity Alert: Crescent is close to the visibility boundary; local horizon clarity may affect sighting.')}</div>`);
       }
       if (isGulfCrit) {
-        odehLines.push('<div style="color:var(--gold-dark);font-weight:700;">🌊 تنبيه سواحل الخليج: قيمة V ضمن النطاق الحرج إقليمياً (5.65–7.5)؛ قد تتأثر الرؤية بالعين المجردة بالرطوبة أو الغبار العالق (AOD).</div>');
+        odehLines.push(`<div style="color:var(--gold-dark);font-weight:700;">🌊 ${tr('تنبيه سواحل الخليج: قيمة V ضمن النطاق الحرج إقليمياً (5.65–7.5)؛ قد تتأثر الرؤية بالعين المجردة بالرطوبة أو الغبار العالق (AOD).', 'Gulf Coast Note: V is in the regional borderline range (5.65–7.5); coastal haze or dust (AOD) may hinder naked-eye sighting.')}</div>`);
       }
       if (fc.observer && (fc.observer.mode === 'auto' || fc.observer.mode === 'manual' || fc.observer.mode === 'old_world') && fc.observer.shared && fc.observer.ovM > 0 && fc.observer.n !== S.cn) {
-        odehLines.push(`<div style="color:var(--muted);">سبب الاعتماد: اشتراك في الليل${fc.observer.scopeLbl ? ' ضمن ' + fc.observer.scopeLbl : ''} مع <strong>${fc.observer.n}</strong> لمدة ${fmtDur(fc.observer.ovM)}${fc.observer.localOk ? '' : ' (الرؤية المحلية غير متوقعة)'}.</div>`);
+        odehLines.push(`<div style="color:var(--muted);">${isEn() ? `Basis: Shared night with <strong>${fc.observer.n}</strong> for ${fmtDur(fc.observer.ovM)}${fc.observer.localOk ? '' : ' (local sighting not expected)'}.` : `سبب الاعتماد: اشتراك في الليل${fc.observer.scopeLbl ? ' ضمن ' + fc.observer.scopeLbl : ''} مع <strong>${fc.observer.n}</strong> لمدة ${fmtDur(fc.observer.ovM)}${fc.observer.localOk ? '' : ' (الرؤية المحلية غير متوقعة)'}.`}</div>`);
       }
       if (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0) {
-        const yShort = { A:'سهل بالعين المجردة', B:'صفاء تام', C:'قد يحتاج منظاراً', D:'منظار فقط', E:'صعب بالتلسكوب', F:'غير مرئي وفق المعيار' };
-        odehLines.push(`<div class="adv-only" style="color:var(--muted);">معيار يالوب (Yallop 1997): <strong dir="ltr">q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} (${fc.ev.yz})</strong> — ${yShort[fc.ev.yz] || ''}.</div>`);
+        const yShort = isEn()
+          ? { A:'Easily visible to naked eye', B:'Visible under perfect conditions', C:'May need optical aid', D:'Optical aid only', E:'Not visible with telescope', F:'Not visible per criterion' }
+          : { A:'سهل بالعين المجردة', B:'صفاء تام', C:'قد يحتاج منظاراً', D:'منظار فقط', E:'صعب بالتلسكوب', F:'غير مرئي وفق المعيار' };
+        odehLines.push(`<div class="adv-only" style="color:var(--muted);">${tr('معيار يالوب (Yallop 1997):', 'Yallop (1997):')} <strong dir="ltr">q = ${fc.ev.q >= 0 ? '+' : ''}${fc.ev.q.toFixed(3)} (${fc.ev.yz})</strong> — ${yShort[fc.ev.yz] || ''}.</div>`);
       }
       const ob = $('ist-odeh-box');
       if (ob) { ob.innerHTML = odehLines.join(''); ob.classList.toggle('warn', isNear || isGulfCrit || isLowAge); }
@@ -4960,7 +5327,7 @@ const SHARED_HORIZONS = [
       $('lk-30').classList.toggle('active', lk === 30);
       const lkb = $('lk-badge');
       if (lkb) {
-        lkb.textContent = lk === 29 ? '٢٩ يوماً' : lk === 30 ? '٣٠ يوماً' : 'تلقائي';
+        lkb.textContent = lk === 29 ? tr('٢٩ يوماً', '29 Days') : lk === 30 ? tr('٣٠ يوماً', '30 Days') : tr('تلقائي', 'Auto');
         lkb.className = lk ? 'pill p-gold' : 'pill p-ok';
       }
 
@@ -5040,7 +5407,7 @@ const SHARED_HORIZONS = [
       const diffDays = Math.round((eveMs - nowMs) / 86400000);
       if (diffDays < -1 || diffDays > 15) {
         box.classList.remove('warn');
-        box.innerHTML = `<div class="wx-row"><span style="color:var(--muted);">☁️ <strong>طقس وغبار الأفق (Open-Meteo):</strong> تتاح التوقعات والمؤشر الميداني المركّب قبل مساء الاستهلال بـ ١٥ يوماً (عند توفر الإنترنت).</span></div>`;
+        box.innerHTML = `<div class="wx-row"><span style="color:var(--muted);">☁️ <strong>${tr('طقس وغبار الأفق (Open-Meteo):', 'Horizon Weather & Dust (Open-Meteo):')}</strong> ${tr('تتاح التوقعات والمؤشر الميداني المركّب قبل مساء الاستهلال بـ ١٥ يوماً (عند توفر الإنترنت).', 'Available within 15 days of crescent eve (requires internet).')}</span></div>`;
         return;
       }
       const key = `${S.la.toFixed(2)},${S.ln.toFixed(2)}|${eveIso}`;
@@ -5062,8 +5429,8 @@ const SHARED_HORIZONS = [
       }
       box.classList.remove('warn');
       box.innerHTML = `<div class="wx-row">
-        <div><strong>☁️ طقس وغبار الأفق الغربي (مساء ٢٩)</strong><div class="sub">فحص الغيوم والغبار (AOD) والرطوبة ساعة الغروب + مؤشر الرؤية الميداني المركّب</div></div>
-        <button type="button" class="btn b-gold b-sm" data-wx-fetch="1">فحص الآن</button>
+        <div><strong>☁️ ${tr('طقس وغبار الأفق الغربي (مساء ٢٩)', 'Western Horizon Weather & Dust (29th Eve)')}</strong><div class="sub">${tr('فحص الغيوم والغبار (AOD) والرطوبة ساعة الغروب + مؤشر الرؤية الميداني المركّب', 'Check clouds, dust (AOD) & humidity at sunset')}</div></div>
+        <button type="button" class="btn b-gold b-sm" data-wx-fetch="1">${tr('فحص الآن', 'Check Now')}</button>
       </div>`;
       const btn = box.querySelector('[data-wx-fetch]');
       if (btn) btn.addEventListener('click', () => fetchIstWeather(fc, false));
@@ -5221,7 +5588,7 @@ const SHARED_HORIZONS = [
       const d = buildIstLogData(vh, fc, j);
       const lb = $('ist-log-badge');
       if (lb) {
-        lb.textContent = `${fc.days} يوماً`;
+        lb.textContent = isEn() ? `${fc.days} days` : `${fc.days} يوماً`;
         lb.className = `pill ${fc.days === 29 ? 'p-ok' : 'p-gold'}`;
       }
       const cThLog = j.opt ? -0.96 : (j.h === 'local' ? 4.5 : 5.65);
@@ -5231,20 +5598,20 @@ const SHARED_HORIZONS = [
           : (fc.ev.age > 0 && fc.ev.alt > 0 && ((!j.opt && j.h === 'local' && fc.ev.V >= 3.0 && fc.ev.V < 5.65) || Math.abs(fc.ev.V - cThLog) <= 1.15))
       );
       const confRowTxt = fc.lk
-        ? `مثبّت يدوياً (${fc.days} يوماً) — التثبيت اليدوي مقدّم على التنبؤ الفلكي.`
+        ? (isEn() ? `Manually locked (${fc.days} days) — manual lock overrides astronomical forecast.` : `مثبّت يدوياً (${fc.days} يوماً) — التثبيت اليدوي مقدّم على التنبؤ الفلكي.`)
         : (isLogBord
-            ? `رؤية حدّية مساء ٢٩ (V = ${fc.ev.V.toFixed(1)} قرب العتبة ${cThLog}) — النتيجة حساسة للغبار وصفاء الأفق وقد تختلف بيوم.`
+            ? (isEn() ? `Borderline on 29th Eve (V = ${fc.ev.V.toFixed(1)} near threshold ${cThLog}) — sensitive to dust & horizon clarity.` : `رؤية حدّية مساء ٢٩ (V = ${fc.ev.V.toFixed(1)} قرب العتبة ${cThLog}) — النتيجة حساسة للغبار وصفاء الأفق وقد تختلف بيوم.`)
             : (fc.astroOk
-                ? `رؤية واضحة مساء ٢٩ — معطيات الهلال أعلى بوضوح من العتبة المعتمدة (${j.h === 'makkah' ? 'ولادة ومكث مكة' : 'V = ' + cThLog}).`
-                : `تعذّر الرؤية مساء ٢٩ — يُكمل الشهر ٣٠ يوماً حكماً لعدم تحقق شروط الرؤية مساء ٢٩.`));
+                ? (isEn() ? `Clear sighting on 29th Eve — parameters are well above threshold (${j.h === 'makkah' ? 'Makkah lag' : 'V = ' + cThLog}).` : `رؤية واضحة مساء ٢٩ — معطيات الهلال أعلى بوضوح من العتبة المعتمدة (${j.h === 'makkah' ? 'ولادة ومكث مكة' : 'V = ' + cThLog}).`)
+                : (isEn() ? `Not visible on 29th Eve — month completes 30 days automatically.` : `تعذّر الرؤية مساء ٢٩ — يُكمل الشهر ٣٠ يوماً حكماً لعدم تحقق شروط الرؤية مساء ٢٩.`)));
       const rows = [
-        ['تقييم مساء ٢٩ ودرجة الثقة', confRowTxt, fc.lk ? 'info' : (isLogBord ? 'warn' : (fc.astroOk ? 'ok' : 'gold'))],
-        ['تاريخ ووقت الاقتران', d.conjTxt, 'gold'],
-        [`نتيجة الرؤية المحلية (${S.cn})`, d.locVisTxt, (fc.localEv && (fc.localEv.z === 'A' || fc.localEv.z === 'B')) ? 'ok' : 'warn'],
-        ['أفضل موقع رصد معتمد', d.bestSite, 'info'],
-        ['معطيات الهلال عند أفضل موقع (مساء ٢٩)', d.paramsTxt, 'info'],
-        ['هل تحقق الاشتراك في الليل؟', d.nightTxt, ((j.h === 'shared' || j.h === 'old_world') && fc.observer && fc.observer.shared) ? 'ok' : 'gold'],
-        [`سبب اختيار ${fc.days} يوماً وغرة ${H_MON[fc.nxM]}`, d.reasonTxt, fc.days === 29 ? 'ok' : 'gold']
+        [tr('تقييم مساء ٢٩ ودرجة الثقة', '29th Eve Assessment & Confidence'), confRowTxt, fc.lk ? 'info' : (isLogBord ? 'warn' : (fc.astroOk ? 'ok' : 'gold'))],
+        [tr('تاريخ ووقت الاقتران', 'Conjunction Date & Time'), d.conjTxt, 'gold'],
+        [isEn() ? `Local Sighting (${cityName()})` : `نتيجة الرؤية المحلية (${S.cn})`, d.locVisTxt, (fc.localEv && (fc.localEv.z === 'A' || fc.localEv.z === 'B')) ? 'ok' : 'warn'],
+        [tr('أفضل موقع رصد معتمد', 'Best Qualifying Horizon'), d.bestSite, 'info'],
+        [tr('معطيات الهلال عند أفضل موقع (مساء ٢٩)', 'Crescent Data at Best Site (29th Eve)'), d.paramsTxt, 'info'],
+        [tr('هل تحقق الاشتراك في الليل؟', 'Shared Night Verified?'), d.nightTxt, ((j.h === 'shared' || j.h === 'old_world') && fc.observer && fc.observer.shared) ? 'ok' : 'gold'],
+        [isEn() ? `Reasoning (${fc.days}d · 1 ${hMon(fc.nxM)})` : `سبب اختيار ${fc.days} يوماً وغرة ${H_MON[fc.nxM]}`, d.reasonTxt, fc.days === 29 ? 'ok' : 'gold']
       ];
       htm('ist-log-body', rows.map(([lbl, val, cls]) =>
         `<div class="ast-row ${cls}"><div class="ast-top"><span class="ast-tag">${lbl}</span></div><div class="ast-t" style="font-size:0.78rem;">${val}</div></div>`
@@ -5288,14 +5655,14 @@ const SHARED_HORIZONS = [
       const ovBtn = $('vmap-ov');
       if (ovBtn) {
         ovBtn.classList.toggle('active', vmapShowOv);
-        ovBtn.textContent = vmapShowOv ? 'نطاق الاشتراك في الليل ✓' : 'إظهار نطاق الاشتراك في الليل';
+        ovBtn.textContent = vmapShowOv ? tr('نطاق الاشتراك في الليل ✓', 'Shared Night Band ✓') : tr('إظهار نطاق الاشتراك في الليل', 'Show Shared Night Band');
       }
       const legEl = $('vmap-leg');
       if (legEl) {
-        const ovLeg = vmapShowOv ? '<span><i class="lg-sq" style="background:rgba(216,167,62,0.55);border:1px solid #d8a73e;"></i>ليل مشترك</span>' : '';
+        const ovLeg = vmapShowOv ? `<span><i class="lg-sq" style="background:rgba(216,167,62,0.55);border:1px solid #d8a73e;"></i>${tr('ليل مشترك', 'Shared Night')}</span>` : '';
         legEl.innerHTML = isYal
-          ? `<span><i class="lg-sq" style="background:#4f8a5b;"></i>سهل (A)</span><span><i class="lg-sq" style="background:#85a858;"></i>صفاء تام (B)</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>قد يحتاج منظاراً (C)</span><span><i class="lg-sq" style="background:#4c7499;"></i>منظار فقط (D)</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>مدينتك</span>`
-          : `<span><i class="lg-sq" style="background:#4f8a5b;"></i>عين مجردة (A)</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>محتملة (B)</span><span><i class="lg-sq" style="background:#4c7499;"></i>منظار/تلسكوب (C)</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>مدينتك</span>`;
+          ? `<span><i class="lg-sq" style="background:#4f8a5b;"></i>${tr('سهل (A)', 'Easy (A)')}</span><span><i class="lg-sq" style="background:#85a858;"></i>${tr('صفاء تام (B)', 'Clear (B)')}</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>${tr('قد يحتاج منظاراً (C)', 'Optical? (C)')}</span><span><i class="lg-sq" style="background:#4c7499;"></i>${tr('منظار فقط (D)', 'Optical (D)')}</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>${tr('مدينتك', 'Your City')}</span>`
+          : `<span><i class="lg-sq" style="background:#4f8a5b;"></i>${tr('عين مجردة (A)', 'Naked Eye (A)')}</span><span><i class="lg-sq" style="background:#9b6b9e;"></i>${tr('محتملة (B)', 'Possible (B)')}</span><span><i class="lg-sq" style="background:#4c7499;"></i>${tr('منظار/تلسكوب (C)', 'Optical Aid (C)')}</span>${ovLeg}<span><i class="lg-dot" style="background:#d8a73e;"></i>${tr('مدينتك', 'Your City')}</span>`;
       }
       const ipMap = $('ip-map');
       if (!ipMap || ipMap.classList.contains('hidden')) return;
@@ -5398,20 +5765,26 @@ const SHARED_HORIZONS = [
       // Caption
       const evDate = jdToDate(eveJD - S.hoff);
       const localEv = evalCrescent(eveJD, S.la, S.ln, cJD, (S && S.elev) || 0);
-      const zNames = { A: 'عين مجردة (A)', B: 'محتملة بالعين المجردة (B)', C: 'منظار/تلسكوب فقط (C)', D: 'غير ممكنة (D)' };
-      const yNames = { A: 'سهل بالعين المجردة (A)', B: 'صفاء تام (B)', C: 'قد يحتاج منظاراً (C)', D: 'منظار فقط (D)', E: 'غير مرئي بالتلسكوب (E)', F: 'غير ممكنة (F)' };
-      const ovNote = vmapShowOv ? ' · المنطقة المظللة بالذهبي تشترك مع مدينتك في جزء من الليل' : '';
+      const zNames = isEn()
+        ? { A: 'Naked Eye (A)', B: 'Possible Naked Eye (B)', C: 'Optical Aid Only (C)', D: 'Not Visible (D)' }
+        : { A: 'عين مجردة (A)', B: 'محتملة بالعين المجردة (B)', C: 'منظار/تلسكوب فقط (C)', D: 'غير ممكنة (D)' };
+      const yNames = isEn()
+        ? { A: 'Easily Visible (A)', B: 'Perfect Conditions (B)', C: 'May Need Optical Aid (C)', D: 'Optical Aid Only (D)', E: 'Not Visible w/ Telescope (E)', F: 'Not Visible (F)' }
+        : { A: 'سهل بالعين المجردة (A)', B: 'صفاء تام (B)', C: 'قد يحتاج منظاراً (C)', D: 'منظار فقط (D)', E: 'غير مرئي بالتلسكوب (E)', F: 'غير ممكنة (F)' };
+      const ovNote = vmapShowOv ? tr(' · المنطقة المظللة بالذهبي تشترك مع مدينتك في جزء من الليل', ' · Gold-shaded band shares part of the night with your city') : '';
       const locLbl = isYal ? (yNames[localEv.yz] || yNames.F) : (zNames[localEv.z] || zNames.D);
-      txt('vmap-cap', `${is30 ? 'مساء ٣٠' : 'مساء ٢٩'} ${vh.mn} (${fmtGS(evDate)}) · [${isYal ? 'يالوب' : 'عودة'}] في ${S.cn}: ${locLbl}${ovNote}`);
+      txt('vmap-cap', isEn()
+        ? `${is30 ? '30th Eve' : '29th Eve'} of ${hMon(vh.m)} (${fmtGS(evDate)}) · [${isYal ? 'Yallop' : 'Odeh'}] in ${cityName()}: ${locLbl}${ovNote}`
+        : `${is30 ? 'مساء ٣٠' : 'مساء ٢٩'} ${vh.mn} (${fmtGS(evDate)}) · [${isYal ? 'يالوب' : 'عودة'}] في ${S.cn}: ${locLbl}${ovNote}`);
     }
 
     function renderYearGuide() {
       const vh = viewIstMonth(), yr = vh.y + yrOff;
-      txt('yr-badge', `${yr} هـ`);
+      txt('yr-badge', isEn() ? `${yr} AH` : `${yr} هـ`);
       const acc = $('yr-acc');
       if (!acc || !acc.open) return;
-      txt('yr-ttl', `سنة ${yr} هـ`);
-      txt('yr-jur', `وفق مبنى ${(JURISTS[S.jur] || JURISTS.sistani).n}`);
+      txt('yr-ttl', isEn() ? `Year ${yr} AH` : `سنة ${yr} هـ`);
+      txt('yr-jur', isEn() ? `Per ${jurName(S.jur)}` : `وفق مبنى ${(JURISTS[S.jur] || JURISTS.sistani).n}`);
       let yRows = '';
       for (let m = 1; m <= 12; m++) {
         const k = ymToK(yr, m), sJD = mStartJD(k, S.jur, S.la, S.ln), nJD = mStartJD(k + 1, S.jur, S.la, S.ln);
@@ -5419,7 +5792,7 @@ const SHARED_HORIZONS = [
         const lk = S.locks[`${S.jur}|${yr}-${String(m).padStart(2,'0')}`];
         const startG = jdToDate(sJD - S.hoff);
         const isCur = (vh.y === yr && vh.m === m);
-        yRows += `<tr class="${isCur ? 'today-r' : ''}"><td><strong>${H_MON[m]}</strong></td><td>${fmtGSY(startG)}</td><td><span class="pill ${len===29?'p-ok':'p-gold'}">${len} يوماً${lk ? ' *' : ''}</span></td></tr>`;
+        yRows += `<tr class="${isCur ? 'today-r' : ''}"><td><strong>${hMon(m)}</strong></td><td>${fmtGSY(startG)}</td><td><span class="pill ${len===29?'p-ok':'p-gold'}">${isEn() ? len + 'd' : len + ' يوماً'}${lk ? ' *' : ''}</span></td></tr>`;
       }
       htm('yr-body', yRows);
     }
@@ -5561,7 +5934,7 @@ const SHARED_HORIZONS = [
 
       const bdg = $('ecl-badge');
       if (bdg && nextMain) {
-        bdg.textContent = nextMain.daysLeft === 0 ? 'اليوم' : `بعد ${nextMain.daysLeft} يوماً`;
+        bdg.textContent = nextMain.daysLeft === 0 ? tr('اليوم', 'Today') : (isEn() ? `In ${nextMain.daysLeft}d` : `بعد ${nextMain.daysLeft} يوماً`);
         bdg.className = `pill ${nextMain.vis && !nextMain.penumbral ? 'p-ok' : 'p-gold'} tab`;
       }
       const acc = $('ecl-acc');
@@ -5578,35 +5951,39 @@ const SHARED_HORIZONS = [
           ? (nextMain.type === 'كلي' ? '100%' : `${(Math.min(0.999, nextMain.obsc || 0) * 100).toFixed(1)}%`)
           : '';
         const magStr = nextMain.mag ? nextMain.mag.toFixed(2) : '--';
+        const eclTitleEn = ev => {
+          const tMap = { 'كلي':'Total', 'حلقي':'Annular', 'جزئي':'Partial', 'شبه ظلي':'Penumbral' };
+          return ev.kind === 'solar' ? `${tMap[ev.type] || ''} Solar Eclipse` : `${tMap[ev.type] || ''} Lunar Eclipse`;
+        };
         const metricTxt = nextMain.kind === 'solar'
-          ? `التغطية المساحية: <strong dir="ltr">${obsStr}</strong> · القدر: <strong dir="ltr">${magStr}</strong>`
-          : `القدر: <strong dir="ltr">${nextMain.type === 'كلي' ? 'كلي (' + magStr + ')' : magStr}</strong>`;
+          ? `${tr('التغطية المساحية:', 'Obscuration:')} <strong dir="ltr">${obsStr}</strong> · ${tr('القدر:', 'Mag:')} <strong dir="ltr">${magStr}</strong>`
+          : `${tr('القدر:', 'Mag:')} <strong dir="ltr">${nextMain.type === 'كلي' ? tr('كلي', 'Total') + ' (' + magStr + ')' : magStr}</strong>`;
         const centStr = (nextMain.c2JD && nextMain.c3JD)
-          ? ` · ${nextMain.type === 'حلقي' ? 'الحلقي' : 'الكلي'}: <strong dir="ltr">${fmtJDTime(nextMain.c2JD, nextMain.tz)}–${fmtJDTime(nextMain.c3JD, nextMain.tz)}</strong>${nextMain.centDurSec ? ' (' + fmtDurSec(nextMain.centDurSec) + ')' : ''}`
+          ? ` · ${nextMain.type === 'حلقي' ? tr('الحلقي', 'Annularity') : tr('الكلي', 'Totality')}: <strong dir="ltr">${fmtJDTime(nextMain.c2JD, nextMain.tz)}–${fmtJDTime(nextMain.c3JD, nextMain.tz)}</strong>${nextMain.centDurSec ? ' (' + fmtDurSec(nextMain.centDurSec) + ')' : ''}`
           : '';
         const visTag = nextMain.vis
-          ? (nextMain.penumbral ? 'شبه ظلي (خافت)' : `🟢 يُرى فوق أفق ${S.cn}`)
-          : `خارج أفق ${S.cn}`;
+          ? (nextMain.penumbral ? tr('شبه ظلي (خافت)', 'Penumbral (Faint)') : (isEn() ? `🟢 Visible in ${cityName()}` : `🟢 يُرى فوق أفق ${S.cn}`))
+          : (isEn() ? `Not visible in ${cityName()}` : `خارج أفق ${S.cn}`);
         htm('ecl-hero', `<div class="ecl-hero">
           <div class="row">
             <span class="pill" style="background:rgba(90,193,142,0.2);color:#9ef0c3;">${visTag}</span>
-            <span class="pill" style="background:rgba(216,183,112,0.2);color:#f3e1b4;">${nextMain.daysLeft === 0 ? 'اليوم' : `بعد ${nextMain.daysLeft} يوماً`}</span>
+            <span class="pill" style="background:rgba(216,183,112,0.2);color:#f3e1b4;">${nextMain.daysLeft === 0 ? tr('اليوم', 'Today') : (isEn() ? `In ${nextMain.daysLeft} days` : `بعد ${nextMain.daysLeft} يوماً`)}</span>
           </div>
           <div class="ecl-top">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:1.12rem;font-weight:800;color:#fff;">${nextMain.title}</div>
+              <div style="font-size:1.12rem;font-weight:800;color:#fff;">${isEn() ? eclTitleEn(nextMain) : nextMain.title}</div>
               <div style="font-size:0.75rem;color:#d8b770;font-weight:700;margin-top:3px;">${h.str}</div>
               <div style="font-size:0.72rem;opacity:0.78;margin-top:1px;">${fmtGSY(nextMain.dObj)}</div>
             </div>
             ${eclIconSvg(nextMain, true)}
           </div>
           <div class="ecl-mgrid">
-            <div class="ecl-mbox"><span>البداية</span><strong dir="ltr">${nextMain.startJD ? fmtJDTime(nextMain.startJD, nextMain.tz) : '--'}</strong></div>
-            <div class="ecl-mbox"><span>الذروة (${S.cn})</span><strong dir="ltr">${fmtJDTime(nextMain.jd, nextMain.tz)}</strong></div>
-            <div class="ecl-mbox"><span>النهاية</span><strong dir="ltr">${nextMain.endJD ? fmtJDTime(nextMain.endJD, nextMain.tz) : '--'}</strong></div>
+            <div class="ecl-mbox"><span>${tr('البداية', 'Start')}</span><strong dir="ltr">${nextMain.startJD ? fmtJDTime(nextMain.startJD, nextMain.tz) : '--'}</strong></div>
+            <div class="ecl-mbox"><span>${tr('الذروة', 'Peak')} (${cityName()})</span><strong dir="ltr">${fmtJDTime(nextMain.jd, nextMain.tz)}</strong></div>
+            <div class="ecl-mbox"><span>${tr('النهاية', 'End')}</span><strong dir="ltr">${nextMain.endJD ? fmtJDTime(nextMain.endJD, nextMain.tz) : '--'}</strong></div>
           </div>
-          <div class="adv-only" style="font-size:0.71rem;color:rgba(243,239,230,0.8);text-align:center;">الارتفاع: <strong dir="ltr">${nextMain.alt > 0 ? Math.round(nextMain.alt) + '°' : '--'}</strong> · ${metricTxt}${centStr}${nextMain.partialVis ? ` · يُرى محلياً: <strong dir="ltr">${fmtJDTime(nextMain.visStartJD, nextMain.tz)}–${fmtJDTime(nextMain.visEndJD, nextMain.tz)}</strong> (${fmtDur(nextMain.visMins)})` : ''}</div>
-          <button id="btn-ecl-ics" type="button" class="ecl-btn">إضافة للتقويم (.ics) — تذكير قبل ساعة</button>
+          <div class="adv-only" style="font-size:0.71rem;color:rgba(243,239,230,0.8);text-align:center;">${tr('الارتفاع:', 'Alt:')} <strong dir="ltr">${nextMain.alt > 0 ? Math.round(nextMain.alt) + '°' : '--'}</strong> · ${metricTxt}${centStr}${nextMain.partialVis ? ` · ${tr('يُرى محلياً:', 'Visible:')} <strong dir="ltr">${fmtJDTime(nextMain.visStartJD, nextMain.tz)}–${fmtJDTime(nextMain.visEndJD, nextMain.tz)}</strong> (${fmtDur(nextMain.visMins)})` : ''}</div>
+          <button id="btn-ecl-ics" type="button" class="ecl-btn">${tr('إضافة للتقويم (.ics) — تذكير قبل ساعة', 'Add to Calendar (.ics) — 1h Reminder')}</button>
         </div>`);
         on('btn-ecl-ics', 'click', () => exportEclipseICS(eclHeroEvent));
       } else {
@@ -5617,11 +5994,11 @@ const SHARED_HORIZONS = [
       const penBtn = $('btn-ecl-pen');
       if (penBtn) {
         penBtn.classList.toggle('active', hideP);
-        penBtn.textContent = hideP ? 'شبه الظلي مخفي ✓' : 'إخفاء شبه الظلي';
+        penBtn.textContent = hideP ? tr('شبه الظلي مخفي ✓', 'Penumbral Hidden ✓') : tr('إخفاء شبه الظلي', 'Hide Penumbral');
       }
       const filtered = (isLoc ? all.filter(e => e.vis) : all).filter(e => !hideP || !e.penumbral);
       const shown = isSimpEcl ? filtered.slice(0, 3) : filtered;
-      txt('ecl-cnt', isSimpEcl ? `أقرب ${shown.length}` : `${shown.length} حدثاً`);
+      txt('ecl-cnt', isSimpEcl ? (isEn() ? `Next ${shown.length}` : `أقرب ${shown.length}`) : (isEn() ? `${shown.length} events` : `${shown.length} حدثاً`));
       if (!shown.length) {
         htm('ecl-list', '<div class="ast-row"><div class="ast-d" style="text-align:center;">لا توجد أحداث مرئية في هذه المدينة خلال ١٠ سنوات.</div></div>');
         return;
@@ -5656,17 +6033,60 @@ const SHARED_HORIZONS = [
       }).join(''));
     }
 
+    const ANWAA_SEASON_EN = { 'الشتاء':'Winter', 'الربيع':'Spring', 'الصيف':'Summer', 'الخريف':'Autumn' };
+    const ANWAA_COMMON_EN = {
+      'المربعانية':'Marba’aniyah', 'الشبط':'Al-Shabat', 'العقارب':'Al-Aqrab',
+      'الحميمين':'Al-Hamimayn', 'الأذرعة':'Al-Adhri’ah', 'الثريا':'Al-Thurayya',
+      'التربيع':'Al-Tarbi’', 'الجوزاء':'Al-Jawza', 'المرزم':'Al-Mirzam',
+      'الكليبين':'Al-Kulaibayn', 'سهيل':'Suhail', 'الوسم':'Al-Wasm'
+    };
+    const ANWAA_STAR_EN = {
+      'الشولة':['Al-Shawlah','Jan 2','Peak winter cold, frost & morning fog'],
+      'النعائم':['Al-Na’a’im','Jan 15','Severe dry winter cold'],
+      'البلدة':['Al-Baldah','Jan 28','Intense winter chill'],
+      'سعد الذابح':['Sa’d al-Dhabih','Feb 10','Sap rises in trees; desert greenery begins'],
+      'سعد بلع':['Sa’d Bula’','Feb 23','Frequent rain; occasional late cold snaps'],
+      'سعد السعود':['Sa’d al-Su’ud','Mar 8','Mild weather; grass & truffles flourish'],
+      'سعد الأخبية':['Sa’d al-Akhbiyah','Mar 21','Warmer days; trees bloom'],
+      'المقدم':['Al-Muqaddam','Apr 3','Variable spring winds; bird migration'],
+      'المؤخر':['Al-Mu’akhkhar','Apr 16','Heavy spring showers if rain falls'],
+      'الرشاء':['Al-Risha','Apr 29','Active winds & late spring showers'],
+      'الشرطين':['Al-Sharatayn','May 12','Warming trend with dusty winds'],
+      'البطين':['Al-Butayn','May 25','Early summer heat begins'],
+      'الثريا':['Al-Thurayya','Jun 7','Intense heat & dry summer winds'],
+      'الدبران':['Al-Dabaran','Jun 20','Summer solstice; intense midday sun'],
+      'الهقعة':['Al-Haq’ah','Jul 3','Peak summer heat & hot simoom winds'],
+      'الهنعة':['Al-Han’ah','Jul 16','Hottest period of summer'],
+      'الذراع':['Al-Dhira’','Jul 29','Extreme heat with dust & light humidity'],
+      'النثرة':['Al-Nathrah','Aug 11','Evenings begin to soften slightly'],
+      'الطرفة':['Al-Tarfah','Aug 24','Cooler nights while days remain hot'],
+      'الجبهة':['Al-Jabhah','Sep 6','First autumn star; milder nights'],
+      'الزبرة':['Al-Zubrah','Sep 20','Nights grow noticeably cooler'],
+      'الصرفة':['Al-Sarfah','Oct 3','Summer heat departs'],
+      'العواء':['Al-Awwa','Oct 16','First Wasm star; rains nourish desert flora'],
+      'السماك':['Al-Simak','Oct 29','Cooler air with good rainfall chances'],
+      'الغفر':['Al-Ghafr','Nov 11','Increasing autumn coolness'],
+      'الزبانا':['Al-Zubana','Nov 24','Transition from autumn to winter'],
+      'الإكليل':['Al-Iklil','Dec 7','Start of winter Marba’aniyah & cold rain'],
+      'القلب':['Al-Qalb','Dec 20','Winter solstice; cold winds, fog & clouds']
+    };
+    const anwSeason = s => isEn() ? (ANWAA_SEASON_EN[s] || s) : s;
+    const anwCommon = c => isEn() ? (ANWAA_COMMON_EN[c] || c) : c;
+    const anwStar   = st => isEn() ? ((ANWAA_STAR_EN[st] && ANWAA_STAR_EN[st][0]) || st) : st;
+    const anwStart  = (st, fb) => isEn() ? ((ANWAA_STAR_EN[st] && ANWAA_STAR_EN[st][1]) || fb) : fb;
+    const anwDesc   = (st, fb) => isEn() ? ((ANWAA_STAR_EN[st] && ANWAA_STAR_EN[st][2]) || fb) : fb;
+
     function renderAnwaaGuide() {
       const cur = calcAnwaa(selD);
-      txt('anw-badge', `${cur.common} · ${cur.star}`);
+      txt('anw-badge', `${anwCommon(cur.common)} · ${anwStar(cur.star)}`);
       const acc = $('anw-acc');
       if (!acc || !acc.open) return;
-      htm('anw-now-box', `<div class="ast-item gold"><div><strong>النجم الحالي: ${cur.common} — ${cur.star} (${cur.season})</strong><small>اليوم ${cur.dayNum} من ${cur.len} (دخل ${cur.startLbl}) · ${cur.desc}</small></div><span class="pill p-gold">${cur.dayNum}/${cur.len}</span></div>`);
+      htm('anw-now-box', `<div class="ast-item gold"><div><strong>${tr('النجم الحالي:', 'Current Star:')} ${anwCommon(cur.common)} — ${anwStar(cur.star)} (${anwSeason(cur.season)})</strong><small>${isEn() ? `Day ${cur.dayNum} of ${cur.len} (started ${anwStart(cur.star, cur.startLbl)}) · ${anwDesc(cur.star, cur.desc)}` : `اليوم ${cur.dayNum} من ${cur.len} (دخل ${cur.startLbl}) · ${cur.desc}`}</small></div><span class="pill p-gold">${cur.dayNum}/${cur.len}</span></div>`);
       // Display in traditional table order starting from التربيع (الدبران — 20 June) as in page 50
       const ordered = ANWAA_STARS.slice(13).concat(ANWAA_STARS.slice(0, 13));
       htm('anw-body', ordered.map(st => {
         const isCur = (st[2] === cur.star);
-        return `<tr class="${isCur ? 'today-r' : ''}"><td><strong>${st[1]}</strong><div style="font-size:0.65rem;color:var(--muted);">${st[0]}</div></td><td><strong>${st[2]}</strong></td><td>${st[6]}</td><td>${st[5]} ي</td><td style="white-space:normal;min-width:170px;">${st[7]}</td></tr>`;
+        return `<tr class="${isCur ? 'today-r' : ''}"><td><strong>${anwCommon(st[1])}</strong><div style="font-size:0.65rem;color:var(--muted);">${anwSeason(st[0])}</div></td><td><strong>${anwStar(st[2])}</strong></td><td>${anwStart(st[2], st[6])}</td><td>${st[5]}${isEn() ? 'd' : ' ي'}</td><td style="white-space:normal;min-width:170px;">${anwDesc(st[2], st[7])}</td></tr>`;
       }).join(''));
     }
 
@@ -5702,7 +6122,7 @@ const SHARED_HORIZONS = [
       const inTrop = tIdx === 7, inSid = sIdx === 7;
       const zb = $('zw-badge');
       if (zb) {
-        zb.textContent = `${ZODIAC[tIdx]} · ${Math.round(tDeg)}°`;
+        zb.textContent = `${zodiacName(tIdx)} · ${Math.round(tDeg)}°`;
         zb.className = `pill ${inTrop ? 'p-err' : (inSid ? 'p-gold' : 'p-pri')}`;
       }
       const acc = $('zw-acc');
@@ -5725,14 +6145,15 @@ const SHARED_HORIZONS = [
           const fillT = isScT ? 'rgba(190,90,90,0.28)' : (isActT ? 'var(--primary-soft)' : 'var(--card)');
           const [lx, ly] = pt((R1 + R2) / 2, mid);
           outParts += `<path d="${arcSector(R1, R2, a1, a2)}" fill="${fillT}" stroke="var(--border)" stroke-width="1"/>`;
-          outParts += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="${isScT || isActT ? '800' : '600'}" fill="${isScT ? 'var(--err)' : 'var(--text)'}">${ZODIAC[i]}</text>`;
+          const zLblW = isEn() ? zodiacName(i).slice(0, 3) : ZODIAC[i];
+          outParts += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="${isScT || isActT ? '800' : '600'}" fill="${isScT ? 'var(--err)' : 'var(--text)'}">${zLblW}</text>`;
 
           const sa1 = fxA(a1 + ay), sa2 = fxA(a2 + ay), smid = fxA(mid + ay);
           const isScS = i === 7, isActS = i === sIdx;
           const fillS = isScS ? 'rgba(184,145,70,0.34)' : (isActS ? 'var(--gold-soft)' : 'var(--soft)');
           const [slx, sly] = pt((R2 + R3) / 2, smid);
           inParts += `<path d="${arcSector(R2, R3, sa1, sa2)}" fill="${fillS}" stroke="var(--border)" stroke-width="1"/>`;
-          inParts += `<text x="${slx.toFixed(1)}" y="${(sly + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="${isScS || isActS ? '800' : '600'}" fill="${isScS ? 'var(--gold-dark)' : 'var(--muted)'}">${ZODIAC[i]}</text>`;
+          inParts += `<text x="${slx.toFixed(1)}" y="${(sly + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="${isScS || isActS ? '800' : '600'}" fill="${isScS ? 'var(--gold-dark)' : 'var(--muted)'}">${zLblW}</text>`;
         }
         // Overlap highlight ring at boundary between R2-3 and R2+3 for [210+ay, 240]
         const ovArc = arcSector(R2 + 3.5, R2 - 3.5, 210 + ay, 240);
@@ -5748,24 +6169,24 @@ const SHARED_HORIZONS = [
           <path d="${ovArc}" fill="var(--err)" opacity="0.55"/>
           <circle cx="${cx}" cy="${cy}" r="${R3}" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2"/>
           <line x1="${ex1.toFixed(1)}" y1="${ey1.toFixed(1)}" x2="${ex2.toFixed(1)}" y2="${ey2.toFixed(1)}" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
-          <text x="${(cx + R1 - 14).toFixed(1)}" y="${(cy - 5).toFixed(1)}" font-size="8" font-weight="800" fill="var(--gold-dark)" text-anchor="end">0° اعتدال</text>
+          <text x="${(cx + R1 - 14).toFixed(1)}" y="${(cy - 5).toFixed(1)}" font-size="8" font-weight="800" fill="var(--gold-dark)" text-anchor="end">${tr('0° اعتدال', '0° Vernal')}</text>
           <line x1="${cx}" y1="${cy}" x2="${mxOut.toFixed(1)}" y2="${myOut.toFixed(1)}" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="3 3"/>
           <circle cx="${mxIn.toFixed(1)}" cy="${myIn.toFixed(1)}" r="3.2" fill="var(--gold)"/>
           <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="10" fill="var(--hero)" stroke="var(--gold)" stroke-width="2.2"/>
           <path d="M ${(mx + 1.5).toFixed(1)} ${(my - 5).toFixed(1)} A 5.2 5.2 0 1 0 ${(mx + 1.5).toFixed(1)} ${(my + 5).toFixed(1)} A 3.8 5.2 0 1 1 ${(mx + 1.5).toFixed(1)} ${(my - 5).toFixed(1)} Z" fill="#f3efe6"/>
-          <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">طول القمر (λ)</text>
+          <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">${tr('طول القمر (λ)', 'Moon Lon (λ)')}</text>
           <text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--primary)" dir="ltr">${lam.toFixed(1)}°</text>
-          <text x="${cx}" y="${cy + 25}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--gold-dark)">${isLive ? 'موضع اليوم' : zwHijri.sh}</text>`;
+          <text x="${cx}" y="${cy + 25}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--gold-dark)">${isLive ? tr('موضع اليوم', 'Today') : zwHijri.sh}</text>`;
       }
 
-      txt('zw-date-bar', `${isLive ? 'موضع اليوم · ' : ''}${zwHijri.str} · ${fmtGS(zwDateObj)} · ${zwTimeStr}`);
+      txt('zw-date-bar', `${isLive ? tr('موضع اليوم · ', 'Today · ') : ''}${zwHijri.str} · ${fmtGS(zwDateObj)} · ${zwTimeStr}`);
       if ($('zw-rng')) $('zw-rng').value = lam.toFixed(1);
-      txt('zw-lon-lbl', `طول القمر (λ): ${lam.toFixed(1)}°${isLive ? ' (اليوم)' : ''}`);
-      txt('zw-ay-lbl', `الإزاحة (الأيانامسا): ${ay.toFixed(1)}°`);
+      txt('zw-lon-lbl', `${tr('طول القمر (λ):', 'Moon Lon (λ):')} ${lam.toFixed(1)}°${isLive ? tr(' (اليوم)', ' (Today)') : ''}`);
+      txt('zw-ay-lbl', `${tr('الإزاحة (الأيانامسا):', 'Ayanamsa:')} ${ay.toFixed(1)}°`);
 
       htm('zw-cards',
-        `<div class="ast-mcard ${inTrop ? 'warn' : ''}"><span>الحلقة الخارجية · الفلكي (الاعتدالي)</span><strong>${ZODIAC[tIdx]} (${tDeg.toFixed(1)}°)</strong><small>${inTrop ? 'داخل العقرب الفلكي ✓' : 'خارج العقرب الفلكي'}</small></div>
-         <div class="ast-mcard" style="${inSid ? 'background:var(--gold-soft);border-color:var(--gold);' : ''}"><span>الحلقة الداخلية · البرج النجمي</span><strong style="${inSid ? 'color:var(--gold-dark);' : ''}">${ZODIAC[sIdx]} (${sDeg.toFixed(1)}°)</strong><small>${inSid ? 'داخل العقرب النجمي ✓' : 'خارج العقرب النجمي'}</small></div>`
+        `<div class="ast-mcard ${inTrop ? 'warn' : ''}"><span>${tr('الحلقة الخارجية · الفلكي (الاعتدالي)', 'Outer Ring · Tropical')}</span><strong>${zodiacName(tIdx)} (${tDeg.toFixed(1)}°)</strong><small>${inTrop ? tr('داخل العقرب الفلكي ✓', 'In Tropical Scorpio ✓') : tr('خارج العقرب الفلكي', 'Outside Tropical Scorpio')}</small></div>
+         <div class="ast-mcard" style="${inSid ? 'background:var(--gold-soft);border-color:var(--gold);' : ''}"><span>${tr('الحلقة الداخلية · البرج النجمي', 'Inner Ring · Sidereal')}</span><strong style="${inSid ? 'color:var(--gold-dark);' : ''}">${zodiacName(sIdx)} (${sDeg.toFixed(1)}°)</strong><small>${inSid ? tr('داخل العقرب النجمي ✓', 'In Sidereal Scorpio ✓') : tr('خارج العقرب النجمي', 'Outside Sidereal Scorpio')}</small></div>`
       );
 
       let stMsg = 'القمر خارج العقرب في كلا النظامين — اسحب القمر على الدائرة أو حرّك الشريط للمعاينة.';
@@ -5793,30 +6214,31 @@ const SHARED_HORIZONS = [
         mMk.style.opacity = mn.vis ? '1' : (mn.up ? '0.35' : '0.18');
       }
       if (sn.up && mn.vis) {
-        txt('q-sun-info', `☀ الشمس: سمت ${Math.round(sn.az)}° (${Math.round(sn.alt)}°) · ☾ القمر: سمت ${Math.round(mn.az)}° (${Math.round(mn.alt)}°)`);
+        txt('q-sun-info', isEn() ? `☀ Sun: Az ${Math.round(sn.az)}° (${Math.round(sn.alt)}°) · ☾ Moon: Az ${Math.round(mn.az)}° (${Math.round(mn.alt)}°)` : `☀ الشمس: سمت ${Math.round(sn.az)}° (${Math.round(sn.alt)}°) · ☾ القمر: سمت ${Math.round(mn.az)}° (${Math.round(mn.alt)}°)`);
       } else if (sn.up) {
-        txt('q-sun-info', `الشمس الآن: سمت ${Math.round(sn.az)}° · ارتفاع ${Math.round(sn.alt)}°`);
+        txt('q-sun-info', isEn() ? `Sun now: Az ${Math.round(sn.az)}° · Alt ${Math.round(sn.alt)}°` : `الشمس الآن: سمت ${Math.round(sn.az)}° · ارتفاع ${Math.round(sn.alt)}°`);
       } else if (mn.vis) {
-        txt('q-sun-info', `القمر الآن: سمت ${Math.round(mn.az)}° · ارتفاع ${Math.round(mn.alt)}° · إضاءة ${mn.ill}%`);
+        txt('q-sun-info', isEn() ? `Moon now: Az ${Math.round(mn.az)}° · Alt ${Math.round(mn.alt)}° · Illum ${mn.ill}%` : `القمر الآن: سمت ${Math.round(mn.az)}° · ارتفاع ${Math.round(mn.alt)}° · إضاءة ${mn.ill}%`);
       } else if (mn.up) {
-        txt('q-sun-info', `الشمس غائبة والقمر في المحاق (إضاءة ${mn.ill}%) — غير مرئي`);
+        txt('q-sun-info', isEn() ? `Sun set; Moon is New (${mn.ill}%) — not visible` : `الشمس غائبة والقمر في المحاق (إضاءة ${mn.ill}%) — غير مرئي`);
       } else {
-        txt('q-sun-info', 'الشمس والقمر تحت الأفق حالياً — يتاح التوجيه عند ظهورهما');
+        txt('q-sun-info', tr('الشمس والقمر تحت الأفق حالياً — يتاح التوجيه عند ظهورهما', 'Sun and Moon are currently below the horizon'));
       }
       const relEl = $('q-rel-dir'), gdEl = $('q-align-guide');
-      const refBody = skyAlign === 'moon' ? (mn.vis ? { nm:'القمر', az:mn.az } : null)
-        : (skyAlign === 'sun' ? (sn.up ? { nm:'الشمس', az:sn.az } : null)
-        : (sn.up ? { nm:'الشمس', az:sn.az } : (mn.vis ? { nm:'القمر', az:mn.az } : null)));
+      const sunNm = tr('الشمس', 'the Sun'), moonNm = tr('القمر', 'the Moon');
+      const refBody = skyAlign === 'moon' ? (mn.vis ? { nm:moonNm, az:mn.az } : null)
+        : (skyAlign === 'sun' ? (sn.up ? { nm:sunNm, az:sn.az } : null)
+        : (sn.up ? { nm:sunNm, az:sn.az } : (mn.vis ? { nm:moonNm, az:mn.az } : null)));
       if (relEl) {
         if (refBody) {
           const dRel = (((qBearing - refBody.az) % 360) + 540) % 360 - 180;
           const aRel = Math.round(Math.abs(dRel));
-          const shNow = activeShrine(), shWord = shNow.id === 'kaaba' ? 'القبلة' : `اتجاه ${shNow.sh}`;
+          const shNow = activeShrine(), shWord = isEn() ? (shNow.id === 'kaaba' ? 'Qibla' : shNow.en) : (shNow.id === 'kaaba' ? 'القبلة' : `اتجاه ${shNow.sh}`);
           const relTxt = aRel <= 4
-            ? `${shWord} الآن أمام ${refBody.nm} مباشرةً ✓`
+            ? (isEn() ? `${shWord} is directly toward ${refBody.nm} ✓` : `${shWord} الآن أمام ${refBody.nm} مباشرةً ✓`)
             : (aRel >= 176
-                ? `${shWord} الآن خلف ${refBody.nm} تماماً (مع امتداد الظل)`
-                : `${shWord} الآن على ${dRel > 0 ? 'يمين' : 'يسار'} ${refBody.nm} بـ ${aRel}°`);
+                ? (isEn() ? `${shWord} is directly opposite ${refBody.nm} (along shadow)` : `${shWord} الآن خلف ${refBody.nm} تماماً (مع امتداد الظل)`)
+                : (isEn() ? `${shWord} is ${aRel}° ${dRel > 0 ? 'right' : 'left'} of ${refBody.nm}` : `${shWord} الآن على ${dRel > 0 ? 'يمين' : 'يسار'} ${refBody.nm} بـ ${aRel}°`));
           relEl.textContent = relTxt;
           relEl.classList.remove('hidden');
         } else {
@@ -5825,10 +6247,10 @@ const SHARED_HORIZONS = [
       }
       if (gdEl) {
         if (skyAlign === 'sun' && sn.up) {
-          gdEl.textContent = '١. أبقِ الهاتف أفقياً · ٢. وجّه أعلاه نحو جهة الشمس (ظلك خلفك) · ٣. اتبع سهم الكعبة';
+          gdEl.textContent = tr('١. أبقِ الهاتف أفقياً · ٢. وجّه أعلاه نحو جهة الشمس (ظلك خلفك) · ٣. اتبع سهم الكعبة', '1. Hold phone flat · 2. Point top toward the Sun · 3. Follow the Qibla needle');
           gdEl.classList.remove('hidden');
         } else if (skyAlign === 'moon' && mn.vis) {
-          gdEl.textContent = '١. أبقِ الهاتف أفقياً · ٢. وجّه أعلاه نحو القمر مباشرةً · ٣. اتبع سهم الكعبة';
+          gdEl.textContent = tr('١. أبقِ الهاتف أفقياً · ٢. وجّه أعلاه نحو القمر مباشرةً · ٣. اتبع سهم الكعبة', '1. Hold phone flat · 2. Point top toward the Moon · 3. Follow the Qibla needle');
           gdEl.classList.remove('hidden');
         } else {
           gdEl.classList.add('hidden');
@@ -5839,22 +6261,22 @@ const SHARED_HORIZONS = [
         if (!sn.up) { stopSkyAlign(true); }
         else {
           if ($('c-dial')) $('c-dial').style.transform = `rotate(${(-sn.az).toFixed(1)}deg)`;
-          txt('q-stat', 'وجّه أعلى الهاتف نحو الشمس ☀ (للّحظة الحالية فقط)');
+          txt('q-stat', tr('وجّه أعلى الهاتف نحو الشمس ☀ (للّحظة الحالية فقط)', 'Point top of phone toward the Sun ☀ (live)'));
         }
       } else if (skyAlign === 'moon') {
         if (!mn.vis) { stopSkyAlign(true); }
         else {
           if ($('c-dial')) $('c-dial').style.transform = `rotate(${(-mn.az).toFixed(1)}deg)`;
-          txt('q-stat', 'وجّه أعلى الهاتف نحو القمر ☾ (للّحظة الحالية فقط)');
+          txt('q-stat', tr('وجّه أعلى الهاتف نحو القمر ☾ (للّحظة الحالية فقط)', 'Point top of phone toward the Moon ☾ (live)'));
         }
       }
       if (bs) {
         if (skyAlign === 'sun') {
-          bs.textContent = 'إلغاء محاذاة الشمس'; bs.className = 'btn b-err b-full';
+          bs.textContent = tr('إلغاء محاذاة الشمس', 'Cancel Sun Alignment'); bs.className = 'btn b-err b-full';
         } else if (skyAlign === 'moon') {
-          bs.textContent = 'إلغاء محاذاة القمر'; bs.className = 'btn b-err b-full';
+          bs.textContent = tr('إلغاء محاذاة القمر', 'Cancel Moon Alignment'); bs.className = 'btn b-err b-full';
         } else {
-          bs.textContent = sn.up ? 'محاذاة مع الشمس' : (mn.vis ? 'محاذاة مع القمر' : 'محاذاة بالشمس / القمر');
+          bs.textContent = sn.up ? tr('محاذاة مع الشمس', 'Align with Sun') : (mn.vis ? tr('محاذاة مع القمر', 'Align with Moon') : tr('محاذاة بالشمس / القمر', 'Sun / Moon Align'));
           bs.className = 'btn b-gold b-full';
         }
         bs.style.fontSize = '0.78rem'; bs.style.padding = '0 10px';
@@ -5863,14 +6285,14 @@ const SHARED_HORIZONS = [
         const bothUp = sn.up && mn.vis;
         altBtn.classList.toggle('hidden', !bothUp);
         if (bothUp) {
-          altBtn.textContent = skyAlign === 'moon' ? 'التبديل إلى الشمس ☀' : 'أو المحاذاة مع القمر ☾';
+          altBtn.textContent = skyAlign === 'moon' ? tr('التبديل إلى الشمس ☀', 'Switch to Sun ☀') : tr('أو المحاذاة مع القمر ☾', 'Or align with Moon ☾');
         }
       }
     }
     function startSkyAlign(target) {
       const sn = calcSunNow(), mn = calcMoonNow();
-      if (target === 'sun' && !sn.up) { toast('الشمس تحت الأفق حالياً'); return; }
-      if (target === 'moon' && !mn.vis) { toast(mn.up ? 'القمر في المحاق حالياً وغير مرئي' : 'القمر تحت الأفق حالياً'); return; }
+      if (target === 'sun' && !sn.up) { toast(tr('الشمس تحت الأفق حالياً', 'The Sun is currently below the horizon')); return; }
+      if (target === 'moon' && !mn.vis) { toast(mn.up ? tr('القمر في المحاق حالياً وغير مرئي', 'Moon is currently New and not visible') : tr('القمر تحت الأفق حالياً', 'The Moon is currently below the horizon')); return; }
       stopCompass();
       skyAlign = target;
       const ring = $('c-ring');
@@ -5879,7 +6301,7 @@ const SHARED_HORIZONS = [
         ring.classList.toggle('moon-mode', target === 'moon');
       }
       updateQiblaSky();
-      toast(target === 'sun' ? 'وجّه أعلى الهاتف نحو الشمس مباشرةً' : 'وجّه أعلى الهاتف نحو القمر مباشرةً');
+      toast(target === 'sun' ? tr('وجّه أعلى الهاتف نحو الشمس مباشرةً', 'Point the top of your phone toward the Sun') : tr('وجّه أعلى الهاتف نحو القمر مباشرةً', 'Point the top of your phone toward the Moon'));
     }
     function stopSkyAlign(silent) {
       if (!skyAlign) return;
@@ -5887,7 +6309,7 @@ const SHARED_HORIZONS = [
       skyAlign = '';
       if ($('c-dial') && !compOn) $('c-dial').style.transform = 'rotate(0deg)';
       if ($('c-ring')) { $('c-ring').classList.remove('sun-mode'); $('c-ring').classList.remove('moon-mode'); }
-      if (!compOn) txt('q-stat', 'وضع الاتجاه الثابت');
+      if (!compOn) txt('q-stat', tr('وضع الاتجاه الثابت', 'Static Direction'));
       updateQiblaSky();
       if (!silent) toast(prev === 'moon' ? 'تم إلغاء محاذاة القمر' : 'تم إلغاء محاذاة الشمس');
     }
@@ -5901,7 +6323,7 @@ const SHARED_HORIZONS = [
         return { az, alt };
       };
       const out = [];
-      for (const [target, lbl] of [[qAz, 'اتجه مباشرةً نحو الشمس'], [fxA(qAz + 180), 'اتجه مع امتداد الظل']]) {
+      for (const [target, lbl] of [[qAz, tr('اتجه مباشرةً نحو الشمس', 'Face the Sun directly')], [fxA(qAz + 180), tr('اتجه مع امتداد الظل', 'Face along your shadow')]]) {
         let prevD = null, prevM = null;
         for (let m = 240; m <= 1260; m += 10) {
           const r = sunAzAlt(m);
@@ -6014,11 +6436,13 @@ const SHARED_HORIZONS = [
       if (!vEl) return;
       const isCustom = Boolean(S.wmmText && S.wmmText.trim());
       const sign = res.decl >= 0 ? '+' : '';
-      const dirAr = res.decl >= 0 ? 'شرقاً' : 'غرباً';
+      const dirLblW = res.decl >= 0 ? tr('شرقاً', 'E') : tr('غرباً', 'W');
       vEl.textContent = `${sign}${res.decl.toFixed(2)}°`; vEl.className = 'pill p-ok tab';
       if (apBtn) { apBtn.classList.remove('hidden'); apBtn.dataset.decl = String(Math.round(res.decl)); }
       if (delBtn) delBtn.classList.toggle('hidden', !isCustom);
-      if (nEl) nEl.textContent = `${res.name} (${isCustom ? 'ملف مخصص ' : 'مدمج '}${res.epoch}) · الانحراف في ${S.cn}: ${sign}${res.decl.toFixed(2)}° ${dirAr}${res.outOfRange ? ' (تنبيه: خارج فترة الصلاحية القياسية ٥ سنوات)' : ''}.`;
+      if (nEl) nEl.textContent = isEn()
+        ? `${res.name} (${isCustom ? 'Custom ' : 'Built-in '}${res.epoch}) · Declination in ${cityName()}: ${sign}${res.decl.toFixed(2)}° ${dirLblW}${res.outOfRange ? ' (outside 5-year epoch)' : ''}.`
+        : `${res.name} (${isCustom ? 'ملف مخصص ' : 'مدمج '}${res.epoch}) · الانحراف في ${S.cn}: ${sign}${res.decl.toFixed(2)}° ${dirLblW}${res.outOfRange ? ' (تنبيه: خارج فترة الصلاحية القياسية ٥ سنوات)' : ''}.`;
       const dh = $('wmm-dev-hint');
       if (dh) {
         const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
@@ -6051,13 +6475,15 @@ const SHARED_HORIZONS = [
       if ($('q-needle')) $('q-needle').style.transform = `rotate(${qBearing.toFixed(1)}deg)`;
       if ($('q-cal-in')) $('q-cal-in').value = S.qcal; txt('q-cal-badge', (S.qcal > 0 ? '+' : '') + S.qcal + '°');
       const sq = calcSolarQiblaTimes(cNow.obj, qBearing);
-      const sqTtl = isKaaba ? 'وقت سمت القبلة بالشمس اليوم' : `وقت سمت ${sh.sh} بالشمس اليوم`;
+      const sqTtl = isEn() ? (isKaaba ? "Today's Solar Qibla Time" : `Today's Solar Alignment (${sh.en})`) : (isKaaba ? 'وقت سمت القبلة بالشمس اليوم' : `وقت سمت ${sh.sh} بالشمس اليوم`);
       if (sq.length) {
-        const lines = sq.map(x => `<strong dir="ltr">${fmtM(x.mins)}</strong> (${x.lbl} · ارتفاع ${x.alt}°)`).join('<br>');
-        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small style="color:var(--text);">${lines}</small></div><span class="pill p-ok">بدون بوصلة</span>`);
+        const lines = sq.map(x => `<strong dir="ltr">${fmtM(x.mins)}</strong> (${x.lbl} · ${tr('ارتفاع', 'Alt')} ${x.alt}°)`).join('<br>');
+        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small style="color:var(--text);">${lines}</small></div><span class="pill p-ok">${tr('بدون بوصلة', 'No Compass')}</span>`);
       } else {
-        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small>لا يتقاطع سمت الشمس مع ${tLbl} فوق الأفق اليوم — استخدم زر المحاذاة الحية أو البوصلة.</small></div><span class="pill p-gold">توجيه حي</span>`);
+        htm('q-solar-box', `<div><strong>${sqTtl}</strong><small>${isEn() ? `The Sun does not cross ${tLbl} bearing above the horizon today — use Live Alignment or Compass.` : `لا يتقاطع سمت الشمس مع ${tLbl} فوق الأفق اليوم — استخدم زر المحاذاة الحية أو البوصلة.`}</small></div><span class="pill p-gold">${tr('توجيه حي', 'Live Guide')}</span>`);
       }
+      if (!compOn && !skyAlign) txt('q-stat', tr('وضع الاتجاه الثابت', 'Static Direction'));
+      if (!compOn && $('btn-comp')) $('btn-comp').textContent = tr('تفعيل البوصلة الحية', 'Enable Live Compass');
       renderWMMStatus();
       updateQiblaSky();
     }
@@ -6073,7 +6499,7 @@ const SHARED_HORIZONS = [
       if ($('s-highlat')) $('s-highlat').value = S.highLat || 'seventh';
       const elVal = Math.max(0, Math.min(5000, Math.round(Number(S.elev) || 0)));
       if ($('s-elev')) $('s-elev').value = elVal;
-      txt('elev-dip-lbl', elVal > 0 ? `${elVal} م (-${dipDeg(elVal).toFixed(2)}°)` : '0 م');
+      txt('elev-dip-lbl', elVal > 0 ? `${elVal}${isEn() ? ' m' : ' م'} (-${dipDeg(elVal).toFixed(2)}°)` : (isEn() ? '0 m' : '0 م'));
       if ($('s-atm-en')) $('s-atm-en').checked = Boolean(S.atmRef);
       if ($('atm-box')) $('atm-box').classList.toggle('hidden', !S.atmRef);
       if ($('s-atm-t')) $('s-atm-t').value = Number.isFinite(Number(S.atmTemp)) ? Number(S.atmTemp) : 10;
@@ -6092,9 +6518,9 @@ const SHARED_HORIZONS = [
       if ($('khoei-obs-lon')) $('khoei-obs-lon').value = Number(S.obsLn ?? -70.6).toFixed(1);
       if ($('khoei-obs-preview') && curJur.h === 'shared' && (S.obsMode || 'auto') === 'manual') {
         const hk = getHijri(selD, S.jur), fk = forecast(hk.y, hk.m, S.jur);
-        txt('khoei-obs-preview', `نتيجة ${hk.mn}: ${fk.days} يوماً · غرة القادم: ${fmtGS(fk.nxG)} (${fk.observer && fk.observer.shared ? 'ليل مشترك ✓' : 'خارج الليل المشترك — يُعتمد الأفق المحلي'})`);
+        txt('khoei-obs-preview', isEn() ? `${hMon(hk.m)}: ${fk.days}d · Next 1st: ${fmtGS(fk.nxG)} (${fk.observer && fk.observer.shared ? 'Shared night ✓' : 'No night overlap — using local horizon'})` : `نتيجة ${hk.mn}: ${fk.days} يوماً · غرة القادم: ${fmtGS(fk.nxG)} (${fk.observer && fk.observer.shared ? 'ليل مشترك ✓' : 'خارج الليل المشترك — يُعتمد الأفق المحلي'})`);
       }
-      txt('ho-v', S.hoff > 0 ? `+${S.hoff} يوم` : `${S.hoff} يوم`);
+      txt('ho-v', isEn() ? `${S.hoff > 0 ? '+' : ''}${S.hoff}d` : (S.hoff > 0 ? `+${S.hoff} يوم` : `${S.hoff} يوم`));
       if ($('kh-en')) $('kh-en').checked = S.khEn;
       $('kh-box').classList.toggle('hidden', !S.khEn);
       if ($('kh-d')) $('kh-d').value = S.khD;
@@ -6118,11 +6544,13 @@ const SHARED_HORIZONS = [
       if ($('btn-qah-del')) $('btn-qah-del').classList.toggle('hidden', !hasFile);
       if ($('qah-stat')) {
         if (hasFile) {
-          txt('qah-stat', `تم حفظ الملف (${AdhanPlayer.qahtanFileName}) ويعمل دون إنترنت ✓`);
+          txt('qah-stat', isEn() ? `File saved (${AdhanPlayer.qahtanFileName}) — works offline ✓` : `تم حفظ الملف (${AdhanPlayer.qahtanFileName}) ويعمل دون إنترنت ✓`);
         } else if (S.qahtanUrl && S.qahtanUrl.trim()) {
-          txt('qah-stat', 'سيتم التشغيل من الرابط المباشر المضاف أعلاه.');
+          txt('qah-stat', tr('سيتم التشغيل من الرابط المباشر المضاف أعلاه.', 'Will play from the direct URL entered above.'));
         } else {
-          txt('qah-stat', window.ALAHILLAH_QAHTAN_AUDIO ? 'أذان محمد باقر قحطان محمّل وجاهز ✓' : 'يُحمَّل تلقائياً من qahtan.js عند أول تشغيل ويُحفظ دون إنترنت (أو اختر ملفاً من جهازك).');
+          txt('qah-stat', window.ALAHILLAH_QAHTAN_AUDIO
+            ? tr('أذان محمد باقر قحطان محمّل وجاهز ✓', 'Muhammad Baqir Qahtan Adhan loaded & ready ✓')
+            : tr('يُحمَّل تلقائياً من qahtan.js عند أول تشغيل ويُحفظ دون إنترنت (أو اختر ملفاً من جهازك).', 'Auto-loads from qahtan.js on first play and caches offline (or pick a file from your device).'));
         }
       }
 
@@ -6131,19 +6559,23 @@ const SHARED_HORIZONS = [
       if ($('um-research')) $('um-research').classList.toggle('active', !isSimp);
       txt('ui-mode-badge', isSimp ? tr('الوضع المبسّط','Simple Mode') : tr('وضع الباحث','Researcher Mode'));
       txt('ui-mode-note', isSimp
-        ? 'واجهة يومية هادئة (مع إبقاء الثواني) وتُخفي إعدادات الباحث الثقيلة حتى تطلبها بضغطة زر.'
-        : 'يعرض الزوايا الفلكية وكل أدوات الباحث والمقارنات والإعدادات المتقدمة مفتوحةً.');
+        ? tr('واجهة يومية هادئة (مع إبقاء الثواني) وتُخفي إعدادات الباحث الثقيلة حتى تطلبها بضغطة زر.', 'Calm daily interface (keeping seconds) that hides heavy researcher tools until requested.')
+        : tr('يعرض الزوايا الفلكية وكل أدوات الباحث والمقارنات والإعدادات المتقدمة مفتوحةً.', 'Shows astronomical angles, researcher tools, comparisons, and advanced settings open.'));
       S.preset = detectPreset();
       if ($('s-preset')) $('s-preset').value = S.preset;
       if ($('s-sec')) $('s-sec').checked = Boolean(S.showSec);
       if ($('s-scmode')) $('s-scmode').value = S.scMode || 'trop';
       if ($('s-midmode')) $('s-midmode').value = (S.midMode === 'fajr' || S.midMode === 'sunrise') ? S.midMode : 'auto';
       const em = effMidMode(S), isAutoM = (S.midMode !== 'fajr' && S.midMode !== 'sunrise');
-      txt('jur-mid-note', `منتصف الليل الشرعي: ${em === 'sunrise' ? 'من الغروب إلى الشروق' : 'من الغروب إلى الفجر الصادق'} (${isAutoM ? 'تلقائي حسب المبنى' : 'مخصّص من الإعدادات المتقدمة'}).`);
-      txt('preset-note', S.isMin ? `المعيار الحالي يعتمد العشاء بعد الغروب بـ ${S.isMin} دقيقة (و١٢٠ دقيقة في رمضان)، وتعديل زاوية العشاء يعيده لحساب الزاوية.` : 'اختيار المعيار يضبط زوايا الفجر والمغرب والعشاء تلقائياً، ويمكنك تعديل أي زاوية يدوياً أدناه.');
+      txt('jur-mid-note', isEn()
+        ? `Islamic Midnight: ${em === 'sunrise' ? 'Sunset to Sunrise' : 'Sunset to True Fajr'} (${isAutoM ? 'auto per method' : 'custom from Advanced Settings'}).`
+        : `منتصف الليل الشرعي: ${em === 'sunrise' ? 'من الغروب إلى الشروق' : 'من الغروب إلى الفجر الصادق'} (${isAutoM ? 'تلقائي حسب المبنى' : 'مخصّص من الإعدادات المتقدمة'}).`);
+      txt('preset-note', S.isMin
+        ? (isEn() ? `Current standard sets Isha ${S.isMin} min after Sunset (120 min in Ramadan); editing the Isha angle switches back to angle mode.` : `المعيار الحالي يعتمد العشاء بعد الغروب بـ ${S.isMin} دقيقة (و١٢٠ دقيقة في رمضان)، وتعديل زاوية العشاء يعيده لحساب الزاوية.`)
+        : tr('اختيار المعيار يضبط زوايا الفجر والمغرب والعشاء تلقائياً، ويمكنك تعديل أي زاوية يدوياً أدناه.', 'Selecting a standard sets Fajr, Maghrib, and Isha angles automatically; you can fine-tune any angle below.'));
       $('fa-in').value = S.fa.toFixed(1); $('ma-in').value = S.ma.toFixed(1);
       $('ia-in').value = S.ia.toFixed(1); $('is-in').value = S.is.toFixed(1);
-      txt('im-p-lbl', `-${S.ip} د`);
+      txt('im-p-lbl', isEn() ? `-${S.ip}m` : `-${S.ip} د`);
       $('f150').classList.toggle('active', Math.abs(S.fa - 15.0) < 0.05);
       $('f155').classList.toggle('active', Math.abs(S.fa - 15.5) < 0.05);
       $('f160').classList.toggle('active', Math.abs(S.fa - 16.0) < 0.05);
@@ -6152,7 +6584,7 @@ const SHARED_HORIZONS = [
       $('m40').classList.toggle('active', Math.abs(S.ma - 4.0) < 0.05);
       $('m00').classList.toggle('active', S.ma <= 0.05);
 
-      htm('off-grid', [['fajr','الفجر الصادق'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']].map(o => {
+      htm('off-grid', [['fajr',tr('الفجر الصادق','True Fajr')],['sunrise',tr('الشروق','Sunrise')],['dhuhr',tr('الظهر','Dhuhr')],['asr',tr('العصر','Asr')],['maghrib',tr('المغرب','Maghrib')],['isha',tr('العشاء','Isha')]].map(o => {
         const v = S.off[o[0]] || 0;
         return `<div class="abox" style="padding:8px 10px;"><div class="row"><span style="font-size:0.76rem;font-weight:700;">${o[1]}</span><div class="row-g"><button type="button" class="chip" data-ok="${o[0]}" data-od="-1">-</button><strong dir="ltr" style="min-width:20px;text-align:center;font-size:0.78rem;">${v>0?'+'+v:v}</strong><button type="button" class="chip" data-ok="${o[0]}" data-od="1">+</button></div></div></div>`;
       }).join(''));
@@ -6173,12 +6605,14 @@ const SHARED_HORIZONS = [
       if ($('fc-kind-fa')) $('fc-kind-fa').classList.toggle('active', isFajr);
       if ($('fc-kind-ma')) $('fc-kind-ma').classList.toggle('active', !isFajr);
       txt('fc-desc', isFajr
-        ? 'سجّل وقت تبيّن الخيط الأبيض بالعين في موقع مظلم، ليحسب التطبيق زاوية انخفاض الشمس ويفحص تأثير القمر تلقائياً.'
-        : 'سجّل وقت زوال الحمرة المشرقية بالعين، ليحسب التطبيق زاوية انخفاض الشمس ويفحص تأثير القمر تلقائياً.');
-      txt('fc-time-lbl', isFajr ? 'وقت التبيّن (صباحاً)' : 'وقت زوال الحمرة (مساءً)');
+        ? tr('سجّل وقت تبيّن الخيط الأبيض بالعين في موقع مظلم، ليحسب التطبيق زاوية انخفاض الشمس ويفحص تأثير القمر تلقائياً.', 'Record the time True Fajr becomes visible in a dark site to compute solar depression and check lunar glare.')
+        : tr('سجّل وقت زوال الحمرة المشرقية بالعين، ليحسب التطبيق زاوية انخفاض الشمس ويفحص تأثير القمر تلقائياً.', 'Record when eastern redness fades to compute Maghrib solar depression and check lunar glare.'));
+      txt('fc-time-lbl', isFajr ? tr('وقت التبيّن (صباحاً)', 'Sighting Time (AM)') : tr('وقت زوال الحمرة (مساءً)', 'Redness Fade Time (PM)'));
       if (!dEl.value) dEl.value = toISO(cNow.obj);
       if (!tEl.value) {
-        pEl.textContent = isFajr ? 'أدخل وقت تبيّن الفجر الصادق لحساب زاوية انخفاض الشمس المقابلة.' : 'أدخل وقت زوال الحمرة المشرقية لحساب زاوية المغرب المقابلة.';
+        pEl.textContent = isFajr
+          ? tr('أدخل وقت تبيّن الفجر الصادق لحساب زاوية انخفاض الشمس المقابلة.', 'Enter True Fajr time to calculate the solar depression angle.')
+          : tr('أدخل وقت زوال الحمرة المشرقية لحساب زاوية المغرب المقابلة.', 'Enter Maghrib time to calculate the solar depression angle.');
         pEl.style.color = 'var(--muted)'; return;
       }
       const r = calcSunDepAt(dEl.value, tEl.value, S);
@@ -6213,9 +6647,10 @@ const SHARED_HORIZONS = [
       const sd = useSet.length >= 2 ? Math.sqrt(useSet.reduce((a, b) => a + Math.pow(b.dep - avg, 2), 0) / (useSet.length - 1)) : null;
       const badge = $('fcal-badge');
       if (badge) {
-        if (!allObs.length) badge.textContent = '0 رصد';
-        else if (avg !== null) badge.textContent = `${allObs.length} رصد · ${avg.toFixed(1)}°`;
-        else badge.textContent = `${allObs.length} رصد`;
+        const obsW = tr('رصد', 'obs');
+        if (!allObs.length) badge.textContent = `0 ${obsW}`;
+        else if (avg !== null) badge.textContent = `${allObs.length} ${obsW} · ${avg.toFixed(1)}°`;
+        else badge.textContent = `${allObs.length} ${obsW}`;
       }
       updateFajrCalPreview();
       const stBox = $('fc-stats'), lsBox = $('fc-list');
@@ -6279,7 +6714,7 @@ const SHARED_HORIZONS = [
       }));
     }
 
-    function renderAll() { applyTheme(); applyLang(); renderToday(); renderAhillah(); renderQibla(); renderSettings(); }
+    function renderAll() { applyTheme(); applyLang(); renderToday(); renderAhillah(); renderQibla(); renderSettings(); if (typeof NativeAdhan !== 'undefined' && NativeAdhan.isNative()) NativeAdhan.syncUI(); }
 
     // 9. INTERACTIONS
     function stopCompass() {
@@ -6288,12 +6723,12 @@ const SHARED_HORIZONS = [
       window.removeEventListener('deviceorientationabsolute', onOrient, true);
       window.removeEventListener('deviceorientation', onOrient, true);
       compOn = false; hasAbsOrient = false; compGotData = false; compSmooth = null; compDialAng = 0; relWarnShown = false;
-      txt('q-stat', 'وضع الاتجاه الثابت');
+      txt('q-stat', tr('وضع الاتجاه الثابت', 'Static Direction'));
       if ($('q-align-guide')) $('q-align-guide').classList.add('hidden');
       if ($('c-dial')) { $('c-dial').style.transition = 'transform 0.18s ease-out'; $('c-dial').style.transform = 'rotate(0deg)'; }
       if ($('c-ring')) $('c-ring').classList.remove('ok');
       const bc = $('btn-comp');
-      if (bc) { bc.textContent = 'تفعيل البوصلة الحية'; bc.className = 'btn b-pri b-full'; bc.style.fontSize = '0.78rem'; bc.style.padding = '0 10px'; }
+      if (bc) { bc.textContent = tr('تفعيل البوصلة الحية', 'Enable Live Compass'); bc.className = 'btn b-pri b-full'; bc.style.fontSize = '0.78rem'; bc.style.padding = '0 10px'; }
     }
     function switchTab(t) {
       if (t !== 'qibla') { stopCompass(); stopSkyAlign(true); }
@@ -6545,7 +6980,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.26.1', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.27.5', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -6972,7 +7407,7 @@ const SHARED_HORIZONS = [
     function renderConverter() {
       initConverterInputs();
       const j = JURISTS[S.jur] || JURISTS.sistani;
-      txt('conv-jur-sub', `وفق مبنى ${j.n} (${S.cn})`);
+      txt('conv-jur-sub', isEn() ? `Per ${jurName(S.jur)} (${cityName()})` : `وفق مبنى ${j.n} (${S.cn})`);
       const isG2H = convMode === 'g2h';
       if ($('cv-m-g2h')) $('cv-m-g2h').classList.toggle('active', isG2H);
       if ($('cv-m-h2g')) $('cv-m-h2g').classList.toggle('active', !isG2H);
@@ -7001,7 +7436,7 @@ const SHARED_HORIZONS = [
       htm('cv-out', `
         <div class="row"><strong style="font-size:0.95rem;color:var(--primary);">${isG2H ? h.str : fmtG(dObj)}</strong><span class="pill ${af.badgeCls}">${af.badge}</span></div>
         <div class="sub" style="font-weight:700;color:var(--text);">${isG2H ? fmtG(dObj) : h.str}</div>
-        <div class="sub">القمر: ${mp.name} (${mp.illPct}%) · البرج: ${af.tropName} · الطالع: ${af.anw.common} (${af.anw.star})</div>
+        <div class="sub">${tr('القمر:', 'Moon:')} ${mp.name} (${mp.illPct}%) · ${tr('البرج:', 'Sign:')} ${af.tropName} · ${tr('الطالع:', 'Star:')} ${anwCommon(af.anw.common)} (${anwStar(af.anw.star)})</div>
         ${occTxt}${warnHtml}
       `);
     }
@@ -7284,7 +7719,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.26.1';
+      const sw = `const CACHE = 'alahillah-v3.27.5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7365,7 +7800,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
         jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
-        version: 'v3.26.1'
+        version: 'v3.27.5'
       };
       if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
@@ -7450,7 +7885,7 @@ self.addEventListener('fetch', e => {
         if (!this.isNative()) return;
         const box = $('ios-noti-box'); if (box) box.classList.remove('hidden');
         const icsCust = $('ics-cust-acc'); if (icsCust) icsCust.classList.remove('adv-only');
-        const webNote = $('ics-web-note'); if (webNote) webNote.textContent = 'تُفعَّل التنبيهات الأصلية تلقائياً أعلاه، ويمكنك أيضاً تصدير ملف .ics للتقويم عند الرغبة.';
+        const webNote = $('ics-web-note'); if (webNote) webNote.textContent = tr('تُفعَّل التنبيهات الأصلية تلقائياً أعلاه، ويمكنك أيضاً تصدير ملف .ics للتقويم عند الرغبة.', 'Native iPhone alerts are active above; you can also export a .ics calendar file if needed.');
         if ($('ios-noti-en')) $('ios-noti-en').checked = Boolean(S.iosNoti);
         if ($('ios-noti-snd')) $('ios-noti-snd').value = S.iosSound || 'adhan.caf';
         if ($('ios-noti-opts')) $('ios-noti-opts').classList.toggle('hidden', !S.iosNoti);
