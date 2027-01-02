@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.26.0" />
+  <link rel="manifest" href="./manifest.json?v=3.26.1" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1374,7 +1374,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.26.0</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.26.1</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -4837,13 +4837,17 @@ const SHARED_HORIZONS = [
           ibEl.style.background = 'rgba(100,166,227,0.28)';
           ibEl.style.color = '#e8f3fc';
         } else if (isConfBorderline) {
-          ibEl.textContent = 'غرة حدّية · متأثرة بالجو';
+          ibEl.textContent = 'رؤية حدّية مساء ٢٩';
           ibEl.style.background = 'rgba(224,138,60,0.32)';
           ibEl.style.color = '#ffe6c7';
-        } else {
-          ibEl.textContent = 'ثقة عالية · واضح فلكياً';
+        } else if (fc.astroOk) {
+          ibEl.textContent = 'رؤية واضحة مساء ٢٩';
           ibEl.style.background = 'rgba(47,163,107,0.28)';
           ibEl.style.color = '#d5f7e6';
+        } else {
+          ibEl.textContent = 'تعذّر الرؤية مساء ٢٩';
+          ibEl.style.background = 'rgba(243,239,230,0.16)';
+          ibEl.style.color = '#e8dfd0';
         }
       }
       const cnEl = $('ist-conf-note');
@@ -5229,10 +5233,12 @@ const SHARED_HORIZONS = [
       const confRowTxt = fc.lk
         ? `مثبّت يدوياً (${fc.days} يوماً) — التثبيت اليدوي مقدّم على التنبؤ الفلكي.`
         : (isLogBord
-            ? `غرة حدّية (V = ${fc.ev.V.toFixed(1)} قرب العتبة ${cThLog}) — النتيجة حساسة للغبار وصفاء الأفق وقد تختلف بيوم.`
-            : `ثقة عالية (واضح فلكياً) — معطيات الهلال بعيدة عن الحدّ الفاصل للعتبة المعتمدة (${j.h === 'makkah' ? 'ولادة ومكث مكة' : 'V = ' + cThLog}).`);
+            ? `رؤية حدّية مساء ٢٩ (V = ${fc.ev.V.toFixed(1)} قرب العتبة ${cThLog}) — النتيجة حساسة للغبار وصفاء الأفق وقد تختلف بيوم.`
+            : (fc.astroOk
+                ? `رؤية واضحة مساء ٢٩ — معطيات الهلال أعلى بوضوح من العتبة المعتمدة (${j.h === 'makkah' ? 'ولادة ومكث مكة' : 'V = ' + cThLog}).`
+                : `تعذّر الرؤية مساء ٢٩ — يُكمل الشهر ٣٠ يوماً حكماً لعدم تحقق شروط الرؤية مساء ٢٩.`));
       const rows = [
-        ['درجة الثقة في التنبؤ', confRowTxt, fc.lk ? 'info' : (isLogBord ? 'warn' : 'ok')],
+        ['تقييم مساء ٢٩ ودرجة الثقة', confRowTxt, fc.lk ? 'info' : (isLogBord ? 'warn' : (fc.astroOk ? 'ok' : 'gold'))],
         ['تاريخ ووقت الاقتران', d.conjTxt, 'gold'],
         [`نتيجة الرؤية المحلية (${S.cn})`, d.locVisTxt, (fc.localEv && (fc.localEv.z === 'A' || fc.localEv.z === 'B')) ? 'ok' : 'warn'],
         ['أفضل موقع رصد معتمد', d.bestSite, 'info'],
@@ -6539,7 +6545,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.26.0', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.26.1', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -7278,7 +7284,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.26.0';
+      const sw = `const CACHE = 'alahillah-v3.26.1';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7359,7 +7365,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
         jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
-        version: 'v3.26.0'
+        version: 'v3.26.1'
       };
       if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
