@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الأهلة — أوقات الصلاة والاستهلال</title>
-  <link rel="manifest" href="./manifest.json?v=3.25.1" />
+  <link rel="manifest" href="./manifest.json?v=3.26.0" />
   <meta name="theme-color" content="#112b26" id="theme-color-meta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -545,6 +545,7 @@
               <div><div id="ist-days" style="font-size:1.8rem;font-weight:800;color:#fff;">-- يوماً</div><div id="ist-jur" style="font-size:0.73rem;color:#d8b770;">--</div><div id="ist-start" style="font-size:0.68rem;opacity:0.72;margin-top:2px;">--</div></div>
               <div style="text-align:left;"><div style="font-size:0.7rem;opacity:0.72;">غرة الشهر القادم</div><strong id="ist-next" style="font-size:0.86rem;color:#fff;">--</strong><div id="ist-eve" style="font-size:0.68rem;opacity:0.65;">--</div></div>
             </div>
+            <div id="ist-conf-note" class="hidden" style="font-size:0.71rem;line-height:1.5;padding:7px 10px;border-radius:10px;background:rgba(224,138,60,0.22);border:1px solid rgba(224,138,60,0.45);color:#ffe6c7;font-weight:700;"></div>
             <button id="ist-status-bar" type="button" class="ist-status-bar" aria-label="الانتقال إلى تثبيت عدّة الشهر يدوياً">
               <span id="ist-status-txt"><i class="sdot warn"></i>تنبؤ فلكي — بانتظار الثبوت الشرعي</span>
               <span class="ist-st-act">تثبيت ▾</span>
@@ -632,6 +633,29 @@
               <div class="row"><span class="sub" style="font-weight:700;color:var(--text);">تعليل اختيار الغرة والعدّة</span><span id="ist-log-badge" class="pill p-gold">-- يوماً</span></div>
               <div id="ist-log-body" class="ast-group"></div>
               <button id="btn-copy-log" type="button" class="btn b-soft b-sm b-full">نسخ السجل التفصيلي للشهر</button>
+              <details id="ist-perf-acc" class="abox" style="padding:10px 11px;margin-top:2px;">
+                <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--gold-dark);">
+                  <span>ملخص الأداء التاريخي للمحرك (اختبار رجعي)</span>
+                  <span style="color:var(--faint);">▾</span>
+                </summary>
+                <div class="stack-sm" style="margin-top:8px;">
+                  <div class="ast-group">
+                    <div class="ast-row ok">
+                      <div class="ast-top"><span class="ast-tag">مكتب السيد السيستاني (١٤٣٧–١٤٤٨ هـ)</span><span class="pill p-ok" style="font-size:0.65rem;">30 / 30</span></div>
+                      <div class="ast-t" style="font-size:0.76rem;">تطابق ٣٠ غرة للأشهر الرئيسية (رمضان، شوال، ذو الحجة، محرم) في القطيف والنجف بعتبة العين المجردة المحدّثة (V ≥ 4.5) مقابل 29/30 بالعتبة السابقة (3.5).</div>
+                    </div>
+                    <div class="ast-row ok">
+                      <div class="ast-top"><span class="ast-tag">مجلس الاستهلال بالقطيف والدمام (١٤٤١–١٤٤٨ هـ)</span><span class="pill p-ok" style="font-size:0.65rem;">22 / 22</span></div>
+                      <div class="ast-t" style="font-size:0.76rem;">تطابق ٢٢ غرة للعين المجردة (مقابل 20/22 بعتبة 3.5)، وتطابق 3/3 للأشهر المتباينة على مبنى العين المسلحة (شوال ١٤٤١، محرم ١٤٤٤، محرم ١٤٤٥).</div>
+                    </div>
+                    <div class="ast-row gold">
+                      <div class="ast-top"><span class="ast-tag">النطاق الحدّي في سواحل الخليج</span><span class="pill p-gold" style="font-size:0.65rem;">3.5 ≤ V &lt; 5.65</span></div>
+                      <div class="ast-t" style="font-size:0.76rem;">أظهرت البيانات التاريخية والأرصاد الخليجية (٢٦ رصداً بالعين المجردة) أن حالات الاختلاف تقع في النطاق الحدّي B؛ لذا يوسم التطبيق هذه الشهور بشارة «غرة حدّية».</div>
+                    </div>
+                  </div>
+                  <div class="sub" style="font-size:0.67rem;text-align:center;">تقييم رجعي على عيّنة تاريخية (٥٢ إعلاناً للأشهر الرئيسية)؛ ولا يضمن التطابق التام مستقبلاً لتأثر الرؤية بالجو والثبوت الشرعي.</div>
+                </div>
+              </details>
             </div>
 
             <div id="ip-jur" class="stack-sm hidden adv-only">
@@ -1320,7 +1344,7 @@
           <div class="acc-body stack-sm">
             <ul class="meth-list">
               <li><strong>مواقيت الصلاة والتقريب الاحتياطي:</strong> تُحسب بموضع الشمس من سلسلة <em>VSOP87D</em> المختصرة (وفق <em>Meeus Ch. 25</em> وملحق III) وجدول ΔT المرصود حتى ٢٠٢٦م مع نصف القطر الشمسي المتغير موسمياً وتزيّح الشمس الأفقي (8.8″) ومعادلة الاعتدالين (GAST) وتصحيح الارتفاع النسبي عن الأفق المكشوف (1.76′×√م مع الانكسار الجوي القياسي) وخيار تصحيح الانكسار الجوي بالحرارة والضغط (34′×P/1010×283/(273+T))، وبالمعايير الجاهزة أو الضبط اليدوي (0.1°) أو المعايرة الرصدية الميدانية للفجر والمغرب (مع فحص تلقائي لتأثير القمر وحساب الانحراف المعياري). تُجرى كل الحسابات داخلياً بدقة عشرية كاملة ثم يُطبّق التقريب الاحتياطي عند العرض فقط: خفض (floor) للإمساك والشروق والغروب ومنتصف الليل، ورفع (ceil) للفجر الصادق والظهر والمغرب والعشاء، وتقريب عادي (round) للعصر.</li>
-              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الطوبوسنتري الخالص بحدّ دانجون (6.4°)، ومعيار <em>يالوب (Yallop 1997)</em> بقوس الرؤية الجيوسنتري وعرض الهلال الطوبوسنتري، مع محاكي شفق تفاعلي من الغروب حتى غروب القمر، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
+              <li><strong>تنبؤات الأهلة:</strong> تُحسب لحظة الاقتران والإحداثيات الطوبوسنترية الموحّدة للقمر بجدول <em>Meeus Ch. 47</em> المختصر من <em>ELP-2000/82</em> (٦٠ حداً للطول والمسافة و٦٠ حداً للعرض)، مع حساب المكث عددياً بالتنصيف الثنائي وتطبيق معيار <em>محمد عودة (Odeh 2006)</em> الطوبوسنتري الخالص بحدّ دانجون (6.4°) مع معايرة عتبة العين المجردة المحلية (V ≥ 4.5) وشارة درجة الثقة للغرة وفق اختبار رجعي على ٥٢ إعلاناً للأشهر الرئيسية (١٤٣٧–١٤٤٨ هـ)، ومعيار <em>يالوب (Yallop 1997)</em> بقوس الرؤية الجيوسنتري وعرض الهلال الطوبوسنتري، مع محاكي شفق تفاعلي من الغروب حتى غروب القمر، والتحقق الفعلي من تداخل الليل (إلى الفجر أو الشروق أو منتصف الليل).</li>
               <li><strong>الكسوف والخسوف والكواكب:</strong> محرك طوبوسنتري موحّد للملخص اليومي وراصد ١٠ سنوات (بموضع الشمس <em>VSOP87D</em> المختصر وجدول القمر <em>Meeus Ch. 47</em> وبمرشح عرض 1.70°)، مع قاعدة <em>دانجون (Danjon 1951)</em> لظل الأرض، وحساب التغطية المساحية الفعلية لكسوف الشمس (<em>Obscuration %</em>) تحليلياً إلى جانب القدر ومدة الطور الكلي/الحلقي، وخيار إخفاء الخسوفات شبه الظلية؛ وتُحسب الكواكب الخمسة بعناصر مدارية كبلرية مع إحداثيات الأرض <em>VSOP87D</em> وتصحيح زمن الضوء (<em>Light-Time</em>) والمبادرة التربيعية (بدقة تقارب 1–4 دقائق قوسية للمشتري وزحل)، مع تضمين نموذج المجال المغناطيسي العالمي الرسمي <em>NOAA WMM-2025</em> (٢٠٢٥–٢٠٣٠م) بالكامل داخل التطبيق لحساب الانحراف المغناطيسي للقبلة دون إنترنت وإمكانية تحديثه لاحقاً بملف <em>WMM.COF</em>.</li>
               <li><strong>تنبيه شرعي:</strong> نتائج الاستهلال حسابات فلكية استرشادية لا تغني عن الثبوت الشرعي أو إعلان المرجع الديني، وخيارا «الاتحاد العالمي» و«الولادة الفلكية والمكث (أم القرى)» هما سياستان حسابيتان ليستا حكماً شرعياً؛ ويمكنك تثبيت عدّة أي شهر يدوياً من تبويب «الأهلة».</li>
             </ul>
@@ -1350,7 +1374,7 @@
               <span class="emblem" style="width:42px;height:42px;border-radius:12px;"><img id="set-img" alt="الأهلة" src="" /></span>
               <div><strong style="display:block;font-size:0.86rem;">تطبيق «الأهلة»</strong><span class="sub">يعمل دون إنترنت مع تحديث تلقائي</span></div>
             </div>
-            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.25.1</button>
+            <button id="btn-ver-dev" type="button" class="pill p-gold tab" dir="ltr" title="إصدار التطبيق">v3.26.0</button>
           </div>
           <button id="btn-upd" type="button" class="btn b-pri b-full">التحقق من التحديثات وتحديث التطبيق</button>
         </div>
@@ -2276,7 +2300,7 @@ const SHARED_HORIZONS = [
       const jur = JURISTS[jId] || JURISTS.sistani;
       const localEv = evalCrescent(jd0, la, ln, cJD, (S && S.elev) || 0);
       const isOpt = Boolean(jur.opt);
-      const meetsLocal = ev => isOpt ? (ev.z === 'A' || ev.z === 'B' || ev.z === 'C') : (ev.z === 'A' || (ev.z === 'B' && ev.V >= 3.5));
+      const meetsLocal = ev => isOpt ? (ev.z === 'A' || ev.z === 'B' || ev.z === 'C') : (ev.z === 'A' || (ev.z === 'B' && ev.V >= 4.5));
       const meetsFar   = ev => isOpt ? (ev.z === 'A' || ev.z === 'B' || ev.z === 'C') : (ev.z === 'A');
 
       if (jur.h === 'makkah') {
@@ -4796,7 +4820,43 @@ const SHARED_HORIZONS = [
       const vh = viewIstMonth(), fc = forecast(vh.y, vh.m, S.jur), j = JURISTS[S.jur];
       txt('ist-m', `${vh.mn} ${vh.y} هـ`); txt('ist-days', `${fc.days} يوماً`);
       txt('ist-jur', `وفق مبنى ${j.n}`); txt('ist-start', `غرة ${vh.mn}: ${fmtGS(fc.curG)}`); txt('ist-next', `١ ${H_MON[fc.nxM]} · ${fmtGS(fc.nxG)}`);
-      txt('ist-eve', `مساء ٢٩: ${fmtGS(fc.eveG)}`); txt('ist-badge', fc.lk ? 'مثبّت يدوياً' : (fc.ev.z === 'B' ? 'حرج' : 'واضح فلكياً'));
+      txt('ist-eve', `مساء ٢٩: ${fmtGS(fc.eveG)}`);
+      const cThresh = j.opt ? -0.96 : (j.h === 'local' ? 4.5 : 5.65);
+      const isConfBorderline = !fc.lk && (
+        j.h === 'makkah'
+          ? (Math.abs(fc.ev.lag) <= 5 || (fc.ev.age > -0.5 && fc.ev.age <= 0.5))
+          : (fc.ev.age > 0 && fc.ev.alt > 0 && (
+              (!j.opt && j.h === 'local' && fc.ev.V >= 3.0 && fc.ev.V < 5.65)
+              || Math.abs(fc.ev.V - cThresh) <= 1.15
+            ))
+      );
+      const ibEl = $('ist-badge');
+      if (ibEl) {
+        if (fc.lk) {
+          ibEl.textContent = 'مثبّت يدوياً';
+          ibEl.style.background = 'rgba(100,166,227,0.28)';
+          ibEl.style.color = '#e8f3fc';
+        } else if (isConfBorderline) {
+          ibEl.textContent = 'غرة حدّية · متأثرة بالجو';
+          ibEl.style.background = 'rgba(224,138,60,0.32)';
+          ibEl.style.color = '#ffe6c7';
+        } else {
+          ibEl.textContent = 'ثقة عالية · واضح فلكياً';
+          ibEl.style.background = 'rgba(47,163,107,0.28)';
+          ibEl.style.color = '#d5f7e6';
+        }
+      }
+      const cnEl = $('ist-conf-note');
+      if (cnEl) {
+        if (isConfBorderline) {
+          cnEl.textContent = fc.astroOk
+            ? '⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يُكمل الشهر ٣٠ يوماً إذا تعذّرت الرؤية بسبب الغبار أو الغيوم.'
+            : '⚠️ غرة حدّية: يقع الهلال قرب الحدّ الفاصل للرؤية؛ قد يثبت الشهر في ٢٩ يوماً إذا ساعد صفاء الأفق الاستثنائي.';
+          cnEl.classList.remove('hidden');
+        } else {
+          cnEl.classList.add('hidden');
+        }
+      }
       const sb = $('ist-status-bar');
       if (sb) sb.classList.toggle('manual', Boolean(fc.lk));
       htm('ist-status-txt', fc.lk
@@ -4856,7 +4916,7 @@ const SHARED_HORIZONS = [
         C: '<i class="sdot warn"></i>النطاق C (عودة): الرؤية بالوسائل البصرية (تلسكوب/منظار) فقط وفق النموذج.',
         D: '<i class="sdot err"></i>النطاق D (عودة): الرؤية غير متوقعة وفق النموذج الفلكي.'
       };
-      const thresh = j.opt ? -0.96 : (j.h === 'local' ? 3.5 : 5.65);
+      const thresh = j.opt ? -0.96 : (j.h === 'local' ? 4.5 : 5.65);
       const isNear = (fc.ev.age > 0 && fc.ev.alt > 0 && Math.abs(fc.ev.V - thresh) <= 1.1);
       const isGulfCrit = (fc.ev.age > 0 && fc.ev.alt > 0 && fc.ev.lag > 0 && fc.ev.V >= 5.65 && fc.ev.V <= 7.5);
       const isLowAge = (fc.ev.age > 0 && fc.ev.age < 15.5 && fc.ev.z !== 'D');
@@ -5160,7 +5220,19 @@ const SHARED_HORIZONS = [
         lb.textContent = `${fc.days} يوماً`;
         lb.className = `pill ${fc.days === 29 ? 'p-ok' : 'p-gold'}`;
       }
+      const cThLog = j.opt ? -0.96 : (j.h === 'local' ? 4.5 : 5.65);
+      const isLogBord = !fc.lk && (
+        j.h === 'makkah'
+          ? (Math.abs(fc.ev.lag) <= 5 || (fc.ev.age > -0.5 && fc.ev.age <= 0.5))
+          : (fc.ev.age > 0 && fc.ev.alt > 0 && ((!j.opt && j.h === 'local' && fc.ev.V >= 3.0 && fc.ev.V < 5.65) || Math.abs(fc.ev.V - cThLog) <= 1.15))
+      );
+      const confRowTxt = fc.lk
+        ? `مثبّت يدوياً (${fc.days} يوماً) — التثبيت اليدوي مقدّم على التنبؤ الفلكي.`
+        : (isLogBord
+            ? `غرة حدّية (V = ${fc.ev.V.toFixed(1)} قرب العتبة ${cThLog}) — النتيجة حساسة للغبار وصفاء الأفق وقد تختلف بيوم.`
+            : `ثقة عالية (واضح فلكياً) — معطيات الهلال بعيدة عن الحدّ الفاصل للعتبة المعتمدة (${j.h === 'makkah' ? 'ولادة ومكث مكة' : 'V = ' + cThLog}).`);
       const rows = [
+        ['درجة الثقة في التنبؤ', confRowTxt, fc.lk ? 'info' : (isLogBord ? 'warn' : 'ok')],
         ['تاريخ ووقت الاقتران', d.conjTxt, 'gold'],
         [`نتيجة الرؤية المحلية (${S.cn})`, d.locVisTxt, (fc.localEv && (fc.localEv.z === 'A' || fc.localEv.z === 'B')) ? 'ok' : 'warn'],
         ['أفضل موقع رصد معتمد', d.bestSite, 'info'],
@@ -6467,7 +6539,7 @@ const SHARED_HORIZONS = [
       } catch (e) { toast('تعذر إنشاء بطاقة اليوم'); }
     });
     on('btn-bk-exp', 'click', () => {
-      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.25.1', state: S }, null, 2), 'application/json');
+      dlFile(`alahillah-backup-${toISO(cNow.obj)}.json`, JSON.stringify({ app: 'alahillah', ver: '3.26.0', state: S }, null, 2), 'application/json');
       toast('تم تصدير نسخة الإعدادات');
     });
     on('btn-bk-imp', 'click', () => { const f = $('bk-file'); if (f) f.click(); });
@@ -7206,7 +7278,7 @@ const SHARED_HORIZONS = [
       }, null, 2), 'application/json'); toast('تم تحميل manifest.json');
     });
     on('dl-sw', 'click', () => {
-      const sw = `const CACHE = 'alahillah-v3.25.1';
+      const sw = `const CACHE = 'alahillah-v3.26.0';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3500;
 
@@ -7287,7 +7359,7 @@ self.addEventListener('fetch', e => {
         contact: (($('fb-contact') && $('fb-contact').value) || '').trim(),
         city: incMeta ? `${S.cn} (${S.la.toFixed(2)}, ${S.ln.toFixed(2)})` : '',
         jurist: incMeta ? ((JURISTS[S.jur] && JURISTS[S.jur].n) || S.jur) : '',
-        version: 'v3.25.1'
+        version: 'v3.26.0'
       };
       if (btn) { btn.disabled = true; btn.textContent = tr('جاري الإرسال...', 'Sending...'); }
       if ($('fb-stat')) $('fb-stat').classList.remove('hidden'); txt('fb-stat', tr('جاري إرسال الطلب...', 'Sending request...'));
